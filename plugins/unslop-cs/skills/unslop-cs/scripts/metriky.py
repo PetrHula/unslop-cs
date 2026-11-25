@@ -307,6 +307,10 @@ def shoda_kmenu(a, b):
             break
         cp += 1
     if cp >= n:
+        # delší kmen navíc jen s „n“ za souhláskou je sloveso na -nout: dopad/dopadn(ou)
+        delsi = a if len(a) > len(b) else b
+        if len(delsi) > n and delsi[n] == "n" and delsi[n - 1] not in _SAMOHLASKY:
+            return False
         return True
     if cp < n - 1:
         return False
@@ -1124,6 +1128,10 @@ def _shoda(klic_t, klic_v, model):
         # vidové dvojice a cizí slova, která model lemmatizuje různě (odemknout/odemykat)
         if "^" in lt or "^" in lv:
             return False
+        # sloveso proti jinému slovnímu druhu: „dopadnout“ není „dopad“ (infinitiv končí
+        # na -t nebo -ci, podstatná a přídavná jména skoro nikdy)
+        if (lt[-1:] == "t" or lt.endswith("ci")) != (lv[-1:] == "t" or lv.endswith("ci")):
+            return False
         return shoda_kmenu(kmen(lt), kmen(lv))
     return shoda_kmenu(klic_t, klic_v)
 
@@ -1323,6 +1331,7 @@ class Analyza:
         self.m_soudrznost()
         self.m_postoj()
         self.m_titulky()
+        self.m_pointa()
         if self.model:
             self.m_skladba()
         self._dedup()
@@ -1504,11 +1513,18 @@ class Analyza:
                     if v:
                         za = [x for x in v.tokens if x.start >= m.end() and x.je_slovo()]
                         tok = za[0] if za else None
-                    if tok is not None and tok.upos in ("NOUN", "ADJ"):
-                        continue  # „25% sleva“ = pětadvacetiprocentní
+                    if tok is not None and (tok.upos == "ADJ" or (
+                            tok.upos == "NOUN" and tok.feats.get("Case") != "Gen")):
+                        continue  # „25% sleva“, „100% clem“ = pětadvacetiprocentní;
+                        # „25% lidí“ (genitiv) je podstatné jméno a nález zůstává
                 else:
-                    zav = "info"
-                    pozn += " (bez modelu nelze odlišit „25% sleva“)"
+                    # bez modelu: „25% lidí“, „25% z nich“, „25% je“ je podstatné jméno
+                    # (genitiv plurálu, předložka, sloveso); „100% clem“, „25% sleva“
+                    # je přídavné jméno ve shodě s podstatným jménem a nález není
+                    if not re.fullmatch(r"\w+(?:ů|í|ých|ich)|z|ze|je|jsou|byl\w*|bude|"
+                                        r"budou|tvoří|má|mají|a|nebo|až|ze", dalsi):
+                        continue
+                    pozn += " (bez modelu přibližně)"
             self.pridej("typografie", "procenta", zav, m.start(), m.end() + 1, pozn)
         # vykřičníky, emoji, hashtagy
         vykr_poz = [i for i, ch in enumerate(t) if ch == "!" and not self.info_pasmo(i, i + 1)]
@@ -1587,6 +1603,8 @@ class Analyza:
                             pred = self.m[max(v.start, a - 40):a].lower()
                             if not re.search(r"\b(což|čímž|tím)\b[^.]*$", pred):
                                 continue
+                        if pol.sekce == "uredni" and self._dany_neuredni(v, t0):
+                            continue
                         pocty[pol.sekce] = pocty.get(pol.sekce, 0) + 1
                         zav = pol.zavaznost
                         if pol.sekce in ("uroven2", "uroven3"):
@@ -1647,6 +1665,24 @@ class Analyza:
         self.metriky["seznamy_slov"] = {"polozek": len(polozky),
                                         "vzoru": sum(len(x.vzory) for x in polozky),
                                         "neparovatelne": nepar, "vyskyty": pocty}
+
+    RE_DAN = re.compile(r"daň|daně|daní|daním|daněmi|daních|daňový\w*")
+
+    def _dany_neuredni(self, v, t0):
+        """„daný“ je úřední jen jako ukazovací přívlastek („v daném případě“). Neplatí pro
+        tvary „daň“ (bez modelu mají stejný kmen), pro ustálené „předem dané“ a pro
+        přísudek („pravidla jsou dané“)."""
+        if self.RE_DAN.fullmatch(t0.form.lower()):
+            return True
+        if not t0.form.lower().startswith("dan"):
+            return False
+        pred = self.m[max(v.start, t0.start - 25):t0.start].lower()
+        if re.search(r"\b(předem|pevně|přesně|geneticky|zákonem|shora|historicky|"
+                     r"je|jsou|byl[aoy]?|bude|budou)\s+$", pred):
+            return True
+        if self.model and t0.deprel == "root":  # jmenný přísudek („předpoklady jsou dané“)
+            return True
+        return False
 
     def _kat_seznamu(self, pol):
         if pol.sekce == "uroven1":
@@ -1718,6 +1754,22 @@ class Analyza:
                     self.pridej("vestavene", "dvojteckove-odhaleni", "P1", v.start, v.end,
                                 "dvojtečkové odhalení; dvojtečka před výčtem nebo citací "
                                 "je v pořádku")
+                    continue
+                # ohlášená věta: „Mně z toho vyšla jednoduchá věta: …“, „Pointa je prostá: …“
+                m = self.RE_OHLASENA.match(txt)
+                if m and re.search(self.OHLASENA_ADJ, m.group(1), re.I) and \
+                        len(m.group(2).split()) <= 15 and not re.search(r"\d", m.group(2)) and \
+                        not re.match(r"[„\"“»‚']", m.group(2)) and m.group(2).count(",") < 2:
+                    self.pridej("vestavene", "dvojteckove-odhaleni", "P1", v.start, v.end,
+                                "ohlášená věta nebo odpověď před dvojtečkou; řekni ji rovnou")
+
+    # věta, která ohlašuje vlastní větu, odpověď nebo pointu, a za dvojtečkou ji vysloví
+    RE_OHLASENA = re.compile(
+        r"^((?:[^\W\d_]+\s+){0,8}?(?:\w+\s+){0,2}?(?:věta|větu|odpověď|pointa|pointu|"
+        r"ponaučení|poučení|závěr|pravda|pravdu|myšlenka|myšlenku|vysvětlení|shrnutí)"
+        r"(?:\s+[^\W\d_]+){0,3}):\s+(.+)$", re.I)
+    OHLASENA_ADJ = (r"\b(?:jednoduch|prost|jasn|krátk|stručn|jedin|smutn|krut|nepříjemn|"
+                    r"zásadn|neúprosn)\w*|\bzní\b|\bvyšl[aoy]?\b")
 
     # -- 2 rytmus ---------------------------------------------------------
     def m_rytmus(self):
@@ -1831,6 +1883,13 @@ class Analyza:
                            r"(?:\s+(?:tu|hlavně|především|spíš|o to))?\s+o\b")
         neg_b = re.compile(r"\b(?:není|nebylo|nebude)\s+to\b")
         poz_b = re.compile(r"^(?:ale\s+)?(?:je|bylo|bude)\s+to\b|^to\s+je\b")
+        # obrácené pořadí „To už není X, to je Y.“: zápor až za „to“, jen na začátku věty
+        # (jinak „Pokud to není nutné, je lepší…“); druhá část musí mít „to je“ / „je to“
+        neg_c = re.compile(r"^(?:a\s+|ale\s+|jenže\s+)?(?:to|tohle)\s+(?:už\s+|ale\s+|přece\s+|"
+                           r"vlastně\s+)?(?:není|nebylo|nebude)\b")
+        poz_c = re.compile(r",\s*(?:(?:to|tohle)\s+(?:už\s+)?(?:je|bylo|bude)|(?:je|bylo|bude)"
+                           r"\s+to)\b")
+        poz_c2 = re.compile(r"^(?:ale\s+)?(?:to|tohle)\s+(?:už\s+)?(?:je|bylo|bude)\b")
         i = 0
         while i < len(vety):
             t = texty[i]
@@ -1861,11 +1920,30 @@ class Analyza:
                     nalezy.append((vety[i].start, vety[i + 1].end, "není to X. Je to Y.", "B"))
                     i += 2
                     continue
+            m = neg_c.search(t)
+            if m:
+                if poz_c.search(t[m.end():]):
+                    nalezy.append((vety[i].start, vety[i].end, "to (už) není X, to je Y", "B"))
+                    i += 1
+                    continue
+                if i + 1 < len(vety) and vety[i + 1].blok == vety[i].blok and \
+                        poz_c2.search(texty[i + 1]):
+                    nalezy.append((vety[i].start, vety[i + 1].end, "to (už) není X. To je Y.",
+                                   "B"))
+                    i += 2
+                    continue
             m = re.search(r"\bnejen\b.{1,120}?\b(?:ale|nýbrž|alebrž)\b(?:\s+(?:i|také|taky|"
                           r"zároveň|hlavně))?", t)
             if m:
                 nalezy.append((vety[i].start + m.start(), vety[i].start + m.end(),
                                "nejen X, ale i Y", "C"))
+            else:
+                # „nejen…, ale i“ bez „nejen“: „neplatí se jen předplatným, ale i tím, že…“
+                m = re.search(r"\b(?:jen|jenom|pouze)\b[^,;:]{1,100},\s*ale\s+(?:i|také|taky|"
+                              r"zároveň)\b", t)
+                if m:
+                    nalezy.append((vety[i].start + m.start(), vety[i].start + m.end(),
+                                   "jen X, ale i Y (nejen bez „nejen“)", "C"))
             if (vety[i].druh == "titulek" or vety[i].pocet_slov() <= 5) and \
                     re.match(r"^[^\W\d_]+(?:\s+[^\W\d_]+)?\s+místo\s+[^\W\d_]+(?:\s+[^\W\d_]+)?"
                              r"[.!]?$", t.strip()):
@@ -2086,6 +2164,73 @@ class Analyza:
             "priblizne": not self.model,
             "poznamka": "jen informativně; přepis nesmí čísla ani jména ubrat",
         }
+
+    # -- pointa na konci ---------------------------------------------------
+    POINTA_STOP = set("""a i ale to je jsou se si v ve na z ze do o s k ke že by jak tak ten ta
+        ty tu tom ty co kdo který která které nebo než už jen i když protože pro po od za
+        není nejsou bylo byl byla být má mají aby kdyby jestli zda jako což které kterou""".split())
+    MESICE = re.compile(r"\b(?:led|únor|břez|dub|květ|červ|srp|zář|říj|listopad|prosin)\w*\b"
+                        r"|\b(?:19|20)\d\d\b", re.I)
+
+    def _souber(self, v):
+        """Souběžná stavba věty: opakovaný dvojslovný úsek („na mapě X… a na mapě Y“), nebo
+        dvě klauze, které začínají stejným slovem („kdo umí…, kdo neumí…“).
+        Vrací (úsek, sloty): sloty jsou slova hned za opakovaným úsekem; jméno v nich je
+        protiklad pointy („na mapě Ameriky… na mapě Evropy“), ne konkrétní údaj."""
+        orig = re.findall(r"[^\W\d_]+", v.text)
+        slova = [w.lower() for w in orig]
+        bigramy = {}
+        for i in range(len(slova) - 1):
+            bg = (slova[i], slova[i + 1])
+            if all(w in self.POINTA_STOP or len(w) < 3 for w in bg):
+                continue
+            if bg in bigramy and i - bigramy[bg] >= 2:
+                j = bigramy[bg]
+                sloty = {orig[k] for k in (j + 2, i + 2) if k < len(orig)}
+                return " ".join(bg), sloty
+            bigramy.setdefault(bg, i)
+        casti = [c.split() for c in re.split(r",\s*|;\s*|\s+[–-]\s+|\s+a\s+|\s+ale\s+",
+                                             v.text) if len(c.split()) >= 2]
+        zacatky = [re.sub(r"\W", "", c[0]).lower() for c in casti]
+        for i, z in enumerate(zacatky):
+            if len(z) >= 3 and z not in self.POINTA_STOP and z in zacatky[i + 1:]:
+                k = zacatky.index(z, i + 1)
+                return z, {re.sub(r"\W", "", casti[x][1]) for x in (i, k)}
+        return None, set()
+
+    def m_pointa(self):
+        """Poslední věta textu a poslední věta oddílu před titulkem: souběžná stavba bez
+        čísla, data a vlastního jména je aforistická pointa. Metaforu regexem nepoznáme."""
+        if self.profil_jm not in ("blog", "socialni"):
+            return
+        vety = [v for v in self.doc.vety if v.druh in ("veta", "titulek")]
+        konce = []
+        for i, v in enumerate(vety):
+            if v.druh != "veta":
+                continue
+            if i + 1 == len(vety) or vety[i + 1].druh == "titulek":
+                konce.append(v)
+        for v in konce:
+            puvodni = self.text[v.start:v.end]
+            # pointa je krátká: delší souvětí s opakovaným úsekem je výklad, ne maxima
+            if not 6 <= v.pocet_slov() <= 22 or "`" in puvodni or \
+                    re.search(r"[\"„“”»«]|\w-\w+:", puvodni):
+                continue
+            if re.search(r"\d", puvodni) or self.MESICE.search(puvodni):
+                continue
+            s, sloty = self._souber(v)
+            if not s:
+                continue
+            if self.model:
+                jmeno = any(t.upos == "PROPN" and t.form not in sloty for t in v.tokens)
+            else:
+                # bez modelu: slovo s velkým písmenem jinde než na začátku věty
+                slova = re.findall(r"[^\W\d_]+", v.text)
+                jmeno = any(w[0].isupper() and w not in sloty for w in slova[1:])
+            if not jmeno:
+                self.pridej("stavba", "pointa-na-konci", "P1", v.start, v.end,
+                            f"pointa na konci oddílu: souběžná stavba („{s}“) bez čísla, "
+                            "jména a data; konec má nést nejkonkrétnější věta")
 
     # -- titulky (návrh) --------------------------------------------------
     def m_titulky(self):

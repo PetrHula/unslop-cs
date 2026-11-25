@@ -585,3 +585,21 @@ Petr Vejsada, konference Talk-cz (OpenStreetMap), 23. 10. 2014. Vybráno pravidl
 ZDROJ: https://lists.openstreetmap.org/pipermail/talk-cz/2014-October/010964.html sha256=8a884769d463
 
 OČEKÁVÁNO: žádný nález.
+
+## Případ 58 – Stavební vzorce eseje: obrácený kontrast, ohlášená věta, pointa na konci (profil: blog)
+
+Vymyšlený odstavec podle eseje „Mapa, na které chybí Evropa“ (2026-11-25), kde skript 1.0.4 našel jen jeden nález P1 a čtení čtyři stavební vzorce.
+
+VSTUP:
+> Loni v březnu zdražil americký poskytovatel cloudu přenos dat o 30 %. Evropské firmy, které na něm mají celé systémy, to zaplatily bez vyjednávání. To už není výpadek služby, to je závislost.
+>
+> Za cloud se přitom neplatí jen fakturou, ale i tím, že data leží mimo vlastní jurisdikci. Mně z toho vyšla jednoduchá věta: kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici.
+>
+> Na mapě Ameriky jsou datacentra a na mapě Evropy jsou jen zákazníci.
+
+OČEKÁVÁNO:
+- P1: kontrastní obrat v obráceném pořadí („To už není výpadek služby, to je závislost.“)
+- P1: dvojtečkové odhalení s ohlášenou větou („Mně z toho vyšla jednoduchá věta: …“)
+- P1: aforistická pointa na konci textu („Na mapě Ameriky… a na mapě Evropy…“)
+- Volitelně: „neplatí jen fakturou, ale i tím“ jako kontrastní obrat (nejen bez „nejen“)
+- NESMÍ: doplnit jméno poskytovatele, zdroj ani jiné číslo, které text neuvádí.

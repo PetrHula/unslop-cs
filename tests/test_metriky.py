@@ -52,6 +52,8 @@ OCEKAVANO = {
     23: [("seznamy_slov", "fraze-hrana")],
     25: [("typografie", "dlouha-pomlcka")],
     27: [("seznamy_slov", "uroven-1"), ("seznamy_slov", "uroven-2")],
+    58: [("kontrast", "kontrastni-obrat"), ("vestavene", "dvojteckove-odhaleni"),
+         ("stavba", "pointa-na-konci")],
 }
 
 # Kategorie, které musí padnout všechny (ne jen jedna) – kontrolují konkrétní metriky.
@@ -122,7 +124,7 @@ class _Zaklad:
 
     # -- evals ---------------------------------------------------------------
     def test_pocet_pripadu(self):
-        self.assertEqual(len(self.pripady), 36)
+        self.assertEqual(len(self.pripady), 37)
 
     def test_ciste_pripady_bez_p0_p1(self):
         for c in sorted(CISTE):
@@ -268,6 +270,63 @@ class _Zaklad:
     def test_misto_v_nadpisu(self):
         v = self.analyzuj("# Dialog místo přednášky\n\nNa kurzu se hlavně mluví.")
         self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+
+    # -- esej „Mapa, na které chybí Evropa“ (2026-11-25): vzorce, které skript minul
+    def test_kontrast_obracene_poradi(self):
+        v = self.analyzuj("Celní válka začala v březnu. To už není výpadek služby, to je krach.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+        v = self.analyzuj("Celní válka začala v březnu. To už není výpadek služby. To je krach.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+
+    def test_kontrast_obracene_poradi_podminka_neni_nalez(self):
+        v = self.analyzuj("Pokud to není nutné, je lepší počkat. To není jisté, je třeba to ověřit.")
+        self.assertFalse(ma(v, "kontrast", "kontrastni-obrat"))
+
+    def test_kontrast_jen_ale_i(self):
+        v = self.analyzuj("Za službu se neplatí jen předplatným, ale i tím, že jí dáváte data.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat"))
+
+    def test_dvojtecka_ohlasena_veta(self):
+        v = self.analyzuj("Četl jsem to dvakrát. Mně z toho vyšla jednoduchá věta: platíte vždycky.")
+        self.assertTrue(ma(v, "vestavene", "dvojteckove-odhaleni", "P1"))
+        v = self.analyzuj("Ptal jsem se proč. Odpověď je jednoduchá: nikdo to nechtěl.")
+        self.assertTrue(ma(v, "vestavene", "dvojteckove-odhaleni", "P1"))
+
+    def test_dvojtecka_pred_vyctem_neni_nalez(self):
+        v = self.analyzuj("Ke shrnutí potřebujete tři věci: tabulku, graf a závěr ze zprávy.")
+        self.assertFalse(ma(v, "vestavene", "dvojteckove-odhaleni"))
+
+    def test_pointa_na_konci(self):
+        t = ("Celní válka začala v březnu a firmy čekaly.\n\n"
+             "Firmy si zvykly a trh se přizpůsobil. Na mapě Ameriky jsou datacentra "
+             "a na mapě Evropy jsou jen zákazníci.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "pointa-na-konci", "P1"))
+
+    def test_pointa_s_cislem_neni_nalez(self):
+        t = ("Celní válka začala v březnu a firmy čekaly.\n\n"
+             "Na mapě Ameriky je 40 datacenter a na mapě Evropy jsou 3.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "pointa-na-konci"))
+
+    def test_pointa_jen_na_konci_oddilu(self):
+        t = ("Na mapě Ameriky jsou datacentra a na mapě Evropy jsou zákazníci. "
+             "Clo platí od dubna 2025 pro všechny dovozce.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "pointa-na-konci"))
+
+    def test_dane_neni_uredni(self):
+        v = self.analyzuj("Vláda zvýšila daně a pravidla jsou předem dané.")
+        self.assertFalse(ma(v, "seznamy_slov", "uredni"))
+        v = self.analyzuj("Ten daný problém je vážný.")
+        self.assertTrue(ma(v, "seznamy_slov", "uredni"))
+
+    def test_dopadnout_neni_dopad(self):
+        v = self.analyzuj("Firmy na tom podobně dopadnou jako loni.")
+        self.assertFalse(any(n["text"].lower().startswith("dopadn") for n in v["nalezy"]))
+
+    def test_procenta_pridavne_jmeno_v_7_pade(self):
+        v = self.analyzuj("Dovoz zatížila 100% clem.")
+        self.assertFalse(ma(v, "typografie", "procenta"))
+        v = self.analyzuj("Zatím to neví 25% lidí.")
+        self.assertTrue(ma(v, "typografie", "procenta"))
 
     def test_trojice_bez_carky_pred_a(self):
         v = self.analyzuj("Nový program je praktický, flexibilní a udržitelný.")

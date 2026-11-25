@@ -57,6 +57,14 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     a = ap.parse_args()
 
+    # Bez ufal.udpipe by workery Poolu padaly při startu a Pool by je donekonečna
+    # spouštěl znovu: skript by tiše visel. Proto kontrola předem.
+    try:
+        import ufal.udpipe  # noqa: F401
+    except ImportError:
+        raise SystemExit("chybí ufal.udpipe v tomto prostředí (s -I se nenačtou "
+                         "uživatelské balíčky); viz README, oddíl Prostředí")
+
     jobs = []
     for g in sorted(os.listdir(a.indir)):
         gd = os.path.join(a.indir, g)

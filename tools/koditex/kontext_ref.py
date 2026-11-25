@@ -44,6 +44,13 @@ def rows(path):
                 yield row, int(nums[-1].replace(" ", ""))  # poslední celé číslo = abs. četnost
 
 
+def tag_index(row):
+    """Index sloupce se značkou. TAG_RE projde i lemma o 15–16 znacích (DaimlerChrysler,
+    Rakousko-Uhersko); sloupec tag je v exportu za lemmatem, proto poslední shoda."""
+    hits = [i for i, x in enumerate(row) if TAG_RE.match(x)]
+    return hits[-1] if hits else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -58,12 +65,11 @@ def main():
     c, lem, lem_pos, lex = Counter(), Counter(), {}, Counter()
     bad = 0
     for row, n in rows(a.lemma_tag):
-        tags = [x for x in row if TAG_RE.match(x)]
-        if not tags:
+        ti = tag_index(row)
+        if ti is None:
             bad += 1
             continue
-        tag = tags[0]
-        ti = row.index(tag)
+        tag = row[ti]
         lemma = row[ti - 1] if ti > 0 else (row[ti + 1] if ti + 1 < len(row) else "")
         if not lemma or not pdt_is_word(tag, lemma.lstrip("_")):
             continue
