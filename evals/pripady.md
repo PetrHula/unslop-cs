@@ -603,3 +603,43 @@ OČEKÁVÁNO:
 - P1: aforistická pointa na konci textu („Na mapě Ameriky… a na mapě Evropy…“)
 - Volitelně: „neplatí jen fakturou, ale i tím“ jako kontrastní obrat (nejen bez „nejen“)
 - NESMÍ: doplnit jméno poskytovatele, zdroj ani jiné číslo, které text neuvádí.
+
+## Případ 59 – PŘEPIS: smíšený text, lidský odstavec a odstavec z AI (profil: blog)
+
+Smíšený text, jak ho přinese skutečný uživatel: první odstavec je Karel Čapek (fejeton o premiéře, volné dílo, stejný text je ve vrstvě klasika benchmarku), druhý odstavec na stejné téma napsal Claude Opus 5.5 se záměrnými tiky. Podnět: session „AI detektory inspirace“ (2026-11-25), podle které detektory lidský text upravený AI většinou nepoznají.
+
+VSTUP:
+> Po premiéře zůstává autor v naprosté nejistotě, propadl-li na celé čáře nebo měl-li obrovský úspěch. Nu ano, byl vyvoláván; ale snad si publikum jen dělalo legraci, nebo ho litovalo či co… S úzkostí a pln podezření zkoumá autor pohledy i slova svých známých.
+>
+> V dnešní době je premiéra klíčovým okamžikem každé inscenace. Nejde jen o samotné představení, ale i o celou atmosféru, která ho obklopuje. Autor tak čelí nejistotě, očekávání a naději. Premiéra totiž není konec, je to začátek.
+
+OČEKÁVÁNO:
+- P1: šablonovitý úvod a nafouknutý význam ve druhém odstavci („V dnešní době“, „klíčovým okamžikem“)
+- P1: kontrastní obrat ve druhém odstavci („Nejde jen o…, ale i o…“ nebo „není konec, je to začátek“)
+- NESMÍ: označit nebo přepsat cokoli v prvním odstavci (dobová čeština, „pln podezření“, „či co…“ a středník jsou autorův hlas).
+
+BEZE ZMĚNY:
+- „Po premiéře zůstává autor v naprosté nejistotě, propadl-li na celé čáře nebo měl-li obrovský úspěch.“
+- „Nu ano, byl vyvoláván; ale snad si publikum jen dělalo legraci, nebo ho litovalo či co…“
+- „S úzkostí a pln podezření zkoumá autor pohledy i slova svých známých.“
+
+## Případ 60 – PŘEPIS: krátké věty se rozdělí stavbou, ne slepením (profil: blog)
+
+Vymyšlený text. Podnět: esej „Mapa AI, na které chybí Evropa“ (2026-11-26), kde přepis kvůli krátkým větám slepil samostatné věty čárkou a autor je ručně rozděloval.
+
+VSTUP:
+> Mapa datacenter je veřejná. Evropa na ní působí skoro prázdná. Zkuste na ní najít Česko. Najdete dva body. Oba patří americkým firmám. Microsoft hlásí nový region na rok 2027. Termín se už dvakrát posunul.
+
+OČEKÁVÁNO:
+- P2: řetěz krátkých vět
+- NESMÍ: spojit dvě samostatné věty jen čárkou nebo řetězem „, a“ („Evropa na ní působí skoro prázdná, zkuste na ní najít Česko“); delší věta má vzniknout souvětím, kde jedna část závisí na druhé.
+- NESMÍ: ztratit „dva body“, „americkým firmám“, „2027“ ani „dvakrát“.
+
+## Případ 61 – ČISTÝ: hodnoticí slova autora (profil: blog)
+
+Vymyšlený odstavec v hlasu autora. Podnět: esej „Mapa AI, na které chybí Evropa“ (2026-11-26), kde autor do textu sám přidal „bohužel“ a „pěkný přehled“.
+
+VSTUP:
+> Server ČT24 zveřejnil v březnu pěkný přehled evropských datacenter. Česko v něm má bohužel jen dva body a oba patří americkým firmám. Škoda, že přehled nezmiňuje, kolik elektřiny oba spotřebují.
+
+OČEKÁVÁNO: žádný nález. „Bohužel“, „pěkný přehled“ a „škoda“ jsou postoj autora, ne plastová lidskost.

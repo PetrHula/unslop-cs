@@ -87,7 +87,7 @@ Pravidla (pomlčka a rozpočet pomlček, uvozovky, desetinná čárka, řády, p
 
 ### Kontrastní obrat
 
-„Nejde o X, jde o Y“, „Není to X, je to Y“, „nejen X, ale i Y“ jako řečnická figura, také rozdělené do dvou vět, s nahromaděnými zápory před odhalením („Nejde o nástroje. Nejde o procesy. Jde o lidi.“) a ve zkrácené podobě „A místo B“ („Dialog místo přednášky“). Jako řečnická figura je nálezem P1 i jednou za text. Obvykle stačí kladná věta, protože alternativu vylučuje sama. Zůstávají tři podobné případy: pokyn, který opravuje, opravené číslo a tvrzení o pravosti.
+„Nejde o X, jde o Y“, „Není to X, je to Y“, „nejen X, ale i Y“ jako řečnická figura, také rozdělené do dvou vět, s nahromaděnými zápory před odhalením („Nejde o nástroje. Nejde o procesy. Jde o lidi.“) a ve zkrácené podobě „A místo B“ („Dialog místo přednášky“). Patří sem i obměny bez „nejde o“: obrácené pořadí („To už není výpadek, to je krach.“), „jen X, ale i Y“ bez „nejen“, „Nemusíte X. Stačí Y.“, „Mě nezajímá X. Chci Y.“ a zápor, jehož poslední slovo zopakuje začátek další věty („Lovit autora nemá cenu. Cenu má najít…“). Jako řečnická figura je nálezem P1 i jednou za text. Obvykle stačí kladná věta, protože alternativu vylučuje sama. Zůstávají tři podobné případy: pokyn, který opravuje, opravené číslo a tvrzení o pravosti.
 
 - PŘED: „Nejde o software. Nejde o procesy. Jde o lidi.“
 - PO: Bez podloženého přepisu. `[OVĚŘIT: co konkrétně se má u lidí změnit]`
@@ -172,6 +172,7 @@ Tatáž víceslovná figura se stejnou rétorickou funkcí vrací v textu znovu 
 
 Opakované jedno slovo vzorec není, ani když jde o spojku nebo částici („přitom“, „také“, „ale“, „totiž“). Patří do tabulky Jiné vady jako stylistická poznámka, ne mezi nálezy. Pojistka o částicích platí dál: navrhni obměnu nebo škrt jen tam, kde slovo nic nenese, a zbytek nech.
 
+- PŘED: zvrat ohlašovaný pokaždé stejně: „Háček ale existuje…“, „Na tom je ale háček…“, „Plán B má háček.“ → PO: zvrat řekni rovnou („Plán B stojí dvakrát víc.“), ohlášení nech nanejvýš jednou. Vzorec je stejná funkce, ne slovo „háček“: jedno „háček“ v textu nález není.
 - PŘED: „Město vypadalo, jako by spalo. Tržnice stála, jako by ji někdo opustil. Řeka tekla, jako by spěchala pryč.“ → PO: „Město spalo. Tržnice stála prázdná a řeka tekla rychle.“
 - PONECHAT (Jiné vady): „Knihovna přitom otevírá v sedm… Výpůjčka je přitom zdarma… Přitom má jen dva zaměstnance.“ Opakované „přitom“ je slovo, ne figura; v tabulce Jiné vady stačí „přitom 3×, obměnit“.
 
@@ -191,6 +192,12 @@ V češtině nese důraz konec věty. Anglický slovosled s podmětem vždy na z
 
 - PŘED: „Nová verze aplikace vyřešila tento problém.“ (novinkou je, co problém vyřešilo)
 - PO: „Tento problém vyřešila nová verze aplikace.“
+
+**Dvojznačný podmět a předmět** (jiná vada, ne vzorec AI; patří do tabulky Jiné vady). Když má podmět i předmět stejný tvar v 1. a 4. pádě (nesklonná zkratka AI, EU, ČEZ; „přes třetinu firem“, „30 % firem“, „přes 200 firem“), rozhoduje jen slovosled a čtenář může větu přečíst obráceně. Přesunutí kvůli aktuálnímu členění tu vytvoří nejasnost.
+
+- PŘED: „AI už používá přes třetinu českých firem.“ (čtenář: „Takže AI používá firmy?“)
+- PO: „Přes třetinu českých firem už používá AI.“, nebo jednoznačný tvar: „AI už používá třetina českých firem.“
+- PONECHAT: „ČEZ zaměstnává přes 20 000 lidí.“ Obrácené čtení nedává smysl.
 
 ### Příklonky za prvním větným členem
 
@@ -294,13 +301,17 @@ Hlavní myšlenku řekni jednou, na místě s největším účinkem. Výjimkou 
 - PO: pointa jednou, na místě s největším účinkem; oddíly končí svým posledním faktem.
 - PONECHAT: perex nebo manažerské shrnutí, které pointu opakuje z povahy formátu.
 
+Tři podoby, které skript hledá: **refrén** (stejné spojení na konci tří a více odstavců, „…rozhoduje někdo jiný.“, P1), **první odstavec, který opakuje perex** (čtenář dostane totéž dvakrát za sebou, P2) a **ozvěna perexu v závěru** (poslední odstavec zopakuje víceslovný úsek z prvního, „model, čipy i pravidla“, P2). Perex smí pointu shrnout; vadou je opakování téhož znění.
+
+- PŘED: perex „AI napíše inzerát i zpravodaj za minutu.“ a první odstavec „AI dnes napíše inzerát i zpravodaj za minutu, takže…“ → PO: první odstavec začne tím, co perex neřekl.
+
 ### Stejně stavěné odstavce
 
 Když má každý odstavec tři až pět vět stejné délky, rozbij vzorec záměrně: jeden odstavec o jedné větě, jeden delší. Totéž platí pro oddíly, které všechny jedou podle schématu tvrzení, tři opory, mini-shrnutí.
 
 ### Nadpisy pojmenovávají obsah
 
-Nahraď šablonu („Úvod / Přehled / Závěr / Klíčové poznatky“) a dramatizující titulky jmenným spojením, které obsah pojmenuje: „Vývoj tržeb 2024–2026“, „Rizika projektu“. Označ nadpis-upoutávku, která jen naznačuje („Co to pro nás znamená“, „Pohled na naše čísla“), hovorový větný nadpis („Co na školení bylo“ → „Obsah školení“), číselný nadpis z útržků („Jedna hodina. Tři úkoly.“) a nadpis, který pojmenovává akt prezentace místo obsahu („Představení výsledků“). Nadpisy v češtině mají velké jen první písmeno a vlastní jména; anglický title case je nález. V eseji a publicistice je větný titulek legitimní, když nese konkrétní tvrzení.
+Nahraď šablonu („Úvod / Přehled / Závěr / Klíčové poznatky“) a dramatizující titulky jmenným spojením, které obsah pojmenuje: „Vývoj tržeb 2024–2026“, „Rizika projektu“. Označ nadpis-upoutávku, která jen naznačuje („Co to pro nás znamená“, „Pohled na naše čísla“), hovorový větný nadpis („Co na školení bylo“ → „Obsah školení“), číselný nadpis z útržků („Jedna hodina. Tři úkoly.“) a nadpis, který pojmenovává akt prezentace místo obsahu („Představení výsledků“). Nadpisy v češtině mají velké jen první písmeno a vlastní jména; anglický title case je nález. V eseji a publicistice je větný titulek legitimní, když nese konkrétní tvrzení, a krátký hovorový mezititulek („Co s tím“, „Kde se můžu mýlit“) je registr žánru: skript ho v profilu blog hlásí jen jako informaci, nález je jen ve shluku s jinými tiky nebo v prezentaci a dokumentaci.
 
 - PŘED (slajd): „Co nám prozradila zpětná vazba zákazníků“ → PO: „Zpětná vazba zákazníků“
 - PŘED (slajd): „Pohled na naše čísla“ → PO: „Čísla“ `[OVĚŘIT: které ukazatele a za jaké období]`
@@ -321,12 +332,15 @@ Nezačínej širokoúhlým kontextem („V dnešní rychle se měnící době…
 - PŘED (konec článku): „Závěrem lze konstatovat, že digitalizace přináší výzvy i příležitosti. Budoucnost ukáže.“
 - PO: smazat a skončit posledním konkrétním odstavcem.
 - PONECHAT: oddíl „Závěr“ v odborné práci, když přináší výsledek.
+- PŘED (první věta textu): „Inzerát na novou pozici, zpravodaj pro zaměstnance nebo směrnici o práci z domova už dnes nikdo nemusí psát od nuly.“ Otevírací výčet tří příkladů je šablona a příklady bývají vzdálené publiku. → PO: začni jedním případem, který čtenář zná, nebo rovnou tvrzením.
+- PŘED (poslední věta): „Pravidla dál ladím a nejvíc mi pomůže text, na kterém se spletou, ať označí dobrou větu, nebo propustí neobratnou.“ Výzva „nejvíc mi pomůže“ a symetrická dvojice „ať X, nebo Y“ jsou rituální konec. → PO: skonči faktem, nebo jednou konkrétní prosbou („Pošlete mi text, ve kterém pravidla označí lidskou větu.“).
 
 ### Falešné prozření a mravoučná pointa
 
 „Potvrdilo mi to jednu věc.“, „Otevřelo mi to oči.“, „Pravda je taková:“, „A právě tehdy mi došlo…“ předstírají aha moment, který se nestal. Závěrečná věta, která pointu povýší na metaforu nebo moudro („Technologie sama o sobě nestačí.“, „Všechno začíná u lidí.“, „Nástroje se mění, řemeslo zůstává.“), je totéž. Smaž ji a nevylepšuj: lepší metafora by v textu nechala stejný vzorec. Skonči nejkonkrétnější větou, kterou text už má.
 
 - PŘED (poslední věta): „Technologie se mění, ale lidé zůstávají.“ → PO: smazat a skončit nejkonkrétnější větou, kterou text už má.
+- PŘED (perex nebo podtitulek, kde se pointa objevuje nejčastěji): „Evropa umí AI regulovat, ale ne stavět. Na mapě umělé inteligence je zákazníkem, ne hráčem.“ → PO: perex řekne, co text ukáže, a převezme jeho nejsilnější údaj (počet, firmu, datum), který text sám uvádí; nový nepřidává. Když údaj v textu není, `[OVĚŘIT: čím perex podložit]`. Povinné shrnutí v perexu zůstává (oddíl Pointa jednou); vzorec je maxima místo shrnutí.
 - PŘED: „Potvrdilo mi to jednu věc: AI není o technologii.“ → PO: `[OVĚŘIT: co konkrétně autor viděl]`, nebo celé smazat.
 - PONECHAT: přímá citace, která moudro obsahuje a je přisouzená autorovi.
 
@@ -350,7 +364,7 @@ Věty, které vystoupí z tématu a říkají čtenáři, jak číst: „To je d
 
 **Ohlášení a rekapitulace.** Úvod ohlásí osnovu, nadpisy ji zopakují a závěr zrekapituluje úvod. Čtenář dostane strukturu třikrát a obsah jednou. Škrtni ohlášení, nech nadpisy pojmenovat obsah, skonči posledním novým bodem.
 
-**Šablonovitá vyváženost.** Ústupek, který nic neváží („I když je X slibné, Y zůstává výzvou“), a rámec „na jedné straně… na druhé straně… nakonec záleží na konkrétní situaci“ v textu, který čtenáři dluží závěr. Pojmenuj skutečný kompromis, nebo zaujmi stanovisko a obhaj ho. Recenze, posudky a přehledy literatury, které protinázory potřebují, jsou výjimka.
+**Šablonovitá vyváženost.** Ústupek, který nic neváží („I když je X slibné, Y zůstává výzvou“), a rámec „na jedné straně… na druhé straně… nakonec záleží na konkrétní situaci“ v textu, který čtenáři dluží závěr. Patří sem i dvojice vět stavěných na „Kdo X, … Kdo Y, …“ („Kdo umí psát, píše s AI rychleji. Kdo text jen vygeneruje, rozešle víc vět.“), když obě strany jen zrcadlí jedna druhou a nenesou údaj. Pojmenuj skutečný kompromis, nebo zaujmi stanovisko a obhaj ho. Recenze, posudky a přehledy literatury, které protinázory potřebují, jsou výjimka.
 
 - PŘED: „Na jedné straně přináší home office flexibilitu, na druhé straně s sebou nese rizika. Nakonec záleží na konkrétní situaci.“
 - PO: Bez podloženého přepisu. `[OVĚŘIT: jaká rizika a k jakému doporučení text směřuje]`
@@ -387,6 +401,7 @@ Nadpis nad oddílem o dvou větách, odrážky, které rozsekají argument, emoj
   - **Bezpečnost:** Přidali jsme šifrování.
 - PO: „Aplikace je rychlejší a přidali jsme šifrování.“
 - PONECHAT: „**Krok 1. Stáhněte si formulář.** Najdete ho na úřední desce obce.“ Štítek pojmenuje krok a za ním následuje nová informace.
+- PŘED (blog, esej): odstavce otevřené tučným návěstím „**Model.** … **Datacentrum.** … **Čip.** …“, kde návěstí jen dělí výklad, který má být souvislý. → PO: souvislý text s přechody, nebo poctivý seznam. Skript hlásí od tří návěstí informaci; v dokumentaci, návodu a prezentaci je to registr.
 
 ## Úroveň 3: vyprávění (příběhy, historky, případové studie)
 
@@ -465,6 +480,7 @@ Pravidla pojistek jsou celá v `../SKILL.md`. Tady jsou kontrolní příklady.
 - PŘED (lidský text s jedním tikem): „Upřímně, ten nový tarif je vlastně docela výhodný. Platíme zhruba o 300 Kč měsíčně míň a změnu jsme stihli za dva dny. Proč jsme to neudělali dřív?“
 - ŠPATNÉ PO: „Nový tarif je výhodný. Platíme méně a změna proběhla rychle.“ Zmizela částice, jištění „docela“ a „zhruba“, číslo, doba i otázka.
 - PO: „Ten nový tarif je vlastně docela výhodný. Platíme zhruba o 300 Kč měsíčně míň a změnu jsme stihli za dva dny. Proč jsme to neudělali dřív?“ Škrtnuté je jen dodatečné „Upřímně“.
+- PONECHAT: hodnoticí slovo, které autor napsal do vlastního textu („bohužel“, „pěkný přehled“, „škoda“). Plastová lidskost to není, je to postoj, a ten česká AI píše méně než lidé.
 - ŠKRTNI I TAK: vrstvené jištění („mohlo by možná potenciálně“) zkrať na jedno; „možná“ AI naopak přehání.
 
 ### Oprava bez nových chyb
@@ -485,6 +501,6 @@ Pravidla pojistek jsou celá v `../SKILL.md`. Tady jsou kontrolní příklady.
 
 Definice P0–P2, P0 celé a filtr přesnosti jsou v `../SKILL.md`. Závažnost řadí nález až po uplatnění registru, prahů, záměrného užití a filtru přesnosti; neznamená, že každý vyjmenovaný tvar je nález. Vzorce obsahu, stavby a vyprávění jsou P1 i jednotlivě; slabé samo o sobě jsou jen drobné signály.
 
-**P1 – jasné AI tiky** (oprav před zveřejněním, s ohledem na profil, prahy a výjimky): nálezy ze seznamu slov nad prahem, kalky a falešní přátelé, kteří mění význam nebo znějí cize, termíny přeložené se změnou významu a vymyšlené termíny, kontrastní obraty a trojice mimo povolené užití, šablonovité úvody a přechody, dlouhá pomlčka „—“ v textu s dalšími nálezy P0 nebo P1, překročený rozpočet pomlček, nadužité tučné písmo, vrstvené jištění v jednom tvrzení, nafouknutý význam, dvojtečkové odhalení a otázka s odpovědí, předstíraný vhled, falešné prozření a mravoučná pointa, plastová lidskost („Upřímně řečeno“, „A víte, co je na tom nejlepší?“), vágní tvrzení o výsledku nebo účinku bez údaje („výrazně zrychluje“, „uživatelé ji milují“), okřídlené metafory o AI, fantomové námitky, inscenovaný důraz, heslovitá kadence od tří výskytů v textu, prestižní výčty, falešné agens, šablonovitá vyváženost, upoutávkové a hovorové titulky, anglický title case v nadpisech, nadbytečná přivlastňovací a podmětová zájmena v řadě, anglický slovosled, který mění důraz, příklonky mimo své místo, jmenný styl a opisné pasivum, když tvoří většinu vět textu, smíšené české a anglické formáty čísel v jednom textu (oddělovač řádů, desetinná čárka, datum, čas), generická historka bez jména a detailu (P0 jen tehdy, když zdroj ukazuje, že údaj je vymyšlený), dovětek s poučením a epilog v příběhu, vysvětlený podtext, emoce hraná tělem a atmosférou, aforistická pointa na konci i uprostřed textu, stejně stavěné odstavce, meta-komentář a výklad pro čtenáře („Jak je vidět“, „Co většina lidí přehlíží“), text o sobě, počítané seznamy pro efekt, ohlášení a rekapitulace, obecné a šablonovité závěry, výhled místo výsledku, rovnoměrná emoční gradace v příběhu, uvedení postavy životopisným odstavcem, řada titulků prezentace, která sama nenese příběh, odkaz na obsah, který v textu chybí (ohlášená příloha nebo aktualizace).
+**P1 – jasné AI tiky** (oprav před zveřejněním, s ohledem na profil, prahy a výjimky): nálezy ze seznamu slov nad prahem, kalky a falešní přátelé, kteří mění význam nebo znějí cize, termíny přeložené se změnou významu a vymyšlené termíny, kontrastní obraty a trojice mimo povolené užití, šablonovité úvody a přechody, dlouhá pomlčka „—“ v textu s dalšími nálezy P0 nebo P1, překročený rozpočet pomlček, nadužité tučné písmo, vrstvené jištění v jednom tvrzení, nafouknutý význam, dvojtečkové odhalení a otázka s odpovědí, předstíraný vhled, falešné prozření a mravoučná pointa, plastová lidskost („Upřímně řečeno“, „A víte, co je na tom nejlepší?“), vágní tvrzení o výsledku nebo účinku bez údaje („výrazně zrychluje“, „uživatelé ji milují“), okřídlené metafory o AI, fantomové námitky, inscenovaný důraz, heslovitá kadence od tří výskytů v textu, prestižní výčty, falešné agens, šablonovitá vyváženost, upoutávkové a hovorové titulky, anglický title case v nadpisech, nadbytečná přivlastňovací a podmětová zájmena v řadě, anglický slovosled, který mění důraz, příklonky mimo své místo, jmenný styl a opisné pasivum, když tvoří většinu vět textu, smíšené české a anglické formáty čísel v jednom textu (oddělovač řádů, desetinná čárka, datum, čas), generická historka bez jména a detailu (P0 jen tehdy, když zdroj ukazuje, že údaj je vymyšlený), dovětek s poučením a epilog v příběhu, vysvětlený podtext, emoce hraná tělem a atmosférou, aforistická pointa na konci i uprostřed textu, refrén na konci tří a více odstavců, stejně stavěné odstavce, meta-komentář a výklad pro čtenáře („Jak je vidět“, „Co většina lidí přehlíží“), text o sobě, počítané seznamy pro efekt, ohlášení a rekapitulace, obecné a šablonovité závěry, výhled místo výsledku, rovnoměrná emoční gradace v příběhu, uvedení postavy životopisným odstavcem, řada titulků prezentace, která sama nenese příběh, odkaz na obsah, který v textu chybí (ohlášená příloha nebo aktualizace).
 
-**P2 – vyleštění** (když je čas): samotná dlouhá pomlčka „—“, jednotvárný rytmus a řetězy krátkých vět mimo jejich domácí registr, odpověď, která staví kontext znovu, věty, které neprojdou testem přenositelnosti, opakované začátky vět, opakovaný obrat od tří výskytů, nepodložené absolutní výrazy v přesvědčovacím textu („vždy“, „všichni“, „nikdo“), opisy pro „je“ a „má“, šablonovité nadpisy a titulky slajdů („Úvod“, „Závěr“, „Klíčové poznatky“), jmenný styl a opisné pasivum v souvislém textu, ukazovací zájmena jako rituál, hustá síť odkazů, jediný šablonovitý přechod v textu, slabé kalky, nadbytečné anglicismy v textu pro obecné publikum, nejednotné velké a malé V ve vykání, tautologická zdvojení, drobnosti v mikroformátech (mezera v „50 %“, datum, desetinná čárka, kód „CZK“ místo „Kč“ v běžném textu o částkách).
+**P2 – vyleštění** (když je čas): samotná dlouhá pomlčka „—“, jednotvárný rytmus a řetězy krátkých vět mimo jejich domácí registr, odpověď, která staví kontext znovu, věty, které neprojdou testem přenositelnosti, opakované začátky vět, opakovaný obrat od tří výskytů, nepodložené absolutní výrazy v přesvědčovacím textu („vždy“, „všichni“, „nikdo“), opisy pro „je“ a „má“, šablonovité nadpisy a titulky slajdů („Úvod“, „Závěr“, „Klíčové poznatky“), jmenný styl a opisné pasivum v souvislém textu, ukazovací zájmena jako rituál, hustá síť odkazů, jediný šablonovitý přechod v textu, slabé kalky, nadbytečné anglicismy v textu pro obecné publikum, nejednotné velké a malé V ve vykání, tautologická zdvojení, první odstavec, který opakuje perex, ozvěna perexu v závěru, otevírací výčet příkladů, symetrický závěr „ať X, nebo Y“, vágní atribuce („leckdo“, „mnozí tvrdí“, „slyším, že“), strojené obraty („ujal se obraz“, „nejvíc mi pomůže“), šablonovitá vyváženost „Kdo X… Kdo Y…“, kalky s AI („text z AI“, „AI psaní“; od tří v textu P1), drobnosti v mikroformátech (mezera v „50 %“, datum, desetinná čárka, kód „CZK“ místo „Kč“ v běžném textu o částkách).

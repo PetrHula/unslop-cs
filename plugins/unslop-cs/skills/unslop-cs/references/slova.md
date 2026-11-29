@@ -57,7 +57,7 @@ Přidaná slova (důležitý 4,0×, rozvoj 3,5×, umožňovat 3,8×, vytvářet 
 
 ## Kalky a falešní přátelé
 
-Kalk dělá z gramaticky správné věty dabing. V pokračováních textů z AI-Koditexu se kalky nepotvrdily (eventuálně 0,2×, aktuálně 0,6×, doručit 0,6×), signálem mohou být hlavně v odpovědích chatbota a v marketingu. Falešný přítel, který mění význam (eventuálně = nakonec, realizovat si = uvědomit si), a celá kalkovaná fráze, která česky zní cize (doufám, že vás e-mail zastihne v pořádku), jsou P1, ostatní kalky P2. Výrazy, které už čeština přijala, jsou slabé samy o sobě.
+Kalk dělá z gramaticky správné věty dabing. V pokračováních textů z AI-Koditexu se kalky nepotvrdily (eventuálně 0,2×, aktuálně 0,6×, doručit 0,6×), signálem mohou být hlavně v odpovědích chatbota a v marketingu. Falešný přítel, který mění význam (eventuálně = nakonec, realizovat si = uvědomit si), a celá kalkovaná fráze, která česky zní cize (doufám, že vás e-mail zastihne v pořádku), jsou P1, ostatní kalky P2. Výrazy, které už čeština přijala, jsou slabé samy o sobě. Kalky s AI hledá skript zvlášť: „verze z AI“, „text z AI“ (from AI; česky „od AI“, „který napsala AI“) a „AI text“, „AI psaní“ (podstatné jméno jako přívlastek; česky „text od AI“, „psaní s AI“), P2, od tří v textu P1.
 
 | Kalk | Z angličtiny | Česky |
 |---|---|---|
@@ -73,6 +73,7 @@ Kalk dělá z gramaticky správné věty dabing. V pokračováních textů z AI-
 | aktuálně (= ve skutečnosti) | *actually* | ve skutečnosti. Aktuálně = momentálně. |
 | kontrolovat proces, tým, rozpočet (= řídit) | *control* | řídit, mít na starosti. Slabé samo o sobě. Ponech ustálené „kontrolovat trh, území, míč“. |
 | dedikovaný | *dedicated* | vyhrazený, samostatný, určený pro |
+| typicky (= obvykle, zpravidla) | *typically* | obvykle, zpravidla. Slabé samo o sobě. Ponech: „typicky české“ (= charakteristicky). |
 | kompetitivní | *competitive* | konkurenceschopný |
 | sdílet s někým novinku, aktualizaci (= oznámit) | *share* | oznámit, poslat, říct. Ponech „sdílet názor“ (= souhlasit), „sdílet soubor, odkaz, informace“. |
 | doručit (výsledky, hodnotu) | *deliver* | dosáhnout, odevzdat, přinést |
@@ -122,6 +123,10 @@ Uplatni závažnost odpovídajícího pravidla (`vzorce.md`, oddíl Výčty tvar
 **Plastová lidskost:** „A víte, co je na tom nejlepší?“, „Dovolte mi vám říct…“, „Pojďme si nalít čistého vína.“, „Upřímně řečeno…“, dvojice otázek Dobrá zpráva? Špatná zpráva? (posuzuje se čtením), „A teď to nejdůležitější.“
 
 **Ohrané trojice:** „rychleji, levněji, efektivněji“, „lidé, procesy, technologie“, „strategie, realizace, měření“, „myslet jinak, pracovat jinak, vést jinak“
+
+**Vágní atribuce:** „leckdo by řekl“, „leckdo připíše“, „mnozí tvrdí“, „mnozí se shodují“, „se připisuje“, „se dnes připisuje“, „slyším, že“, „říká se, že“. Na rozdíl od vágní autority (P0) nejde o odborníky, ale o neosobní hlas, který tvrzení nikomu nepřipíše. Ponech, když věta jmenuje, kdo to říká; to pozná jen čtení, skript ne.
+
+**Strojené obraty:** „ujal se obraz“, „ujal se pojem“, „ujal se termín“, „pro tenhle jev“, „pro tento jev“, „nejvíc mi pomůže“, „nejvíce mi pomůže“. Abstraktní podmět místo člověka (*Pro tenhle jev se ujal obraz zesilovače* → *Říká se tomu zesilovač*) a závěrečná výzva, která prosí o pomoc místo informace.
 
 **Sociální sítě:** háček se šipkou („A tady je proč ↓“), „Většina lidí to dělá špatně.“, „Tady je, co jsem se naučil:“ po větě o letech praxe, každá věta na samostatném řádku, emoji jako odrážky (✅ 🚀 💡), pět a víc hashtagů.
 

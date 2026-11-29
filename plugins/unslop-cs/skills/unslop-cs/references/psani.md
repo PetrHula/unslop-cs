@@ -7,7 +7,7 @@ Pravidla pro psaní nového textu s uplatněným skillem; načti je před psaní
 3. **Text odevzdej vždy a čistý.** I bez podkladů napiš text, který stojí bez chybějících údajů; neodmítej a nevracej jen kostru. V textu nesmí zůstat `[OVĚŘIT: …]`, „[doplnit]“, „XX“ ani jiný zástupný text. Pod text dej seznam „Neověřené údaje“: co v textu chybí nebo co je třeba zkontrolovat.
 4. Nejdřív urči registr (tabulka Profily registrů v `SKILL.md`). Stejné pravidlo může v jednom registru platit a v jiném škodit.
 5. Pointu řekni jednou. Každá věta přidává informaci. Žádný šablonovitý úvod ani obecný závěr.
-6. Střídej stavbu vět, ale nesekej je na útržky. Žádné řetězy krátkých vět, žádné ozdobné trojice. Trojice zůstává jen tam, kde má obsah tři části.
+6. Střídej stavbu vět, ale nesekej je na útržky ani neslepuj: samostatné věty nespojuj čárkou ani řetězem „, a“. Žádné řetězy krátkých vět, žádné ozdobné trojice. Trojice zůstává jen tam, kde má obsah tři části.
 7. Kontrastní obrat („nejde o X, jde o Y“) nejvýš jednou za text, obvykle vůbec.
 8. Slova ze seznamů posuzuj v kontextu, s prahy podle úrovní. Hlídej českou typografii: pomlčka je „–“ s mezerami, ne anglická „—“.
 9. V souvislém textu jde aktér a sloveso dopředu, nová informace na konec věty. Slovo, které bys řekl nahlas.
@@ -15,3 +15,4 @@ Pravidla pro psaní nového textu s uplatněným skillem; načti je před psaní
 11. Pojmenuj zdroje, nástroje a data, které máš. Částice, jištění, otázky, čísla a jména ze zdroje nech: česká AI jich píše méně než lidé, takže jejich mazání text posouvá k AI.
 12. Nikdy nepřidávej fakta, osobní příběhy ani úsečnost, které ve zdroji nebyly. Totéž platí pro hodnocení a motivaci autora, které podklady neuvádějí, a pro omezení ze zadání: pokyn „nic jsme netestovali“ mění obsah textu, do textu se nepíše.
 13. Termíny piš tak, jak je obor používá. Čtenáři z oboru nech anglický termín; čtenáři mimo obor dej zavedený český výraz (bounce rate → míra okamžitého opuštění), nebo termín při prvním výskytu vysvětli. Nepřekládej tak, že se změní význam (landing page není úvodní stránka), a nový český termín nevymýšlej; když si nejsi jistý, že výraz čeština používá, popiš věc obyčejnými slovy.
+14. V blogu, eseji a článku piš spisovně i v první osobě: „pracuji“, „píši“ nebo „píšu“ (obojí spisovné), „tyto nástroje“, ne „pracuju“ a „ty nástroje“ ve významu „tyto“. Hovorové tvary jen tehdy, když je mají podklady nebo ukázka autorova psaní, a pak v celém textu stejně.

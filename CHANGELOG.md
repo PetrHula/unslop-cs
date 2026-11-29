@@ -16,6 +16,58 @@ Verze odpovídají vydáním ve větvi `main` (od 1.0.0). Záznamy „vývojová
 - **`SKILL.md`, krok 3:** málo nálezů ze skriptu neznamená čistý text; stavební vzorce skript chytí jen v nejjednodušších tvarech a čtení se kvůli tomu nezkracuje.
 - **Změřeno** (skript bez modelu, profil blog, 67 lidských textů dev sady, 17 lidských publicistických textů z evalů, 435 AI textů dev sady): pointa na konci 0 z 84 lidských, 5 z 435 AI (první verze bez limitu délky měla 4 z 84 lidských, víc než u AI, proto limit 22 slov); obrácený kontrastní obrat 0 lidských, 1 AI; „jen X, ale i Y“ 2 lidské texty (P2), 4 AI; ohlášená věta před dvojtečkou se v sadách nevyskytla. Lidské texty s P0/P1 se nezměnily, kromě pointy, kterou limit délky odstranil.
 - **Změřeno, evaly** (`k20-esej-vzorce`, Sonnet 5.5, 3 běhy, 22 případů, 11,16 USD; srovnání se sloučeným základem `k18-lide-nova`, `k19-sirsi-nova`, `k17-pomlcka-nazor` pro 17 a 22 a `vychozi-1.2.0` pro 1 a 10): prošlo 14 z 22, stejně jako v základu. Nový případ 58 prošel 3/3, AI případy 1, 10, 17 a 22 dál 3/3. Lidské texty 9 ze 17 jako dřív: 55 nově prošel (2/3), 46 neprošel (0/3, P1 za „A zdá se, že včera bylo pozdě.“). Totéž hlášení měl 46 už v `k17` (0/3) a v `k18` prošel 3/3, skript tu větu nehlásí a v jednom běhu skill skript vůbec nespustil; jde tedy o kolísání modelu, ne o novou detekci.
+- **`metriky.py` podle eseje „Mapa AI, na které chybí Evropa“ (2026-11-26):**
+  - vágní autorita („podle studie“, „studie ukazují“) není nález, když nejvýš do třech slov, před čárkou nebo koncem věty, následuje vlastní jméno, zkratka, závorka nebo odkaz („podle studie MIT“, „podle studie Stanfordské univerzity“); „Studie ukazují, že Češi…“ zůstává P0;
+  - trojice, ve které jsou aspoň dvě položky vlastní jména nebo zkratky („Nvidií, AMD a Qualcommem“), je jen informace a nepočítá se do limitu trojic;
+  - nová kategorie `stavba/refren` (P1, profily blog a sociální sítě): stejné spojení o 2–4 slovech (lemmata, bez modelu kmeny) na konci poslední věty aspoň tří odstavců, bez jmen a čísel („…rozhoduje někdo jiný.“). První verze brala spojení kdekoli v poslední větě a hlásila 11 z 84 lidských textů (opakovaná jména a témata: „Jan Pavlíček“, „v IE8“, „Node.js“) proti 11 z 435 AI; zúžená verze hlásí 0 z 84 i 0 z 435, takže ji dokládají jen regresní testy;
+  - „100% clem“ už bylo vyřešené výše; v `vzorce.md` (Falešné prozření a mravoučná pointa) přibyl příklad maximy v perexu nebo podtitulku.
+  - Změřeno skriptem bez modelu na stejných 519 textech proti f8f5e5b: trojice P2 ubyly u 11 výskytů v lidských dev textech, 3 v publicistice a 15 v AI (všechno výčty jmen); vágní autorita se jménem zdroje se v sadách nevyskytla.
+- **Feedback z eseje (2026-11-25), článku o unslop-cs (2026-11-26) a odloženého návrhu (hlas, návěstí, háček):**
+  - hovorový mezititulek („Co s tím“, „Kde se můžu mýlit“) je v profilu blog jen informace; planý poplach se opakoval ve dvou textech a v měření z 2026-11-25 ho skript hlásil u 3 ze 17 lidských publicistických textů a u žádného AI textu; v e-mailu, dokumentaci a prezentaci zůstává nálezem (`vzorce.md`, Nadpisy);
+  - dokonavé „představit“ (= prezentovat) není opis pro „je“ jako „představuje“; sloveso „splést“ („spletou“) není „spleť“;
+  - trojice s předložkou nebo jednopísmenným slovem („redakcí, lidskou nebo s unslop-cs“) se nehlásí;
+  - krátký běh tří podobně dlouhých vět se v textu s variačním koeficientem aspoň 0,4 nehlásí ani jako informace (nový práh `rytmus_cv_pestry`);
+  - kontrastní obraty ve dvou větách (P1): „Nemusíte X. Stačí Y.“, „Mě nezajímá X. Chci Y.“, anadiplóze se záporem („nemá cenu. Cenu má…“, jen když se záporné sloveso ve druhé větě vrátí kladně), „Nejde jen o X, ale i o Y“ a „X není Y, je to Z“ v přítomném a budoucím čase mimo podmínku; `vzorce.md`, Kontrastní obrat, je jmenuje;
+  - šablonovitá vyváženost „Kdo X, … Kdo Y, …“ ve dvou po sobě jdoucích větách (P2, `kontrast/sablonovita-vyvazenost`);
+  - nová informace `opakovani/opakovane-slovo`: spojovací výraz (tedy, totiž, přitom…) nebo s modelem nosné přídavné jméno, sloveso či příslovce aspoň 4× a víc než 3× na 1 000 slov; je to jiná vada, ne znak AI;
+  - nová informace `stavba/tucna-navesti` (profil blog): tři a víc odstavců otevřených tučným návěstím. Jen informace, protože lidské texty benchmarku jsou bez markdownu a plané poplachy změřit nejde (AI dev: 9 z 435 textů); `vzorce.md`, Formát podle obsahu, má příklad;
+  - `vzorce.md`, Opakovaný obrat: zvrat ohlašovaný pokaždé stejně („Háček ale existuje…“, „Plán B má háček“); jedno „háček“ nález není;
+  - `slova.md`: kalk „typicky (= obvykle)“, slabý sám o sobě;
+  - `SKILL.md`, volání z jiného skillu a psaní: text psala AI, proto gramatické chyby, chybné vazby, nesouhlasící podmět a zkřížené idiomy se rovnou opraví a v seznamu změn mají označení „jiná vada“ místo P;
+  - nový případ 59 (PŘEPIS): smíšený text, odstavec Karla Čapka a odstavec z AI; přepis smí měnit jen AI část;
+  - nepřevzato: „K tomu se ještě vrátím.“ jako výklad pro čtenáře (lidská navigace; nesplněný slib kryje stávající P1) a „nalepený hlas“ jako P1 (míří na komentáře a sloupky, kde skill už plaší, a opravit ho nejde bez vymýšlení).
+  - Ověřeno jen unit testy; měření skriptu na textech benchmarku a evaly podle pokynu autora zatím neběžely.
+- **Plán po eseji „Mapa AI, na které chybí Evropa“, oddíl C (2026-11-26):**
+  - nová kategorie `stavba/ozvena-perexu` (P2, blog a sociální sítě): stejný úsek o 3–5 slovech s aspoň dvěma obsahovými slovy, bez jména a čísla, v prvním a posledním odstavci („model, čipy i pravidla“). Opakované téma se jménem („Evropská unie“) se nehlásí. Neměřeno na textech benchmarku;
+  - rovné uvozovky v textu, který jinak píše „…“, mají kategorii `typografie/nejednotne-uvozovky` s poznámkou „jiná vada“ (dál informace bez P, jak chce SKILL.md);
+  - „podle studie CEIAS“ už vágní autorita není (zkratka jako zdroj, regresní test);
+  - `SKILL.md`, pojistka Délku vět střídej stavbou: nespojovat samostatné věty čárkou ani řetězem „, a“ (autor je po přepisu ručně rozděloval); totéž `psani.md`, bod 6;
+  - `psani.md`, bod 14: v blogu, eseji a článku spisovné tvary i v první osobě („pracuji“, „tyto nástroje“), hovorové jen z podkladů;
+  - `SKILL.md`, pojistka Nic tiše nezmizí: zůstává i základ čísla („40 % datacenter“ se nezmění na „40 % elektřiny“);
+  - `vzorce.md`, Postoj a konkrétnost: hodnoticí slovo autora („bohužel“, „pěkný přehled“, „škoda“) není plastová lidskost. Do `slova.md` výjimka nejde, protože skript bere každý výraz v uvozovkách v odstavci Plastová lidskost jako hledanou frázi;
+  - evaly: případ 60 (přepis krátkých vět bez slepování) a 61 (čistý, hodnoticí slova autora); nespuštěno;
+  - nepřevzato znovu: „nalepený hlas“ a „K tomu se ještě vrátím.“ (důvody výše).
+- **Náměty z redakce článku o unslop-cs (2026-11-29;** autor v dalších kolech sám opravil asi deset míst jako slop a skill je minul):
+  - planý kalk „typických“: položka „typicky (= obvykle)“ z této verze se bez modelu párovala i s přídavným jménem „typický“ (= charakteristický); teď jen příslovce „typicky“;
+  - kalky s AI (`metriky.py`, P2, od tří v textu P1): „verze / text / odpověď / výstup z AI“ a „AI text“, „AI psaní“ (podstatné jméno jako přívlastek); „data z AI centra“ se nehlásí;
+  - `slova.md`, nové frázové kategorie (P2): vágní atribuce („leckdo připíše“, „mnozí tvrdí“, „se připisuje“, „slyším, že“, „říká se, že“) a strojené obraty („ujal se obraz / pojem / termín“, „pro tenhle jev“, „nejvíc mi pomůže“);
+  - `stavba/symetricky-zaver` (P2, blog a sociální sítě): „ať X, nebo Y“ v poslední větě textu; uprostřed textu je to běžná čeština a nehlásí se;
+  - `stavba/oteviraci-vycet` (blog a sociální sítě): text začíná výčtem tří příkladů před slovesem; P2 s modelem, bez něj jen informace, protože sloveso bez modelu nepozná;
+  - `stavba/perex-opakuje` (P2): druhý odstavec opakuje krátký první (do 80 slov) a jejich plnovýznamová slova se překrývají aspoň z 30 % (Jaccard, nový práh `perex_jaccard`, zatím odhad);
+  - `stavba/zkratka-bez-vysvetleni` (informace, blog): zkratka bez rozepsání nebo závorky při prvním výskytu, kromě známých (EU, USA, AI, ČR, DPH…);
+  - `diff.py`: Pravopis přepisu (P0, `--prisne` vrací 1) pro slova, která přepis přidal a porušují český pravopis („maťeřštinou“); slovník nemá, takže pravopisně možné „maštínčinou“ nepozná. `SKILL.md`, výstup přepisu, říká, že se takové slovo opraví;
+  - nezměněno: „špičkového LLM“ zůstává P1 (pravidlo „doložit srovnáním“ sedí, popisný význam pozná jen čtení); posunutý idiom v titulku a gramatika (shoda, čárky, vazby) zůstávají na čtení a v Jiných vadách.
+  - Ověřeno jen unit testy; neměřeno na textech benchmarku.
+- **Nezávislá revize kódu (2026-11-29)** našla chyby, některé už v f8f5e5b; opravené s regresními testy:
+  - vágní autorita se zdrojem: velké písmeno ve třech slovech za frází se bralo jako zdroj, takže „Podle odborníků Česko zaostává.“ ztratilo P0. Teď platí závorka nebo odkaz; za „podle studie / zprávy / průzkumu“ jméno jako první slovo („podle studie MIT“); za „podle odborníků“ jen předložka se jménem („z MIT“); „Studie ukazují…“ zdroj za sebou mít nemůže;
+  - `slova.md`: vysvětlující citace v odstavcích Vágní atribuce a Strojené obraty skript bral jako hledané fráze („odborníky“, „Říká se tomu zesilovač.“); příklady jsou teď v kurzívě. Výjimku „ponech, když věta jmenuje, kdo to říká“ posoudí jen čtení;
+  - „Mě zajímá X. Zajímá mě Y.“ se hlásilo jako kontrast (volitelné „ne“); „Ať X, nebo Y“ na začátku věty se nehlásilo (chybělo `re.I`);
+  - refrén, ozvěna a perex braly odrážky jako odstavce; tučná návěstí se hledala i v bloku kódu;
+  - [f8f5e5b] pravidlo „dopad × dopadnout“ bez modelu rozbilo párování sloves („odemkne“ × „odemknout“, „zvládne“ × „zvládat“); slovesné položky teď nesou značku a pravidlo se na ně nevztahuje;
+  - [f8f5e5b] procenta: s modelem se přídavné jméno v genitivu („25% nových zákazníků“) nehlásilo, bez modelu „30% firem“ zmizelo úplně; teď genitiv P2, 7. pád se nehlásí, ostatní bez modelu informace;
+  - plané poplachy: „X není Y, je to Z“ s podmínkou kdekoli před záporem, s „kdo“, s „ale“ a s hodnocením („je to zvláštní“); „Kdo…? Kdo…?“; „jen X, ale i tak“ a „ale také jsem“; anadiplóze se záporem je P2 („Firma neměla peníze. Peníze měla banka.“); pointa na konci: číslovka slovy a čas jsou konkrétní údaj, „ráno“, „pak“ a podobná slova nejsou souběžná stavba; refrén až od tří slov; ozvěna perexu jen pro výčet se spojkou; otevírací výčet jen s položkami o 2–5 slovech; „AI text“ jen za předložkou, určením nebo na začátku věty („nechal AI text opravit“ ne); dvojznačný podmět ne za předložkou a ne u „v roce 2024“;
+  - drobnosti: „typicky české“ se nehlásí; římské číslice nejsou zkratky; opakované spojovací výrazy se hlásí vždy, nosná slova nejvýš tři; `diff.py` kontroluje pravopis i na začátku věty.
+- **Dvojznačný podmět a předmět** (2026-11-28, podnět: čtenář eseje „Mapa AI, na které chybí Evropa“ se zeptal „Takže AI používá firmy?“): nesklonná zkratka na začátku věty a za slovesem množství, které může být podmětem i předmětem („AI už používá přes třetinu českých firem“). Je to jiná vada, ne vzorec AI: `metriky.py` ji hlásí jako informaci `skladba/dvojznacny-podmet` s výzvou posoudit, jestli jde větu číst obráceně (bez znalosti světa to skript nepozná, „ČEZ zaměstnává přes 20 000 lidí“ hlásí taky). `vzorce.md` (Nová informace na konec) má příklad a opravy, `SKILL.md` ji jmenuje mezi jinými vadami. Regresní testy; neměřeno na textech benchmarku.
 - **`parse.py` a README:** s `python3 -I` se nenačte `ufal.udpipe` z uživatelských balíčků a `parse.py --jobs` tiše visel. README teď instaluje do virtuálního prostředí, `parse.py` při chybějícím balíčku hned skončí s hláškou.
 
 ## 1.0.4 – 2026-11-23

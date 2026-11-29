@@ -53,6 +53,18 @@ class SlovniDiff(unittest.TestCase):
 
 
 class Ztraty(unittest.TestCase):
+    def test_pravopis_prepisu(self):
+        z = diff.ztraty("Píšu mateřštinou.", "Píši maťeřštinou.")
+        self.assertEqual(z["pravopis"], ["maťeřštinou"])
+
+    def test_pravopis_na_zacatku_vety(self):
+        z = diff.ztraty("Mateřština je krásná.", "Maťeřština je krásná.")
+        self.assertEqual(z["pravopis"], ["maťeřština"])
+
+    def test_pravopis_jen_nova_slova_a_bez_jmen(self):
+        z = diff.ztraty("Děti jedou na Ťan-šan.", "Děti jedou na Ťan-šan a koně běží.")
+        self.assertEqual(z["pravopis"], [])
+
     def test_ztrata_cisla(self):
         z = diff.ztraty("Ušetřili jsme 12 tisíc.", "Ušetřili jsme hodně.")
         self.assertEqual(z["cisla"], ["12"])
