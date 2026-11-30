@@ -17,7 +17,7 @@ Skill pro Claude a další agenty, kteří čtou formát `SKILL.md` (Claude Code
 
 **Ručně (Claude Code, Cursor, Codex):** zkopírujte složku [`plugins/unslop-cs/skills/unslop-cs`](https://github.com/PetrHula/unslop-cs/tree/main/plugins/unslop-cs/skills/unslop-cs) z větve `main` do adresáře se skilly, v Claude Code `~/.claude/skills/unslop-cs`.
 
-**Claude.ai a Claude Desktop:** stáhněte `unslop-cs.zip` z [posledního vydání](https://github.com/PetrHula/unslop-cs/releases/latest) a nahrajte ho v nastavení v části Skills.
+**Claude.ai a Claude Desktop:** stáhněte `unslop-cs-<verze>.zip` (například `unslop-cs-1.0.5.zip`) z [posledního vydání](https://github.com/PetrHula/unslop-cs/releases/latest) a nahrajte ho v nastavení v části Skills.
 
 Instalace obsahuje jen skill. Ověřený je s modely Claude, laděný na Claude Sonnet 5.5 se střední úrovní úsilí. Agenti s jinými modely (Gemini, GPT) ho načtou, pokud umí formát Agent Skills, ale jak se na nich chová, nikdo neměřil. V chatu bez přístupu k souborům a bez spouštění kódu platí jen `SKILL.md`: seznamy slov ve `references/` a skript se nepoužijí.
 
