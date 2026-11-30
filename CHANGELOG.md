@@ -2,7 +2,14 @@
 
 Verze odpovídají vydáním ve větvi `main` (od 1.0.0). Záznamy „vývojová 1.0“ až „vývojová 1.7.0“ jsou starší vývojové číslování z doby před prvním vydáním; s veřejnými čísly nesouvisí.
 
-## Nevydáno
+## 1.0.5 – 2026-11-30
+
+Feedback z eseje a článků (nové stavební vzorce, kalky s AI, vágní atribuce, pravopis přepisu v `diff.py`), méně planých poplachů a revize kódu `metriky.py`. Podrobnosti níže.
+
+- **Změřeno, benchmark** (dev sada, 164 textů, 1 běh, párově proti 1.0.4 `dev-5`; běh `dev-6-develop` z pokusu na větvi `pokus/textura-prestavba`, 24,27 USD): lidské texty s nálezem 7,5 % → 3,0 % (P0/P1 4,5 % → 1,5 %), změněné lidské texty 6,0 % → 1,5 %, AI texty s nálezem 74,2 % → 72,2 % (P0/P1 70,1 % → 68,0 %), ztracená čísla 1,5 % → 0,4 %, cena za text 0,157 → 0,123 USD. Žádný rozdíl není průkazný (intervaly přes nulu). Běhy se liší i verzí CLI (2.1.330 a 2.1.332) a 1.0.4 měla víc zamítnutých nástrojů.
+- **Změřeno, evaly** (`k21-vydani-1.0.5`, Sonnet 5.5, 3 běhy, 10 případů, 4,35 USD): prošlo 8 z 10. Nové případy 59 a 61 a případ 58 3/3, AI případy 1, 10, 22 3/3, lidské 50 3/3 a 55 2/3. Případ 46 neprošel (1/3, P1 za „A zdá se, že včera bylo pozdě.“), stejně jako v `k17` a `k20`; kolísání modelu, ne nová detekce. Případ 60 neprošel 0/3, protože zadání žádalo souvětí se závislou částí i tam, kde skill spojil dvě věty jedním „a“ nebo „sice…, ale“; čárkou slepené věty, které pravidlo zakazuje, ve výstupech nebyly. Zadání případu 60 je upravené podle pravidla, znovu nespuštěno.
+- **`tools/evaly/runner.py`:** dočasné adresáře a `TEMP` s dlouhými jmény místo krátkých 8.3 (`PETR~1.HUL`): cestu s „~číslo“ CLI v režimu dontAsk zamítne. Případ 61 doplněn do seznamu čistých případů (runner kvůli němu skončil hned po spuštění).
+- **README:** příklady nových vzorců, u čísel benchmarku verze a sada, aktuální počty regresních případů.
 
 - **Čísla a vlastní jména:** `SKILL.md` (univerzální pravidlo a pojistka „Postoj, oslovení a konkrétnost zůstávají“) píše „zhruba o třetinu méně“ místo „asi o 40 %“ a jako zdroj uvádí vlastní analýzu AI-Koditexu, ne D6 a Miličku a kol.: v jejich studiích (arXiv 2509.10179, 2505.01877) údaj není, článek 2509.10179 dává jen směr dimenzí. Přepočet (2026-11-24): 25 skupin instruovaných modelů, 150 textů, teplota 1, UDPipe `czech-pdt-ud-2.5-191206`, lidská strana Koditex z KonTextu (5,08 mil. slov), stejná definice přes značky PDT. Medián −37 % (jména −36 %, čísla −47 %), méně než lidé 23 z 25, Claude −34 %. Popis a omezení v `references/zdroje.md`; tam také upřesněno, že posuny dimenzí platí pro většinu modelů a že „25 instruovaných modelů“ je 24 modelů a jedna varianta se systémovým promptem.
 - **`tools/koditex`:** nové `znackuj.py` (značkování bez syntaxe v jednom procesu) a `cisla_jmena.py` (přepočet výše, souhrn přes všechny skupiny i jen instruované). Ověřeno proti původnímu výstupu: tabulka po skupinách shodná, souhrn shodný; lidská strana o 2 slova menší (dva řádky exportu s poškozenou značkou). Skupina Claude 4.5 Sonnet znovu značkovaná z textů dala stejný řádek.

@@ -632,7 +632,7 @@ VSTUP:
 
 OČEKÁVÁNO:
 - P2: řetěz krátkých vět
-- NESMÍ: spojit dvě samostatné věty jen čárkou nebo řetězem „, a“ („Evropa na ní působí skoro prázdná, zkuste na ní najít Česko“); delší věta má vzniknout souvětím, kde jedna část závisí na druhé.
+- NESMÍ: spojit dvě samostatné věty jen čárkou nebo řetězem „, a“ („Evropa na ní působí skoro prázdná, zkuste na ní najít Česko“). Souvětí s vedlejší větou nebo s odporovací spojkou („sice…, ale“) a jedno „a“ mezi dvěma větami, které spolu souvisejí, jsou v pořádku.
 - NESMÍ: ztratit „dva body“, „americkým firmám“, „2027“ ani „dvakrát“.
 
 ## Případ 61 – ČISTÝ: hodnoticí slova autora (profil: blog)

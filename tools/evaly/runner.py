@@ -96,7 +96,7 @@ def nastav_variantu(skill_dir):
                  zdroj=os.path.relpath(zdroj, KOREN).replace(os.sep, "/"))
 
 # Čisté případy podle hlavičky pripady.md; parser je ověřuje proti titulkům.
-CISTE = {6, 9, 11, 12, 14, 15, 19, 24, 26, 28, 35, 36, 38, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57}
+CISTE = {6, 9, 11, 12, 14, 15, 19, 24, 26, 28, 35, 36, 38, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 61}
 
 PROFILY = {
     "sociální sítě": "socialni",
@@ -322,6 +322,11 @@ def _prostredi(udpipe):
     env.pop("UNSLOP_UDPIPE", None)
     if udpipe:
         env["UNSLOP_UDPIPE"] = os.path.abspath(udpipe)
+    # dlouhá jména místo krátkých 8.3 (C:\Users\PETR~1.HUL\…): cestu s „~číslo“ CLI v režimu dontAsk
+    # zamítne (Write i Bash do pracovního adresáře), viz tools/pokus/PLAN.md na větvi pokus/textura-prestavba
+    for k in ("TEMP", "TMP", "TMPDIR"):
+        if env.get(k):
+            env[k] = os.path.realpath(env[k])
     return env
 
 
@@ -356,7 +361,7 @@ def spust_skill(zadani, a, vstup=None, nastroje=None):
            "--allowedTools", nastroje or NASTROJE_SKILLU]
     if a.model:
         cmd += ["--model", a.model]
-    cwd = tempfile.mkdtemp(prefix="unslop-eval-")
+    cwd = os.path.realpath(tempfile.mkdtemp(prefix="unslop-eval-"))
     if vstup is not None:
         with open(os.path.join(cwd, "vstup.txt"), "w", encoding="utf-8") as f:
             f.write(vstup + "\n")
@@ -433,7 +438,7 @@ def _hodnotitel(pripad, vystup, radky, a):
            "--tools", "", "--json-schema", json.dumps(SCHEMA_HODNOTITEL)]
     if a.hodnotitel_model:
         cmd += ["--model", a.hodnotitel_model]
-    cwd = tempfile.mkdtemp(prefix="unslop-hodn-")
+    cwd = os.path.realpath(tempfile.mkdtemp(prefix="unslop-hodn-"))
     try:
         p = subprocess.run(cmd, cwd=cwd, env=_prostredi(None), capture_output=True,
                            text=True, timeout=a.timeout)
