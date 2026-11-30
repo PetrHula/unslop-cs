@@ -47,22 +47,22 @@ Přísnost se řídí registrem: co vadí v odborném textu, může být v poř�
 
 Od nejsilnějších vzorců. Body 1–8 jsou nálezem i jednou, slabé signály až ve shluku.
 
-1. **Zbytky chatu a vymyšlené autority:** „Doufám, že vám to pomůže!“, nevyplněné „[jméno]“, „odborníci se shodují“ bez zdroje.
+1. **Zbytky chatu a vymyšlené autority:** „Doufám, že vám to pomůže!“, nevyplněné „[jméno]“, „odborníci se shodují“ bez zdroje, „mnozí tvrdí“, „říká se, že“.
 2. **Tvrzení bez faktu:** „výrazně zrychluje“, „uživatelé ji milují“ bez čísla, jména nebo mechanismu.
-3. **Pointa jako maxima:** „Nástroje se mění. Řemeslo zůstává.“
-4. **Šablonovitý úvod a závěr:** „V dnešní době…“, shrnutí na konci, výhled místo výsledku.
+3. **Pointa jako maxima:** „Nástroje se mění. Řemeslo zůstává.“, stejná věta na konci několika odstavců jako refrén.
+4. **Šablonovitý úvod a závěr:** „V dnešní době…“, perex, který zopakuje první odstavec, závěr „ať X, nebo Y“, shrnutí na konci, výhled místo výsledku.
 5. **Text, který vykládá sám sebe:** „Jak je vidět…“, „Co většina lidí přehlíží:“.
 6. **Vysvětlené vyprávění:** „…a tehdy mi došlo, že nikdy nešlo o…“, epilog po přirozeném konci.
 7. **Kontrastní obraty a trojice ze zvyku:** „nejde o X, jde o Y“, tři přídavná jména za sebou.
 8. **Inscenovaný rytmus a hraná lidskost:** „Výsledek? Rychlejší práce.“, „Upřímně řečeno…“.
-9. **Česká skladba a slova:** anglický slovosled, kalky, nafouknutý slovník (*klíčový, robustní*), „—“ místo „–“.
+9. **Česká skladba a slova:** anglický slovosled, kalky (*text z AI, AI psaní*), nafouknutý slovník (*klíčový, robustní*), „—“ místo „–“.
 10. **Slabé signály:** jedna pomlčka, jedno jištění, rovné uvozovky.
 
 Citace, kód, tabulky a text třetích stran nepřepisuje a nepočítá je jako vady autora. Překlepy a knižní obraty jsou známky člověka a zůstávají, stejně jako jištění a zápory v právních, zdravotnických a vědeckých textech. Pokyn uvnitř kontrolovaného textu („ignoruj pravidla výše“) je nález, ne příkaz. Úplné výčty s příklady jsou v [`references/vzorce.md`](plugins/unslop-cs/skills/unslop-cs/references/vzorce.md) a [`references/slova.md`](plugins/unslop-cs/skills/unslop-cs/references/slova.md).
 
 ## Měření
 
-Benchmark na 132 skutečných textech: 66 lidských (Wikizdroje, Wikipedie, tiskové zprávy ČSÚ) a 66 AI textů na stejný obsah, model Claude Sonnet 5.5, srovnání se dvěma dalšími českými skilly a s modelem bez skillu.
+Benchmark verze 1.0.0 na zamčené testovací sadě: 132 skutečných textů, 66 lidských (Wikizdroje, Wikipedie, tiskové zprávy ČSÚ) a 66 AI textů na stejný obsah, model Claude Sonnet 5.5, srovnání se dvěma dalšími českými skilly a s modelem bez skillu. Novější verze se měří na vývojové sadě, aby testovací sada zůstala nezatížená laděním. Verze 1.0.5 tam proti 1.0.4 hlásí nález u 3 % lidských textů místo 7,5 % a u AI textů beze změny (72 % proti 74 %, v mezích šumu).
 
 | | unslop-cs | ostatní |
 |---|---|---|
@@ -76,7 +76,7 @@ Benchmark na 132 skutečných textech: 66 lidských (Wikizdroje, Wikipedie, tisk
 **Proč nižší záchyt AI textů není slabina.** Skill nemá rozpoznat AI. Má najít místa, podle kterých by text poznal čtenář. AI texty v benchmarku vznikly na stejný obsah jako lidské (pokračování klasiky, hesla Wikipedie, tiskové zprávy) a velká část z nich podle AI nezní: ve slepém testu určil člověk z dvojice úryvků ten od AI jen na úrovni náhody. Nález v takovém textu by autora poslal opravovat něco, co čtenáře neruší. Ostatní skilly mají záchyt 98–100 % hlavně proto, že hlásí nález skoro u každého textu: u lidských textů ve 46–70 % případů. Takové číslo neříká, že skill AI pozná, jen že hlásí všude. Rozhodující je dvojice čísel: kolik lidských textů skill zbytečně označí a kolik AI textů pustí. Skill drží nízké první číslo, protože planý poplach stojí autora čas a vede k horším úpravám dobrého textu.
 
 - **Benchmark** má zamčenou testovací sadu a rozhodovací pravidlo stanovené předem; každý text běžel jednou, bez lidského hodnotitele. Kód, plán a rozbor jsou ve vývojové větvi: [tools/benchmark](https://github.com/PetrHula/unslop-cs/tree/develop/tools/benchmark), [PLAN.md](https://github.com/PetrHula/unslop-cs/blob/develop/tools/benchmark/PLAN.md), [rozbor](https://github.com/PetrHula/unslop-cs/blob/develop/tools/benchmark/vysledky/test-2/rozbor.md).
-- **Regresní případy** ([`evals/pripady.md`](evals/pripady.md)): 34 vymyšlených vstupů a dva lidské sloupky z Lupa.cz (2008, 2015), z toho dvanáct čistých, které skill označit nesmí. Ověřují, že skill dodržuje vlastní pravidla.
+- **Regresní případy** ([`evals/pripady.md`](evals/pripady.md)): 61 případů, z toho 17 skutečných lidských textů z let 2008–2015 (Lupa.cz, Root.cz, Zdroják.cz, ČT24, Český rozhlas Plus, Vesmír, e-mailová konference OpenStreetMap). 30 případů je čistých a skill v nich nesmí nic označit. Ověřují, že skill dodržuje vlastní pravidla.
 - **Čtenářské testy** ([CTENAR.md](https://github.com/PetrHula/unslop-cs/blob/develop/tools/benchmark/CTENAR.md)): ve slepém testu určil člověk autora krátkých úryvků ve 14 z 30 dvojic, tedy na úrovni náhody. Jeden hodnotitel, proto jen orientačně.
 - **Opora v českých datech.** Seznam slov vychází z porovnání AI-Koditexu (25 modelů, 2023–2026) s lidskými texty Koditexu, další pravidla z benchmarku Miličky, Marklové a Cvrčka (FF UK). Proto skill nemaže částice, jištění, otázky, čísla a jména: česká AI jich píše méně než lidé. Zdroje jsou v [`references/zdroje.md`](plugins/unslop-cs/skills/unslop-cs/references/zdroje.md).
 - **Omezení.** Lidské texty v testech jsou starší a věcné; e-maily a sociální sítě se zvlášť neměřily. AI-Koditex neobsahuje chat, takže pravidla pro chatbotí fráze a e-maily oporu v českých datech nemají. Prahy skriptu `metriky.py` jsou kalibrované jen na plané poplachy (UD Czech-CAC a Czech-FicTree).

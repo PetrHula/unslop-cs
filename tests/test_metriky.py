@@ -22,7 +22,7 @@ sys.path.insert(0, SKRIPTY)
 import metriky  # noqa: E402
 
 PRIPADY_MD = os.path.join(TADY, "..", "evals", "pripady.md")
-CISTE = {6, 9, 11, 12, 14, 15, 19, 24, 26, 28, 38, 42}
+CISTE = {6, 9, 11, 12, 14, 15, 19, 24, 26, 28, 38, 42, 61}
 
 # Pro každý zašpiněný případ: seznam (metrika, kategorie-prefix) – aspoň jeden musí
 # padnout se závažností P0–P2. Kategorie odpovídají očekávání v pripady.md.
@@ -52,6 +52,9 @@ OCEKAVANO = {
     23: [("seznamy_slov", "fraze-hrana")],
     25: [("typografie", "dlouha-pomlcka")],
     27: [("seznamy_slov", "uroven-1"), ("seznamy_slov", "uroven-2")],
+    58: [("kontrast", "kontrastni-obrat"), ("vestavene", "dvojteckove-odhaleni"),
+         ("stavba", "pointa-na-konci")],
+    59: [("seznamy_slov", "fraze-uvod"), ("kontrast", "kontrastni-obrat")],
 }
 
 # Kategorie, které musí padnout všechny (ne jen jedna) – kontrolují konkrétní metriky.
@@ -122,7 +125,7 @@ class _Zaklad:
 
     # -- evals ---------------------------------------------------------------
     def test_pocet_pripadu(self):
-        self.assertEqual(len(self.pripady), 36)
+        self.assertEqual(len(self.pripady), 40)
 
     def test_ciste_pripady_bez_p0_p1(self):
         for c in sorted(CISTE):
@@ -237,9 +240,10 @@ class _Zaklad:
         t = "# Kde jsou naše čísla?\n\nText odstavce je tady."
         self.assertTrue(ma(self.analyzuj(t, "prezentace"), "titulky", "upoutavkovy-titulek", "P1"))
 
-    def test_hovorovy_titulek_eseje_je_nalez(self):
+    def test_hovorovy_titulek_je_nalez_mimo_blog(self):
         t = "# Co na školení bylo\n\nText odstavce je tady."
-        self.assertTrue(ma(self.analyzuj(t, "blog"), "titulky", "upoutavkovy-titulek"))
+        self.assertTrue(ma(self.analyzuj(t, "email"), "titulky", "upoutavkovy-titulek"))
+        self.assertFalse(ma(self.analyzuj(t, "blog"), "titulky", "upoutavkovy-titulek"))
 
     def test_seznam_slov_tvary(self):
         v = self.analyzuj("Školení je nedílnou součástí nástupu do firmy.")
@@ -268,6 +272,351 @@ class _Zaklad:
     def test_misto_v_nadpisu(self):
         v = self.analyzuj("# Dialog místo přednášky\n\nNa kurzu se hlavně mluví.")
         self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+
+    # -- esej „Mapa, na které chybí Evropa“ (2026-11-25): vzorce, které skript minul
+    def test_kontrast_obracene_poradi(self):
+        v = self.analyzuj("Celní válka začala v březnu. To už není výpadek služby, to je krach.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+        v = self.analyzuj("Celní válka začala v březnu. To už není výpadek služby. To je krach.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+
+    def test_kontrast_obracene_poradi_podminka_neni_nalez(self):
+        v = self.analyzuj("Pokud to není nutné, je lepší počkat. To není jisté, je třeba to ověřit.")
+        self.assertFalse(ma(v, "kontrast", "kontrastni-obrat"))
+
+    def test_kontrast_jen_ale_i(self):
+        v = self.analyzuj("Za službu se neplatí jen předplatným, ale i tím, že jí dáváte data.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat"))
+
+    def test_dvojtecka_ohlasena_veta(self):
+        v = self.analyzuj("Četl jsem to dvakrát. Mně z toho vyšla jednoduchá věta: platíte vždycky.")
+        self.assertTrue(ma(v, "vestavene", "dvojteckove-odhaleni", "P1"))
+        v = self.analyzuj("Ptal jsem se proč. Odpověď je jednoduchá: nikdo to nechtěl.")
+        self.assertTrue(ma(v, "vestavene", "dvojteckove-odhaleni", "P1"))
+
+    def test_dvojtecka_pred_vyctem_neni_nalez(self):
+        v = self.analyzuj("Ke shrnutí potřebujete tři věci: tabulku, graf a závěr ze zprávy.")
+        self.assertFalse(ma(v, "vestavene", "dvojteckove-odhaleni"))
+
+    def test_pointa_na_konci(self):
+        t = ("Celní válka začala v březnu a firmy čekaly.\n\n"
+             "Firmy si zvykly a trh se přizpůsobil. Na mapě Ameriky jsou datacentra "
+             "a na mapě Evropy jsou jen zákazníci.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "pointa-na-konci", "P1"))
+
+    def test_pointa_s_cislem_neni_nalez(self):
+        t = ("Celní válka začala v březnu a firmy čekaly.\n\n"
+             "Na mapě Ameriky je 40 datacenter a na mapě Evropy jsou 3.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "pointa-na-konci"))
+
+    def test_pointa_jen_na_konci_oddilu(self):
+        t = ("Na mapě Ameriky jsou datacentra a na mapě Evropy jsou zákazníci. "
+             "Clo platí od dubna 2025 pro všechny dovozce.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "pointa-na-konci"))
+
+    def test_dane_neni_uredni(self):
+        v = self.analyzuj("Vláda zvýšila daně a pravidla jsou předem dané.")
+        self.assertFalse(ma(v, "seznamy_slov", "uredni"))
+        v = self.analyzuj("Ten daný problém je vážný.")
+        self.assertTrue(ma(v, "seznamy_slov", "uredni"))
+
+    def test_dopadnout_neni_dopad(self):
+        v = self.analyzuj("Firmy na tom podobně dopadnou jako loni.")
+        self.assertFalse(any(n["text"].lower().startswith("dopadn") for n in v["nalezy"]))
+
+    def test_procenta_pridavne_jmeno_v_7_pade(self):
+        v = self.analyzuj("Dovoz zatížila 100% clem.")
+        self.assertFalse(ma(v, "typografie", "procenta"))
+        v = self.analyzuj("Zatím to neví 25% lidí.")
+        self.assertTrue(ma(v, "typografie", "procenta"))
+
+    # -- esej „Mapa AI, na které chybí Evropa“ (2026-11-26)
+    def test_vagni_autorita_s_pojmenovanym_zdrojem(self):
+        for veta in ("Podle studie MIT AI zrychlí práci.",
+                     "Podle studie Stanfordské univerzity je to jinak.",
+                     "Podle studie OECD z roku 2024 roste dluh."):
+            with self.subTest(veta=veta):
+                self.assertFalse(ma(self.analyzuj(veta), "vestavene", "vagni-autorita"))
+
+    def test_vagni_autorita_bez_zdroje(self):
+        for veta in ("Podle studie to platí obecně.", "Studie ukazují, že Češi čtou méně."):
+            with self.subTest(veta=veta):
+                self.assertTrue(ma(self.analyzuj(veta), "vestavene", "vagni-autorita", "P0"))
+
+    def test_trojice_vlastnich_jmen_je_info(self):
+        t = ("Čipy dodávají firmy s Nvidií, AMD a Qualcommem. Servery staví Dell, HP a Lenovo. "
+             "Data drží Amazon, Google a Microsoft.")
+        self.assertFalse(ma(self.analyzuj(t), "trojice", "trojice"))
+
+    def test_refren_na_konci_odstavcu(self):
+        t = ("Cloud provozují Američané a data leží jinde. O cenách rozhoduje někdo jiný.\n\n"
+             "Evropa má zákony a regulace. O standardech rozhoduje někdo jiný.\n\n"
+             "Firmy platí za dovoz. Nakonec stejně rozhoduje někdo jiný.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "refren", "P1"))
+
+    def test_refren_dvakrat_neni_nalez(self):
+        t = ("Cloud provozují Američané. O cenách rozhoduje někdo jiný.\n\n"
+             "Evropa má zákony. O standardech rozhoduje někdo jiný.\n\n"
+             "Firmy platí za dovoz čipů ze Spojených států a z Tchaj-wanu.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "refren"))
+
+    # -- feedback z eseje (2026-11-25) a článku (2026-11-26)
+    def test_hovorovy_mezititulek_blogu_je_info(self):
+        t = "# Co s tím\n\nText odstavce je tady.\n\n# Kde se můžu mýlit\n\nDalší odstavec."
+        self.assertFalse(ma(self.analyzuj(t, "blog"), "titulky", "upoutavkovy-titulek"))
+        self.assertTrue(ma(self.analyzuj(t, "prezentace"), "titulky", "upoutavkovy-titulek"))
+
+    def test_predstavit_neni_opis(self):
+        v = self.analyzuj("To je diskuse, kde jsem pravidla představil.")
+        self.assertFalse(ma(v, "seznamy_slov", "opis"))
+        v = self.analyzuj("Tato metoda představuje nový přístup k údržbě.")
+        self.assertTrue(ma(v, "seznamy_slov", "opis"))
+
+    def test_spletou_neni_splet(self):
+        v = self.analyzuj("Hledám text, na kterém se pravidla spletou.")
+        self.assertFalse(ma(v, "seznamy_slov", "uroven-1"))
+
+    def test_trojice_s_predlozkou_neni_trojice(self):
+        v = self.analyzuj("Šli jsme tam s redakcí, lidskou nebo s unslop-cs.")
+        self.assertFalse(any(n["kategorie"] == "trojice" for n in v["nalezy"]))
+
+    def test_dvouvetne_kontrasty(self):
+        for t in ("Redaktor nemusí lovit pomlčky. Stačí číst jako čtenář.",
+                  "Mě nezajímá, kdo text napsal. Chci, aby nepůsobil kostrbatě.",
+                  "Nejde jen o samotné představení, ale i o celou atmosféru.",
+                  "Premiéra totiž není konec, je to začátek."):
+            with self.subTest(t=t):
+                self.assertTrue(ma(self.analyzuj(t), "kontrast", "kontrastni-obrat", "P1"))
+
+    def test_anadiploze_se_zaporem_je_p2(self):
+        v = self.analyzuj("Lovit autora proto nemá cenu. Cenu má najít věty, které skřípou.")
+        self.assertTrue(ma(v, "kontrast", "kontrastni-obrat"))
+
+    def test_dvouvetne_kontrasty_neplati(self):
+        for t in ("Nechtěl jít domů. Domů ho nakonec odvezli.",
+                  "Nebyl doma, byl to jeho bratr.",
+                  "Pokud to není nutné, je to zbytečné."):
+            with self.subTest(t=t):
+                self.assertFalse(ma(self.analyzuj(t), "kontrast", "kontrastni-obrat"))
+
+    def test_sablonovita_vyvazenost_kdo(self):
+        v = self.analyzuj("Kdo umí psát, píše s AI rychleji. Kdo text jen vygeneruje, rozešle víc vět.")
+        self.assertTrue(ma(v, "kontrast", "sablonovita-vyvazenost"))
+
+    def test_tucna_navesti(self):
+        t = "**Model.** Trénuje se v Kalifornii.\n\n**Datacentrum.** Stojí v Texasu.\n\n**Čip.** Vyrábí ho Tchaj-wan."
+        v = self.analyzuj(t)
+        self.assertTrue(any(n["kategorie"] == "tucna-navesti" for n in v["nalezy"]))
+        self.assertFalse(any(n["kategorie"] == "tucna-navesti"
+                             for n in self.analyzuj(t, "dokumentace")["nalezy"]))
+
+    def test_rytmus_pestry_bez_sumu(self):
+        t = ("Krátká věta. " + "Tahle věta má zhruba jedenáct slov a pokračuje dál až sem. " * 3 +
+             "Pak přijde dlouhé souvětí, které se táhne přes mnoho slov, protože autor chtěl "
+             "vysvětlit všechno najednou a nezastavil se ani u čárky, kde by čtenář čekal tečku. Ano.")
+        v = self.analyzuj(t)
+        cv = v["metriky"]["rytmus"]["variacni_koeficient"]
+        if cv >= 0.4:
+            self.assertFalse(any(n["kategorie"] == "podobna-delka" and n["zavaznost"] == "info"
+                                 for n in v["nalezy"]))
+
+    # -- plán po eseji „Mapa AI…“, oddíl C (2026-11-26)
+    def test_vagni_autorita_zkratka_ceias(self):
+        v = self.analyzuj("Podle studie CEIAS to platí i pro Česko.")
+        self.assertFalse(ma(v, "vestavene", "vagni-autorita"))
+
+    def test_ozvena_perexu_v_zaveru(self):
+        t = ("Evropě chybí vlastní model, čipy i pravidla, a proto je zákazníkem.\n\n"
+             "Americké firmy staví datacentra v Texasu a v Arizoně.\n\n"
+             "Čína vyrábí vlastní čipy a trénuje modely doma.\n\n"
+             "Dokud Evropa nemá vlastní model, čipy i pravidla, rozhoduje za ni někdo jiný.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "ozvena-perexu"))
+
+    def test_ozvena_jen_tema_neni_nalez(self):
+        t = ("Evropská unie schválila nový zákon o umělé inteligenci.\n\n"
+             "Firmy mají dva roky na přípravu.\n\n"
+             "Dozor povede Evropská komise.\n\n"
+             "Evropská unie tím chce sjednotit pravidla pro celý trh.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "ozvena-perexu"))
+
+    def test_nejednotne_uvozovky(self):
+        v = self.analyzuj("Napsal „ano“ a pak \"ne\".")
+        self.assertTrue(any(n["kategorie"] == "nejednotne-uvozovky" for n in v["nalezy"]))
+        v = self.analyzuj("Napsal \"ano\" a pak \"ne\".")
+        self.assertFalse(any(n["kategorie"] == "nejednotne-uvozovky" for n in v["nalezy"]))
+
+    def test_hodnotici_slova_autora_nejsou_nalez(self):
+        v = self.analyzuj("Bohužel to nevyšlo, ale je to pěkný přehled.")
+        self.assertEqual(nalezy(v, "P2"), [])
+
+    # -- feedback z komentáře čtenáře eseje (2026-11-28)
+    def test_dvojznacny_podmet(self):
+        for t in ("AI už používá přes třetinu českých firem.",
+                  "V Česku AI používá zhruba polovinu velkých firem.",
+                  "EU dnes reguluje 30 % trhu."):
+            with self.subTest(t=t):
+                v = self.analyzuj(t)
+                self.assertTrue(any(n["kategorie"] == "dvojznacny-podmet" for n in v["nalezy"]))
+                self.assertEqual(nalezy(v, "P2"), [])  # jiná vada, ne nález s P
+
+    def test_dvojznacny_podmet_neplati(self):
+        for t in ("Přes třetinu českých firem už používá AI.",
+                  "AI už používá třetina českých firem.",
+                  "Firma AI používá denně."):
+            with self.subTest(t=t):
+                v = self.analyzuj(t)
+                self.assertFalse(any(n["kategorie"] == "dvojznacny-podmet" for n in v["nalezy"]))
+
+    # -- náměty z redakce článku (2026-11-29)
+    def test_typicky_jen_prislovce(self):
+        v = self.analyzuj("Je to seznam typických znaků AI.")
+        self.assertFalse(any(n["kategorie"] == "kalk" for n in v["nalezy"]))
+
+    def test_kalky_z_ai(self):
+        v = self.analyzuj("První verze z AI je rychlá.")
+        self.assertTrue(ma(v, "seznamy_slov", "kalk"))
+        v = self.analyzuj("První verze z AI je rychlá. Textů z AI bude přibývat a AI psaní se zlepší.")
+        self.assertTrue(ma(v, "seznamy_slov", "kalk", "P1"))
+        v = self.analyzuj("Data z AI centra přišla včas.")
+        self.assertFalse(any(n["kategorie"] == "kalk" for n in v["nalezy"]))
+
+    def test_vagni_atribuce_a_strojene_obraty(self):
+        for t, kat in (("Tohle by dnes leckdo připsal AI.", "fraze-vagni-atribuce"),
+                       ("Slyším, že to tak je.", "fraze-vagni-atribuce"),
+                       ("Pro tenhle jev se ujal obraz zesilovače.", "fraze-strojeny-obrat"),
+                       ("Nejvíc mi pomůže váš text.", "fraze-strojeny-obrat")):
+            with self.subTest(t=t):
+                self.assertTrue(ma(self.analyzuj(t), "seznamy_slov", kat))
+
+    def test_symetricky_zaver(self):
+        t = ("Pravidla jsem psal dva měsíce.\n\n"
+             "Pravidla dál ladím, ať označí dobrou větu, nebo propustí neobratnou.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "symetricky-zaver"))
+        t = ("Ať prší, nebo svítí, chodíme ven.\n\nPak se vrátíme domů a uvaříme oběd.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "symetricky-zaver"))
+
+    def test_oteviraci_vycet(self):
+        t = ("Inzerát na novou pozici, zpravodaj pro zaměstnance nebo směrnici o práci z domova "
+             "už dnes nikdo nemusí psát od nuly. AI je napíše za minutu.")
+        self.assertTrue(any(n["kategorie"] == "oteviraci-vycet" for n in self.analyzuj(t)["nalezy"]))
+        t = "Loni v březnu jsme otevřeli pobočku v Brně, Ostravě a Plzni."
+        self.assertFalse(any(n["kategorie"] == "oteviraci-vycet" for n in self.analyzuj(t)["nalezy"]))
+
+    def test_perex_opakuje_prvni_odstavec(self):
+        t = ("AI napíše inzerát na novou pozici i zpravodaj pro zaměstnance za minutu.\n\n"
+             "AI dnes napíše inzerát na novou pozici i zpravodaj pro zaměstnance za minutu, "
+             "takže od nuly nepíše nikdo.\n\n"
+             "Redaktor pak čte a opravuje.")
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "perex-opakuje"))
+        t = ("AI napíše inzerát na novou pozici za minutu.\n\n"
+             "Loni v březnu jsme otestovali tři nástroje na dvaceti inzerátech.\n\n"
+             "Redaktor pak čte a opravuje.")
+        self.assertFalse(ma(self.analyzuj(t), "stavba", "perex-opakuje"))
+
+    def test_zkratka_bez_vysvetleni(self):
+        v = self.analyzuj("Slabší LLM to nezvládne, ale EU to reguluje.")
+        kat = [n["text"] for n in v["nalezy"] if n["kategorie"] == "zkratka-bez-vysvetleni"]
+        self.assertEqual(kat, ["LLM"])
+        v = self.analyzuj("Velký jazykový model (LLM) to zvládne. Slabší LLM ne.")
+        self.assertFalse(any(n["kategorie"] == "zkratka-bez-vysvetleni" for n in v["nalezy"]))
+
+    # -- nezávislá revize kódu (2026-11-29): plané poplachy a chyby
+    def _kat(self, t, kat):
+        return [n for n in self.analyzuj(t)["nalezy"] if n["kategorie"] == kat
+                and n["zavaznost"] != "info"]
+
+    def test_revize_vagni_autorita_podmet_neni_zdroj(self):
+        for t in ("Podle odborníků AI změní svět.", "Podle odborníků Česko zaostává.",
+                  "Výzkumy ukazují Češi spí málo."):
+            with self.subTest(t=t):
+                self.assertTrue(ma(self.analyzuj(t), "vestavene", "vagni-autorita", "P0"))
+        self.assertFalse(ma(self.analyzuj("Podle odborníků z MIT to platí."),
+                            "vestavene", "vagni-autorita"))
+
+    def test_revize_vysvetlivky_slova_md_nejsou_fraze(self):
+        for t in ("Do týmu jsme přibrali dva odborníky na daně.", "Říká se tomu zesilovač."):
+            with self.subTest(t=t):
+                self.assertFalse(any(n["kategorie"].startswith("fraze-") for n in
+                                     self.analyzuj(t)["nalezy"]))
+
+    def test_revize_kontrast_neplati(self):
+        for t in ("Mě zajímá počasí na víkend. Zajímá mě i cena chaty.",
+                  "Petr dnes není doma, je to zvláštní.",
+                  "Myslím, že pokud není hotovo, je to problém.",
+                  "Táta ještě není v důchodu, ale bude to brzy.",
+                  "Kdo není připravený, je to jeho chyba.",
+                  "Mám jen chvilku, ale i tak ti pomůžu.",
+                  "Byl jsem tam jen jednou, ale také jsem se tam ztratil."):
+            with self.subTest(t=t):
+                self.assertEqual(self._kat(t, "kontrastni-obrat"), [])
+        self.assertEqual(self._kat("Kdo za to může? Kdo to zaplatí?", "sablonovita-vyvazenost"), [])
+
+    def test_revize_anadiploze_je_p2(self):
+        v = self.analyzuj("Firma neměla peníze. Peníze měla banka, která jí nepůjčila.")
+        self.assertFalse(ma(v, "kontrast", "kontrastni-obrat", "P1"))
+
+    def test_revize_at_na_zacatku_vety(self):
+        t = "Pravidla jsem psal dva měsíce.\n\nAť označí dobrou větu, nebo propustí neobratnou, ladím dál."
+        self.assertTrue(ma(self.analyzuj(t), "stavba", "symetricky-zaver"))
+
+    def test_revize_odrazky_ani_kod_nejsou_odstavce(self):
+        t = ("Otevírací doba:\n\n- Pondělí: otevřeno celý den.\n- Úterý: otevřeno celý den.\n"
+             "- Středa: otevřeno celý den.")
+        self.assertEqual(self._kat(t, "refren"), [])
+        t = "```\n**Model.** text\n\n**Čip.** text\n\n**Data.** text\n```"
+        self.assertFalse(any(n["kategorie"] == "tucna-navesti" for n in self.analyzuj(t)["nalezy"]))
+
+    def test_revize_slovesa_nout_dal_paruji(self):
+        for t in ("Nový nástroj odemkne potenciál týmu.", "Tým zvládne náročné výzvy."):
+            with self.subTest(t=t):
+                self.assertTrue(ma(self.analyzuj(t), "seznamy_slov", "uroven"))
+
+    def test_revize_procenta_genitiv(self):
+        v = self.analyzuj("Loni přibylo 25% nových zákazníků.")
+        self.assertTrue(ma(v, "typografie", "procenta"))
+        v = self.analyzuj("Asi 30% firem to používá.")
+        self.assertTrue(any(n["kategorie"] == "procenta" for n in v["nalezy"]))
+
+    def test_revize_pointa_vypraveni(self):
+        for t in ("Den byl dlouhý.\n\nDomů jsme dorazili v deset a v deset jsme taky šli spát.",
+                  "Den byl dlouhý.\n\nRáno pršelo, ráno jsme taky odjeli zpátky do města."):
+            with self.subTest(t=t):
+                self.assertEqual(self._kat(t, "pointa-na-konci"), [])
+
+    def test_revize_refren_dve_slova_neplati(self):
+        t = ("Slunce nám přálo celý den.\n\nU jezera pršelo celý den.\n\n"
+             "Na chatě jsme spali celý den.")
+        self.assertEqual(self._kat(t, "refren"), [])
+
+    def test_revize_ozvena_tema_neplati(self):
+        t = ("Článek je o využití umělé inteligence ve školách.\n\nŠkoly zkoušejí nové nástroje.\n\n"
+             "Učitelé si stěžují na čas.\n\nRozhodne využití umělé inteligence ve školách.")
+        self.assertEqual(self._kat(t, "ozvena-perexu"), [])
+
+    def test_revize_oteviraci_vycet_neplati(self):
+        for t in ("Ahoj, dneska a zítra máme zavřeno kvůli inventuře.",
+                  "Ráno, v poledne i večer jsem běhal po parku."):
+            with self.subTest(t=t):
+                self.assertFalse(any(n["kategorie"] == "oteviraci-vycet"
+                                     for n in self.analyzuj(t)["nalezy"]))
+
+    def test_revize_ai_podmet_neni_kalk(self):
+        for t in ("Učitel nechal AI text opravit.", "Protože AI odpověď nezná, vymyslí ji."):
+            with self.subTest(t=t):
+                self.assertFalse(any(n["kategorie"] == "kalk" for n in self.analyzuj(t)["nalezy"]))
+
+    def test_revize_dvojznacnost_predlozka_a_rok(self):
+        for t in ("Podle ČSÚ mzdy vzrostly o 7 procent.", "V ČR žije 10 milionů lidí.",
+                  "EU v roce 2024 vydala nové směrnice."):
+            with self.subTest(t=t):
+                self.assertFalse(any(n["kategorie"] == "dvojznacny-podmet"
+                                     for n in self.analyzuj(t)["nalezy"]))
+
+    def test_revize_drobnosti(self):
+        self.assertFalse(any(n["kategorie"] == "kalk" for n in
+                             self.analyzuj("To je typicky české jídlo.")["nalezy"]))
+        self.assertFalse(any(n["kategorie"] == "zkratka-bez-vysvetleni" for n in
+                             self.analyzuj("Karel IV. založil univerzitu.")["nalezy"]))
 
     def test_trojice_bez_carky_pred_a(self):
         v = self.analyzuj("Nový program je praktický, flexibilní a udržitelný.")

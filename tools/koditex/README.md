@@ -4,8 +4,25 @@ Skripty bez dat a bez modelu. AI-Koditex v2 (LINDAT 11234/1-6189) i model UDPipe
 `czech-pdt-ud-2.5-191206.udpipe` (LINDAT 11234/1-3131, CC BY-NC-SA) do repozitáře nepatří.
 Python spouštějte s `-I`, data držte v samostatné složce.
 
+## Prostředí
+
+`-I` vypne uživatelské balíčky (`pip install --user`, na Windows i výchozí instalaci Pythonu
+z Microsoft Store). `ufal.udpipe` instalovaný tam se pak nenačte: `znackuj.py` spadne na importu
+a `parse.py --jobs` dřív tiše visel, protože Pool donekonečna znovu spouštěl padající workery
+(teď skončí s hláškou). Balíček proto patří do virtuálního prostředí, jehož `site-packages`
+`-I` načte:
+
 ```
-pip install ufal.udpipe
+python3 -m venv ~/kx-venv
+~/kx-venv/bin/python -m pip install ufal.udpipe        # Windows: kx-venv\Scripts\python
+~/kx-venv/bin/python -I -c "import ufal.udpipe"         # kontrola, nesmí nic vypsat
+```
+
+Ve všech příkazech níže pak místo `python3` volejte Python z tohoto prostředí.
+
+## Postup
+
+```
 python3 -I sample.py AI_Koditex_v2_plain_texts.zip vzorek --per-group 150 --temps 100
 python3 -I parse.py czech-pdt-ud-2.5-191206.udpipe vzorek conllu --jobs 2
 python3 -I slova.py extract slova.md slova_polozky.json            # ruční opravy: slova_opravy.json
@@ -21,6 +38,24 @@ python3 -I slova_verdikt.py feat slova_lemmata.json slova_srovnani.csv
 Export z KonTextu (Koditex, `within <chunk mode="wri" & class!="ver" & srclang="cs: čeština"/>`):
 `[]` → frekvence víceúrovňově lemma + tag (CSV, všechny řádky), `<s>[]` → frekvence podle lemmatu
 a počty pěti dotazů do `dotazy.json` (`kx_coz`, `kx_cimz`, `kx_byt_adj_ze`, `kx_korel`, `kx_qmark`).
+
+## Čísla a vlastní jména
+
+Hustota vlastních jmen a čísel zapsaných číslicemi proti lidské referenci (údaj „zhruba o třetinu
+méně“ v `SKILL.md`, popis a omezení v `references/zdroje.md`). Stačí značky bez syntaxe, proto
+`znackuj.py` (jeden proces, asi 70 s na skupinu o 150 textech) místo `parse.py`:
+
+```
+python3 -I sample.py AI_Koditex_v2_plain_texts.zip vzorek --per-group 150 --temps 100
+python3 -I znackuj.py czech-pdt-ud-2.5-191206.udpipe vzorek conllu-tag   # --filtr claude-45-sonnet
+python3 -I cisla_jmena.py lt.csv conllu-tag > cisla_jmena.txt
+```
+
+`lt.csv` je stejný export lemma + tag jako pro `kontext_ref.py`. Definice na obou stranách:
+vlastní jméno = značka `N` a lemma s velkým písmenem, číslo = značka `C=`; UD sloupce (PROPN,
+NUM s číslicí) jsou jen kontrola. Souhrn se tiskne přes všechny skupiny i jen přes instruované
+modely (`chat`); údaj ve skillu je medián instruovaných. Výstup z 2026-11-24: lidé 42,4 jmen
+a 16,3 čísel na 1 000 slov, medián instruovaných −37 % (jména −36 %, čísla −47 %).
 
 ## Rozhodnutí v kódu
 
@@ -41,3 +76,6 @@ a počty pěti dotazů do `dotazy.json` (`kx_coz`, `kx_cimz`, `kx_byt_adj_ze`, `
   na jednotná (my → já), varianty (spíš/spíše, -koliv/-koli), zkratky na plné tvary, „dále“ a „raději“.
   Krátká příčestí trpná jdou do `<VPASS>` (UD je lemmatizuje jako přídavné jméno, ČNK jako sloveso).
 - Tagset ČNK (16 pozic) dává osobu i příčestí minulému; osoba se proto počítá jen u určitých tvarů.
+- **Sloupec značky v exportu KonTextu** se hledá regulárním výrazem; projde jím i lemma o 15–16
+  znacích (DaimlerChrysler, Rakousko-Uhersko). Bere se proto poslední shoda v řádku
+  (`kontext_ref.tag_index`). Do 2026-11-24 se brala první, což posunulo asi 300 slov z 5 mil.

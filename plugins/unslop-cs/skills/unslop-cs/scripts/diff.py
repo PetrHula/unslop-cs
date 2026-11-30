@@ -16,7 +16,9 @@ Návratový kód je 0; s --prisne 1, když ztraty nejsou prázdné.
 Kontrola ztráty porovnává počty výskytů ve zdroji a v nové verzi: čísla (přesná shoda),
 vlastní jména (shoda kmene, bez modelu jen přibližně), částice a jištění ze seznamů
 metriky.py a markery síly tvrzení (příčina, míra, absolutnost; jen info). Co leží v kódu,
-citacích „>“ a URL, se nepočítá.
+citacích „>“ a URL, se nepočítá. Slova, která v nové verzi přibyla a porušují český
+pravopis (ťe, kě, ůl na začátku, žy), hlásí oddíl Pravopis přepisu jako P0; slovník
+nemá, takže pravopisně možný neexistující tvar nepozná.
 """
 import argparse
 import difflib
@@ -160,6 +162,28 @@ def _ubylo(zdroj, nova, filtr):
     return sorted((a - b).elements())
 
 
+# Pravopisná pravidla, která česká slova neporušují: ď/ť/ň před e, i, í (píše se dě, ti,
+# ni), ě po jiné souhlásce než b, p, v, f, m, d, t, n, ů na začátku slova a y po ž, š, č,
+# ř, j. Model při přepisu občas zanese neexistující tvar („maťeřštinou“).
+PRAVOPIS = re.compile(r"[ďťň][eéií]|(?<![bpvfmdtnBPVFMDTN])ě|^ů|[žščřj]y", re.I)
+
+
+def _pravopis(zdroj, nova):
+    """Slova, která přibyla v nové verzi a porušují pravopis. Velké písmeno uvnitř věty
+    (jméno, zkratka) se přeskakuje, cizí jména pravidla neznají; na začátku věty se slovo
+    kontroluje."""
+    znama = {t.lower() for t, _ in zdroj}
+    vys = []
+    for t, zacatek in nova:
+        lo = t.lower()
+        if lo in znama or (t[:1].isupper() and not zacatek) or t.isupper() or \
+                CISLO.search(t) or lo in vys:
+            continue
+        if PRAVOPIS.search(lo):
+            vys.append(lo)
+    return vys
+
+
 def ztraty(pred, po, model=False):
     tp, tn = _tokeny(pred), _tokeny(po)
     slova_p, slova_n = [t.lower() for t, _ in tp], [t.lower() for t, _ in tn]
@@ -170,12 +194,13 @@ def ztraty(pred, po, model=False):
         "jmena": _chybi_podle_kmene(jmena_p, jmena_n),
         "castice": _ubylo(slova_p, slova_n, lambda t: t in CASTICE_JISTENI),
         "zesilovace_sily": _ubylo(slova_p, slova_n, lambda t: t in SILA),
+        "pravopis": _pravopis(tp, tn),
         "priblizne_jmena": not model,
     }
 
 
 def _prazdne(z):
-    return not any(z[k] for k in ("cisla", "jmena", "castice"))
+    return not any(z.get(k) for k in ("cisla", "jmena", "castice", "pravopis"))
 
 
 def _radek_metrik(mp, mn):
@@ -210,8 +235,12 @@ def md(zmeny, z, met):
         out += ["```"]
     else:
         out += ["Beze změny."]
+    if z.get("pravopis"):
+        out += ["", "**Pravopis přepisu (P0)**", "",
+                "Přepis zanesl slovo, které porušuje pravopis: %s. Oprav ho, nebo vrať tvar "
+                "ze zdroje." % ", ".join(z["pravopis"])]
     out += ["", "**Tichá ztráta**", ""]
-    if _prazdne(z):
+    if not any(z[k] for k in ("cisla", "jmena", "castice")):
         out += ["Nic nechybí: čísla, jména, částice ani jištění."]
     else:
         for klic, popis in (("cisla", "čísla"), ("jmena", "jména"),

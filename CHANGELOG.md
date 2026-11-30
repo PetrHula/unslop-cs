@@ -1,5 +1,21 @@
 # Změny
 
+## 1.0.5 – 2026-11-30
+
+Nové stavební vzorce z redakce esejí a článků, méně planých poplachů.
+
+- **Nové vzorce:** refrén (stejná věta na konci několika odstavců), ozvěna perexu v závěru, perex, který opakuje první odstavec, symetrický závěr „ať X, nebo Y“, otevírací výčet, obrácený kontrastní obrat („To už není X, to je Y“), ohlášená věta před dvojtečkou, pointa na konci oddílu, kontrastní obraty ve dvou větách, šablonovitá vyváženost „Kdo X… Kdo Y…“.
+- **Slova a fráze:** kalky s AI („text z AI“, „AI psaní“), vágní atribuce („mnozí tvrdí“, „říká se, že“), strojené obraty, „typicky“ ve smyslu „obvykle“.
+- **Méně planých poplachů:** hovorový mezititulek v blogu, „představit“, „spletou“, trojice jmen a zkratek, vágní autorita se jménem zdroje („podle studie MIT“), slovesa a podstatná jména se stejným kmenem, procenta v 7. pádě.
+- **Jiné vady (jen informace):** opakované slovo, tučná návěstí, zkratka bez vysvětlení, dvojznačný podmět („AI používá přes třetinu firem“), nejednotné uvozovky.
+- **Přepis:** nespojuje samostatné věty čárkou, zachová základ čísla; `diff.py` hlásí pravopisné chyby, které přepis přidal. Při volání z jiného skillu a v režimu psaní se gramatické chyby rovnou opraví.
+- **Čísla a jména:** údaj o tom, o kolik méně čísel a jmen píše česká AI, je přepočtený na AI-Koditexu (zhruba o třetinu).
+
+### Změřeno
+
+- **Benchmark na dev sadě, párově s 1.0.4** (stejných 164 textů, Claude Sonnet 5.5, 1 běh): lidské texty s nálezem 7,5 % → 3,0 %, změněné lidské texty 6,0 % → 1,5 %, AI texty s nálezem 74 % → 72 %, ztracená čísla 1,5 % → 0,4 %. Rozdíly nejsou průkazné.
+- **Regresní případy** (10 případů, 3 běhy): prošlo 8; neprošel lidský případ 46, který kolísá i v dřívějších verzích, a případ 60, jehož zadání bylo přísnější než pravidlo (upraveno).
+
 ## 1.0.4 – 2026-11-23
 
 Termíny se nepřekládají ani nevymýšlejí, samotná dlouhá pomlčka už není P1.
