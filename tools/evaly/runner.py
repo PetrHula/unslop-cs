@@ -113,7 +113,15 @@ PROFILY = {
 # `Bash` je pustí, to runner nepovoluje). Model pak skript nespustil (4 až 10 běhů z 90
 # v k5). Runner proto text sám uloží do vstup.txt v pracovním adresáři; model ho jen
 # předá skriptu, což pravidlo Bash(python3 *) pustí.
-NASTROJE_SKILLU = "Skill Read Write Glob Grep Bash(python3 *) Bash(python *) Bash(py *)"
+# Bash(cd *) a Bash(head *): skill pouští skript jako `cd <adresář> && python … | head`; bez nich CLI
+# v režimu dontAsk celý složený příkaz zamítne. Tvar se závorkami `( … || … )` zamítne i s nimi
+# (sondy 2026-12-01, CLI 2.1.333), proto zadání říká, jak skript pustit (PROSTREDI).
+NASTROJE_SKILLU = "Skill Read Write Glob Grep Bash(python3 *) Bash(python *) Bash(py *) Bash(cd *) Bash(head *)"
+
+# Popis prostředí pro běh skillu, ne pokyn ke kontrole: interpret je znám, záložní řetěz není potřeba.
+PROSTREDI = ("Interpret na tomto stroji je `python`. Skripty skillu spouštěj jedním jednoduchým příkazem "
+             "`python <cesta ke skriptu> vstup.txt --profil <profil>`, bez závorek, bez `||` "
+             "a bez záložního interpretu.\n")
 
 # Výstupy, které nejsou prací skillu, ale selháním prostředí. claude -p je
 # vrací i s podtypem „success“ (limit session).
@@ -358,7 +366,7 @@ def spust_skill(zadani, a, vstup=None, nastroje=None):
     cmd = ["claude", "-p", zadani, "--output-format", "stream-json", "--verbose",
            "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "project",
            "--plugin-dir", SKILL["plugin_dir"], "--permission-mode", "dontAsk",
-           "--allowedTools", nastroje or NASTROJE_SKILLU]
+           "--allowedTools", nastroje or getattr(a, "nastroje", None) or NASTROJE_SKILLU]
     if a.model:
         cmd += ["--model", a.model]
     cwd = os.path.realpath(tempfile.mkdtemp(prefix="unslop-eval-"))
@@ -419,6 +427,21 @@ def spust_skill(zadani, a, vstup=None, nastroje=None):
     return out
 
 
+_SKRIPT = re.compile(r"(?:metriky|diff)[.]py")
+
+
+def skript_v_behu(zaznam):
+    """Jak dopadl skript skillu (metriky.py, diff.py) v jednom běhu: None = skill ho nezkusil,
+    False = každý pokus CLI zamítlo, True = aspoň jeden příkaz se skriptem prošel oprávněními.
+    Bez toho není vidět, že eval měří čtení bez skriptu."""
+    pokusu = sum(1 for c in zaznam.get("prikazy") or [] if _SKRIPT.search(c))
+    if not pokusu:
+        return None
+    zamitnuto = sum(1 for z in zaznam.get("zamitnuto") or []
+                    if z.get("nastroj") == "Bash" and _SKRIPT.search(z.get("vstup") or ""))
+    return pokusu > zamitnuto
+
+
 def spust_hodnotitele(pripad, vystup, radky, a):
     """Vrátí (verdikty, mimo, cena, chyba, tokeny). Selhání prostředí opakuje."""
     v, pokusy, infra = _s_opakovanim(_hodnotitel, a, pripad, vystup, radky, a)
@@ -475,7 +498,8 @@ def _bile(s):
 
 def jeden_beh(pripad, beh, a):
     vzor = ZADANI_PREPIS if pripad.typ == "prepis" else ZADANI_KONTROLA
-    soubor = "" if a.bez_vstupu else "Stejný text je uložený v souboru vstup.txt (UTF-8) v pracovním adresáři.\n"
+    soubor = "" if a.bez_vstupu else ("Stejný text je uložený v souboru vstup.txt (UTF-8) v pracovním adresáři.\n"
+                                      + PROSTREDI)
     zadani = vzor.format(profil=pripad.profil, profil_id=PROFILY[pripad.profil], vstup=pripad.vstup,
                          soubor=soubor)
     j = SKILL["jmeno"]
@@ -675,6 +699,12 @@ def zprava(pripady, vysledky, meta, srovnani):
                 else "vstup.txt runner nevytváří, text ukládá model"))
     r.append(f"- Zamítnuté nástroje: {meta['zamitnuto']} běhů z {meta['behu_celkem']} "
              f"(podrobnosti v `behy.json`, pole `zamitnuto`)")
+    if "skript_bezel" in meta:
+        r.append(f"- Skript skillu (metriky.py, diff.py): prošel v {meta['skript_bezel']} bězích "
+                 f"z {meta['behu_celkem']}, zamítnut v {meta['skript_zamitnut']}, "
+                 f"skill ho nezkusil v {meta['skript_nezkusil']}"
+                 + (" – **většina běhů měří čtení bez skriptu**"
+                    if meta["skript_bezel"] * 2 < meta["behu_celkem"] else ""))
     r.append(f"- Cena celkem: {meta['cena']:.2f} USD")
     r += _radky_tokenu(meta)
     if meta.get("cteni_referenci"):
@@ -729,6 +759,8 @@ def main():
     ap.add_argument("--hodnotitel-model", help="model hodnotitele (výchozí podle claude)")
     ap.add_argument("--udpipe", help="cesta k modelu UDPipe; bez ní běží skript bez modelu")
     ap.add_argument("--timeout", type=int, default=900, help="limit jednoho volání v s")
+    ap.add_argument("--nastroje", help="seznam pro --allowedTools místo výchozího (NASTROJE_SKILLU); "
+                                       "případy s vlastním seznamem ho nepřebírají")
     ap.add_argument("--opakovani", type=int, default=3,
                     help="kolikrát zopakovat volání po chybě infrastruktury (výchozí 3)")
     ap.add_argument("--pauza", type=int, default=30,
@@ -817,7 +849,10 @@ def main():
         "udpipe": a.udpipe or "vypnutý",
         "cena": sum(z.get("cena") or 0 for v in vysledky.values() for z in v["behy"]),
         "max_mimo": a.max_mimo,
-        "nastroje_skillu": NASTROJE_SKILLU,
+        "nastroje_skillu": a.nastroje or NASTROJE_SKILLU,
+        "skript_bezel": sum(skript_v_behu(z) is True for v in vysledky.values() for z in v["behy"]),
+        "skript_zamitnut": sum(skript_v_behu(z) is False for v in vysledky.values() for z in v["behy"]),
+        "skript_nezkusil": sum(skript_v_behu(z) is None for v in vysledky.values() for z in v["behy"]),
         "vstup_v_souboru": not a.bez_vstupu,
         "zamitnuto": sum(bool(z.get("zamitnuto")) for v in vysledky.values() for z in v["behy"]),
         "behu_celkem": sum(len(v["behy"]) for v in vysledky.values()),
