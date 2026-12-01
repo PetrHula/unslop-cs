@@ -33,7 +33,10 @@ def otisk_adresare(cesta, vynechat=("evals", "__pycache__", ".git")):
     """sha256 obsahu adresáře (názvy a obsahy souborů), prvních 12 znaků."""
     h = hashlib.sha256()
     for koren, adresare, soubory in sorted(os.walk(cesta)):
-        adresare[:] = sorted(d for d in adresare if d not in vynechat)
+        # sorted() projde celý strom předem, takže prořezání adresare[:] by nic nevynechalo
+        # (__pycache__ pak měnil otisk při každém spuštění skriptu skillu); vynechává se podle cesty
+        if any(c in vynechat for c in os.path.relpath(koren, cesta).split(os.sep)):
+            continue
         for s in sorted(soubory):
             with open(os.path.join(koren, s), "rb") as f:
                 h.update(os.path.relpath(os.path.join(koren, s), cesta).encode() + f.read())
@@ -45,6 +48,7 @@ class Adapter:
     plugin_dir = None      # adresář pluginu pro --plugin-dir, nebo None
     skill = None           # podřetězec vstupu nástroje Skill, podle kterého se pozná načtení
     nastroje = None        # --allowedTools; None = bez nástrojů
+    jen_povolene = False   # True: --tools jen s nástroji z `nastroje`, ostatní model nevidí
     vstup_v_souboru = False
     zavaznost = {}         # štítek skillu (malými písmeny) -> společná úroveň
     otisk_cesta = None
@@ -134,6 +138,7 @@ class Obecny(Adapter):
             self.otisk_cesta = cesta(spec.get("otisk", spec["plugin_dir"]))
         self.skill = spec.get("skill") or jmeno
         self.nastroje = spec.get("nastroje", "Skill Read Glob Grep")
+        self.jen_povolene = bool(spec.get("jen_povolene", False))
         self.vstup_v_souboru = spec.get("vstup_v_souboru", False)
         self.zavaznost = spec.get("zavaznost", {})
         self.vyvolani = spec.get("vyvolani", f"Použij skill {self.skill}.")

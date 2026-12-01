@@ -22,6 +22,28 @@ from cli import InfraChyba, infra_chyba, tokeny_z_usage, zavolej
 _VERZE = re.compile(r"<<<VERZE\s*\n(.*?)\n\s*VERZE>>>", re.S)
 
 
+def zakladni_nastroje(nastroje):
+    """Názvy nástrojů ze seznamu pro --allowedTools: "Read Bash(python *) Bash(cd *)" -> ["Read", "Bash"]."""
+    vysledek = []
+    for jmeno in re.findall(r"([A-Za-z_][\w-]*)(?:\([^)]*\))?", nastroje):
+        if jmeno not in vysledek:
+            vysledek.append(jmeno)
+    return vysledek
+
+
+def zkrat_vstup(vstup):
+    """Vstup nástroje pro záznam chyby. Příkaz shellu do 400 znaků, aby byla vidět celá skladba
+    složeného příkazu; tělo heredocu (text korpusu) se vynechá. Ostatní vstupy do 160 znaků."""
+    if vstup is None:
+        return None
+    if isinstance(vstup, dict) and isinstance(vstup.get("command"), str):
+        prikaz = vstup["command"]
+        if "<<" in prikaz:
+            prikaz = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?\n.*?(?:\n\1\b|\Z)", r"<<\1 … \1", prikaz, flags=re.S)
+        return prikaz[:400]
+    return json.dumps(vstup, ensure_ascii=False)[:160]
+
+
 def spust(adapter, text, model, timeout=900, effort=None):
     zadani = adapter.zadani(text)
     cmd = ["claude", "-p", zadani, "--output-format", "stream-json", "--verbose",
@@ -36,6 +58,16 @@ def spust(adapter, text, model, timeout=900, effort=None):
     env = dict(os.environ)
     env.pop("UNSLOP_UDPIPE", None)
     cwd = tempfile.mkdtemp(prefix="unslop-bench-skill-")
+    # Dlouhá jména místo krátkých 8.3 (C:\Users\PETR~1.HUL\…): cestu s „~číslo“ CLI bere jako podezřelou,
+    # chce ruční potvrzení a v režimu dontAsk ji zamítne (Write i Bash do pracovního adresáře).
+    # Za řádkem s tempfile, aby se nezměnil blok příkazu pro převzetí (benchmark._blok_prikazu).
+    cwd = os.path.realpath(cwd)
+    for k in ("TEMP", "TMP", "TMPDIR"):
+        if env.get(k):
+            env[k] = os.path.realpath(env[k])
+    if adapter.nastroje and getattr(adapter, "jen_povolene", False):
+        # nepovolené nástroje (PowerShell, WebSearch…) model neuvidí, takže je nezkouší a nedostane zamítnutí
+        cmd += ["--tools", ",".join(zakladni_nastroje(adapter.nastroje))]
     if effort:  # mimo blok příkazu výše, aby starší běhy bez effortu šly převzít (benchmark._blok_prikazu)
         cmd += ["--effort", effort]
     if adapter.vstup_v_souboru:
@@ -78,7 +110,7 @@ def spust(adapter, text, model, timeout=900, effort=None):
                     # jen začátek příkazu a chyby: k diagnóze stačí, text korpusu se tam nemá dostat celý
                     out["chyby_nastroju"].append({
                         "nastroj": nazev, "zamitnuto": zam,
-                        "vstup": json.dumps(vstup, ensure_ascii=False)[:160] if vstup is not None else None,
+                        "vstup": zkrat_vstup(vstup),
                         "chyba": str(c.get("content"))[:240]})
         elif u.get("type") == "result":
             out["vystup"] = u.get("result") or ""

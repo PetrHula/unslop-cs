@@ -2,6 +2,15 @@
 
 Verze odpovídají vydáním ve větvi `main` (od 1.0.0). Záznamy „vývojová 1.0“ až „vývojová 1.7.0“ jsou starší vývojové číslování z doby před prvním vydáním; s veřejnými čísly nesouvisí.
 
+## Nevydáno
+
+- **Harness benchmarku** (přeneseno z větve `pokus/textura-prestavba`, skill beze změny):
+  - `spoustec.py`: pracovní adresář a `TEMP`/`TMP`/`TMPDIR` s dlouhými jmény místo krátkých 8.3 (`PETR~1.HUL`), stejně jako `runner.py` v 1.0.5; cestu s „~číslo“ CLI v režimu dontAsk zamítne. Záznam zamítnutého příkazu (`zkrat_vstup`) má 400 znaků místo 160 a tělo heredocu (text korpusu) vynechává.
+  - Konfigurace skillu může mít `"jen_povolene": true`: `spoustec.py` pak předá `--tools` jen s nástroji ze seznamu `nastroje`, takže model nepovolené nástroje (PowerShell, WebSearch) nevidí a nezkouší. Do otisku zadání (`benchmark.puvod`) se příznak počítá jen tehdy, když je zapnutý; staré běhy jdou dál převzít.
+  - `adaptery.otisk_adresare`: `__pycache__`, `evals` a `.git` se z otisku skillu opravdu vynechávají (prořezání uvnitř `sorted(os.walk())` nic nevynechalo a otisk se měnil po každém spuštění skriptu skillu). Otisk čistého stromu je stejný jako dřív.
+  - `benchmark.py --bez-lidskych`: vynechá lidské texty až po výběru, výběr AI textů je stejný.
+  - Nové `tests/test_harness.py` (6 testů). Nepřeneseno: typy případů PŘESTAVBA, PSANÍ a PŘEPIS AI v `runner.py` (mění zadání hodnotitele pro všechny případy a patří k případům 62–68) a změny `psani.py`.
+
 ## 1.0.5 – 2026-11-30
 
 Feedback z eseje a článků (nové stavební vzorce, kalky s AI, vágní atribuce, pravopis přepisu v `diff.py`), méně planých poplachů a revize kódu `metriky.py`. Podrobnosti níže.

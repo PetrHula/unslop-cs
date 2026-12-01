@@ -219,7 +219,9 @@ def puvod(adapter, t, cfg):
     Běh se smí převzít do jiného štítku, jen když se všechno shoduje."""
     return {"otisk": otisk(adapter),
             "zadani_sha": sha_textu(adapter.zadani(t["text"]), adapter.nastroje, adapter.vstup_v_souboru,
-                                    bool(adapter.plugin_dir)),
+                                    bool(adapter.plugin_dir),
+                                    # jen když platí, aby se staré otisky zadání nezměnily
+                                    *(["jen_povolene"] if getattr(adapter, "jen_povolene", False) else [])),
             "model_pozadovany": cfg["behy"]["model_skillu"],
             "effort": cfg["behy"].get("effort_skillu"),
             "extraktor_sha": sha_textu(spoustec.ZADANI_EXTRAKTOR, json.dumps(spoustec.SCHEMA_EXTRAKTOR,
@@ -584,7 +586,8 @@ def zprava(meta, souhrn, srovnani_list, skilly):
     r = [f"# Benchmark skillů: {meta['stitek']}", "",
          f"- Datum: {meta['datum']}; sada: {meta['sada']}; textů: {meta['textu']} "
          f"(lidských {meta['lidskych']}, AI {meta['ai']}); běhů na text: {meta['behy']}"
-         + ("; jen rozhodovací vrstvy (bez aikoditex, cac, fictree)" if meta.get("jen_rozhodovaci") else ""),
+         + ("; jen rozhodovací vrstvy (bez aikoditex, cac, fictree)" if meta.get("jen_rozhodovaci") else "")
+         + ("; bez lidských textů (AI texty z téhož výběru)" if meta.get("bez_lidskych") else ""),
          f"- Commit: `{meta['commit']}`; otisky skillů: "
          + ", ".join(f"{k} `{v}`" for k, v in meta["otisky"].items()),
          f"- Model skillu: {meta['model_skillu']} (effort {meta.get('effort_skillu') or 'výchozí'}"
@@ -679,6 +682,9 @@ def main():
     ap.add_argument("--jen-rozhodovaci", action="store_true",
                     help="vynechat texty domácích vrstev (aikoditex, cac, fictree) až po výběru; "
                          "výběr zbytku je stejný jako bez přepínače")
+    ap.add_argument("--bez-lidskych", action="store_true",
+                    help="vynechat lidské texty až po výběru; výběr AI textů je stejný jako bez přepínače "
+                         "(pro zadání, které říká, že text psala AI)")
     ap.add_argument("--jen-prevzate", action="store_true",
                     help="jen přepočet metrik z převzatých běhů; skončí chybou, kdyby měl nějaký skill platit")
     a = ap.parse_args()
@@ -699,6 +705,8 @@ def main():
     vybrane = vyber(nacti_texty(data, a.sada), cfg, a, rnd)
     if a.jen_rozhodovaci:
         vybrane = [t for t in vybrane if t["vrstva"] not in DOMACI]
+    if a.bez_lidskych:
+        vybrane = [t for t in vybrane if t["y"] == 1]
     t_of = {t["tid"]: t for t in vybrane}
     print(f"textů {len(vybrane)} (lidských {sum(t['y'] == 0 for t in vybrane)}), skillů {len(skilly)}, "
           f"běhů {pocet_behu}", flush=True)
@@ -797,7 +805,7 @@ def main():
             "prevzato": sum(bool(z.get("prevzato_z")) for z in behy),
             "prevzato_ze": sorted({z["prevzato_z"] for z in behy if z.get("prevzato_z")}),
             "vyber_seed": a.vyber_seed or a.stitek, "lidskych_vzorek": a.lidskych, "aikoditex": a.aikoditex,
-            "jen_rozhodovaci": a.jen_rozhodovaci}
+            "jen_rozhodovaci": a.jen_rozhodovaci, "bez_lidskych": a.bez_lidskych}
     for nazev, obsah in (("data.json", data_info), ("modely.json", {"skill": modely,
                                                                    "effort_skillu": b.get("effort_skillu"),
                                                                    "soudce": b["model_soudce"],
