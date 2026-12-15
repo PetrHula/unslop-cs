@@ -137,7 +137,9 @@ class Rozhrani(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             diff.main([pa, pb, "--format", "json", "--metriky"])
         v = json.loads(buf.getvalue())
-        self.assertEqual(set(v), {"zmeny", "ztraty", "priklonky", "presuny", "metriky"})
+        self.assertEqual(set(v), {"zmeny", "ztraty", "priklonky", "presuny", "nalezy",
+                                  "metriky"})
+        self.assertIsNone(v["nalezy"])
         self.assertIn("radek", v["metriky"])
         self.assertTrue(v["metriky"]["radek"].startswith("Metriky před → po:"))
 
@@ -150,6 +152,85 @@ class Rozhrani(unittest.TestCase):
             diff.main([pa, pb])
         self.assertIn("Beze změny.", buf.getvalue())
 
+
+
+class NoveNalezy(unittest.TestCase):
+    def n(self, pred, po):
+        import metriky
+        return diff.nove_nalezy(pred, po, metriky.analyzuj(pred), metriky.analyzuj(po))
+
+    def test_nalez_ve_zmenene_vete(self):
+        v = self.n("Je to dobrý plán. Praha je velká.", "Je to špičkový plán. Praha je velká.")
+        self.assertEqual([(x["zavaznost"], x["text"]) for x in v], [("P1", "špičkový")])
+
+    def test_nezmenena_veta_se_nehlasi(self):
+        self.assertEqual(self.n("Je to špičkový plán. Praha je velká.",
+                                "Je to špičkový plán. Praha je malá."), [])
+
+    def test_zdedeny_nalez_se_nehlasi(self):
+        self.assertEqual(self.n("Je to špičkový plán pro Prahu.",
+                                "Je to špičkový plán pro Brno."), [])
+
+    def test_presunuta_veta_se_nehlasi(self):
+        self.assertEqual(self.n("Praha je velká. Je to špičkový plán.",
+                                "Je to špičkový plán. Praha je velká."), [])
+
+    def test_nalez_v_nove_vete(self):
+        v = self.n("Praha je velká.", "Praha je velká. Má klíčový význam.")
+        self.assertEqual([x["text"] for x in v if x["zavaznost"] == "P1"], ["klíčový"])
+
+    def test_zmeneny_titulek_s_nalezem_ve_zdroji(self):
+        self.assertEqual(self.n("# Úvod\n\nText je tu.\n\n## Co z fotek dostane AI\n\nDalší text.",
+                                "# Úvod\n\nText je tu.\n\n## Co z fotek získá AI\n\nDalší text."), [])
+
+    def test_nalez_jinde_ve_zdroji_nekryje_novy(self):
+        v = self.n("Je to špičkový tým. Praha je velká. Brno je malé.",
+                   "Je to špičkový tým. Praha je velká. Brno je špičkové.")
+        self.assertEqual([x["text"] for x in v if x["zavaznost"] == "P1"], ["špičkové"])
+
+    def test_poradi_podle_zavaznosti(self):
+        v = self.n("Praha.", "Firma nabízí robustní a klíčový nástroj.")
+        self.assertEqual(v[0]["zavaznost"], "P1")
+
+
+class RozhraniNalezy(unittest.TestCase):
+    _soubory = Rozhrani._soubory
+
+    def _main(self, a, b, *arg):
+        import io
+        import contextlib
+        pa, pb = self._soubory(a, b)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            kod = diff.main([pa, pb] + list(arg))
+        return kod, buf.getvalue()
+
+    def test_md_oddil_jen_s_prepinacem(self):
+        _, out = self._main("Je to dobrý plán.", "Je to špičkový plán.")
+        self.assertNotIn("Nálezy v upravených větách", out)
+        _, out = self._main("Je to dobrý plán.", "Je to špičkový plán.", "--nalezy")
+        self.assertIn("Nálezy v upravených větách", out)
+        self.assertIn("P1 ř. 1: [seznamy_slov/uroven-1] „špičkový“", out)
+
+    def test_md_bez_noveho_nalezu(self):
+        _, out = self._main("Je to dobrý plán.", "Je to slušný plán.", "--nalezy")
+        self.assertIn("Upravené věty nemají nový nález metriky.py.", out)
+
+    def test_prisne_s_novym_p1(self):
+        self.assertEqual(self._main("Je to dobrý plán.", "Je to špičkový plán.",
+                                    "--nalezy", "--prisne")[0], 1)
+        self.assertEqual(self._main("Je to dobrý plán.", "Je to špičkový plán.",
+                                    "--prisne")[0], 0)
+
+    def test_prisne_info_nevadi(self):
+        self.assertEqual(self._main("Firma má řešení.", "Firma nabízí řešení.",
+                                    "--nalezy", "--prisne")[0], 0)
+
+    def test_json_klic_nalezy(self):
+        import json
+        _, out = self._main("Je to dobrý plán.", "Je to špičkový plán.",
+                            "--nalezy", "--format", "json")
+        self.assertEqual([n["text"] for n in json.loads(out)["nalezy"]], ["špičkový"])
 
 
 class PresunutyUdaj(unittest.TestCase):

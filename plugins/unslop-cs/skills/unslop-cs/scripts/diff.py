@@ -3,7 +3,7 @@
 """
 Slovní diff po větách a kontrola tiché ztráty pro přepis českého textu.
 
-    python3 diff.py pred.txt po.txt [--format md|json|oboje] [--metriky]
+    python3 diff.py pred.txt po.txt [--format md|json|oboje] [--metriky] [--nalezy]
                     [--profil blog] [--udpipe cesta] [--prisne]
 
 Jen standardní knihovna. Nezávisí na locale ani na gitu. Věty, maskování kódu a citací,
@@ -11,7 +11,13 @@ kmeny pro skloňovaná jména a seznamy slov bere z metriky.py ve stejné složc
 
 Výstup md: slovní diff (jen změněné věty, značky [-smazáno-] a {+přidáno+}), oddíl
 Tichá ztráta a s --metriky řádek metrik před → po. Výstup json: zmeny, ztraty, metriky.
-Návratový kód je 0; s --prisne 1, když ztraty nejsou prázdné nebo přepis zanesl příklonku.
+Návratový kód je 0; s --prisne 1, když ztraty nejsou prázdné, přepis zanesl příklonku
+nebo (s --nalezy) přibyl nález P0 či P1.
+
+S --nalezy oddíl Nálezy v upravených větách vypíše nálezy metriky.py, které leží ve
+změněných nebo nových větách a v odpovídajícím úseku zdroje neměly dvojče (stejná metrika,
+kategorie a text, u titulků stačí metrika a kategorie). Slouží ke kontrole ruční
+úpravy: co úprava zdědila, nehlásí. json má klíč nalezy (bez přepínače null).
 
 Kontrola ztráty porovnává počty výskytů ve zdroji a v nové verzi: čísla (přesná shoda),
 vlastní jména (shoda kmene, bez modelu jen přibližně), částice a jištění ze seznamů
@@ -306,6 +312,76 @@ def presunute_udaje(zmeny):
     return vys
 
 
+# Nálezy v upravených větách (--nalezy). Kontrola ruční úpravy: metriky.py běží na celém
+# textu (kvůli opakování a pozici v oddílu), ale hlásí se jen nález, který leží ve větě,
+# jež ve zdroji není, a který v odpovídajícím úseku zdroje neměl dvojče. Úseky páruje
+# difflib po větách jako slovni_diff. Dvojče je nález se stejnou metrikou, kategorií
+# a textem; u titulků stačí stejná metrika a kategorie, protože nález nese celý titulek.
+# Slop, který úprava zdědila, nehlásí; ten patří do běžné kontroly.
+def _vety_s_pozici(text):
+    masked = _maskuj(text)
+    out = []
+    for a, b in metriky.deleni_vet_pravidla(masked, 0, len(masked)):
+        v = re.sub(r"[ \t\r\n]+", " ", masked[a:b]).strip()
+        if v:
+            out.append((v, a, b))
+    return out
+
+
+def _zmenene_bloky(pred, po):
+    """Dvojice (rozsahy vět zdroje, rozsahy vět nové verze) pro každý změněný úsek.
+    Věta, která beze změny stojí i ve druhé verzi (jen se přesunula), do úseku nepatří."""
+    a, b = _vety_s_pozici(pred), _vety_s_pozici(po)
+    va, vb = [v for v, _, _ in a], [v for v, _, _ in b]
+    sa, sb = set(va), set(vb)
+    bloky = []
+    for o, i1, i2, j1, j2 in difflib.SequenceMatcher(None, va, vb, autojunk=False).get_opcodes():
+        if o == "equal":
+            continue
+        up = [(x, y) for v, x, y in a[i1:i2] if v not in sb]
+        un = [(x, y) for v, x, y in b[j1:j2] if v not in sa]
+        if un:
+            bloky.append((up, un))
+    return bloky
+
+
+def _v_usecich(n, useky):
+    s, e = n["pozice"]
+    return any(s < b and a < e for a, b in useky)
+
+
+def _klice_nalezu(n):
+    klice = [(n["metrika"], n["kategorie"], re.sub(r"\s+", " ", n["text"]).lower())]
+    if n["metrika"] == "titulky":
+        klice.append((n["metrika"], n["kategorie"], None))
+    return klice
+
+
+PORADI = {"P0": 0, "P1": 1, "P2": 2, "info": 3}
+
+
+def nove_nalezy(pred, po, vp, vn):
+    """Nálezy metriky.py z nové verze, které leží ve změněných větách a v odpovídajícím
+    úseku zdroje nebyly. vp a vn jsou výsledky metriky.analyzuj pro zdroj a novou verzi."""
+    vys = []
+    for useky_pred, useky_po in _zmenene_bloky(pred, po):
+        zdroj = Counter(k for n in vp["nalezy"] if _v_usecich(n, useky_pred)
+                        for k in _klice_nalezu(n))
+        for n in vn["nalezy"]:
+            if not _v_usecich(n, useky_po):
+                continue
+            k = next((k for k in _klice_nalezu(n) if zdroj[k]), None)
+            if k:
+                zdroj[k] -= 1
+                continue
+            vys.append(n)
+    return sorted(vys, key=lambda n: (PORADI.get(n["zavaznost"], 9), n["pozice"][0]))
+
+
+def _vazne(nalezy):
+    return [n for n in nalezy or [] if n["zavaznost"] in ("P0", "P1")]
+
+
 def ztraty(pred, po, model=False):
     tp, tn = _tokeny(pred), _tokeny(po)
     slova_p, slova_n = [t.lower() for t, _ in tp], [t.lower() for t, _ in tn]
@@ -341,15 +417,29 @@ def _radek_metrik(mp, mn):
         for n, o, k in polozky)
 
 
-def metriky_pred_po(pred, po, profil, udpipe):
-    mp = metriky.analyzuj(pred, profil, udpipe)
-    mn = metriky.analyzuj(po, profil, udpipe)
+def metriky_pred_po(pred, po, profil, udpipe, mp=None, mn=None):
+    mp = mp or metriky.analyzuj(pred, profil, udpipe)
+    mn = mn or metriky.analyzuj(po, profil, udpipe)
     return {"pred": {o: mp["metriky"][o] for o in ("postoj", "konkretnost")},
             "po": {o: mn["metriky"][o] for o in ("postoj", "konkretnost")},
             "radek": _radek_metrik(mp, mn)}
 
 
-def md(zmeny, z, met, prikl=None, presuny=None):
+def _md_nalezy(nalezy):
+    out = ["", "**Nálezy v upravených větách**", ""]
+    if not nalezy:
+        return out + ["Upravené věty nemají nový nález metriky.py."]
+    for n in nalezy:
+        txt = n["text"].replace("\n", " ")
+        if len(txt) > 70:
+            txt = txt[:67] + "…"
+        pozn = " – %s" % n["poznamka"] if n.get("poznamka") else ""
+        out.append("- %s ř. %d: [%s/%s] „%s“%s" % (n["zavaznost"], n["radek"], n["metrika"],
+                                                  n["kategorie"], txt, pozn))
+    return out
+
+
+def md(zmeny, z, met, prikl=None, presuny=None, nalezy=None):
     out = []
     if zmeny:
         out += ["```text"]
@@ -366,6 +456,8 @@ def md(zmeny, z, met, prikl=None, presuny=None):
                 "Přepis postavil příklonku ve vedlejší větě za podmět. Přesuň ji hned za "
                 "spojku („že se obec může“), nebo vrať slovosled ze zdroje:"]
         out += ["- „%s“" % p["usek"] for p in prikl]
+    if nalezy is not None:
+        out += _md_nalezy(nalezy)
     out += ["", "**Tichá ztráta**", ""]
     if not any(z[k] for k in ("cisla", "jmena", "castice")):
         out += ["Nic nechybí: čísla, jména, částice ani jištění."]
@@ -396,22 +488,30 @@ def main(argv=None):
     ap.add_argument("--metriky", action="store_true", help="přidá metriky před → po")
     ap.add_argument("--profil", default="blog")
     ap.add_argument("--udpipe", default=os.environ.get("UNSLOP_UDPIPE"))
-    ap.add_argument("--prisne", action="store_true", help="návratový kód 1 při ztrátě")
+    ap.add_argument("--nalezy", action="store_true",
+                    help="nálezy metriky.py, které přibyly ve změněných větách")
+    ap.add_argument("--prisne", action="store_true",
+                    help="návratový kód 1 při ztrátě, zanesené příklonce nebo novém P0/P1")
     a = ap.parse_args(argv)
     pred = open(a.pred, encoding="utf-8").read()
     po = open(a.po, encoding="utf-8").read()
     zmeny = slovni_diff(pred, po)
     z = ztraty(pred, po, bool(a.udpipe))
-    met = metriky_pred_po(pred, po, a.profil, a.udpipe) if a.metriky else None
+    mp = mn = None
+    if a.metriky or a.nalezy:
+        mp = metriky.analyzuj(pred, a.profil, a.udpipe)
+        mn = metriky.analyzuj(po, a.profil, a.udpipe)
+    met = metriky_pred_po(pred, po, a.profil, a.udpipe, mp, mn) if a.metriky else None
+    nal = nove_nalezy(pred, po, mp, mn) if a.nalezy else None
     prikl = priklonky_prepisu(zmeny, a.udpipe)
     presuny = presunute_udaje(zmeny)
     if a.format in ("md", "oboje"):
-        sys.stdout.write(md(zmeny, z, met, prikl, presuny))
+        sys.stdout.write(md(zmeny, z, met, prikl, presuny, nal))
     if a.format in ("json", "oboje"):
         print(json.dumps({"zmeny": zmeny, "ztraty": z, "priklonky": prikl,
-                          "presuny": presuny, "metriky": met},
+                          "presuny": presuny, "nalezy": nal, "metriky": met},
                          ensure_ascii=False, indent=2))
-    return 1 if a.prisne and (not _prazdne(z) or prikl) else 0
+    return 1 if a.prisne and (not _prazdne(z) or prikl or _vazne(nal)) else 0
 
 
 if __name__ == "__main__":
