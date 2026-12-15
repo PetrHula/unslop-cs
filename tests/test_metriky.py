@@ -380,6 +380,31 @@ class _Zaklad:
         v = self.analyzuj("Šli jsme tam s redakcí, lidskou nebo s unslop-cs.")
         self.assertFalse(any(n["kategorie"] == "trojice" for n in v["nalezy"]))
 
+    # -- esej o fotkách dětí (2026-12-15)
+    def test_konec_vedlejsi_vety_neni_trojice(self):
+        for t in ("Když dopis odešlete, zmizí i koncept.",
+                  "Dokud smlouvu nepodepíšete, platí i stará pravidla."):
+            with self.subTest(t=t):
+                v = self.analyzuj(t)
+                self.assertFalse(any(n["kategorie"] == "trojice" for n in v["nalezy"]))
+
+    def test_trojice_po_spojce_zustava(self):
+        for t in ("Je rychlý, levný i spolehlivý.",
+                  "Když je stroj rychlý, levný i spolehlivý, koupíme ho.",
+                  "Kdo hledá nápady pro vlastní sklep, půdu nebo garáž, přijde."):
+            with self.subTest(t=t):
+                v = self.analyzuj(t)
+                self.assertTrue(any(n["kategorie"] == "trojice" for n in v["nalezy"]))
+
+    def test_rika_ze_se_jmenem_neni_vagni_atribuce(self):
+        for t in ("Zákon v § 12 říká, že kdo svolí se smlouvou, nese následky.",
+                  "Ředitel říká, že se trh zotaví."):
+            with self.subTest(t=t):
+                self.assertFalse(ma(self.analyzuj(t), "seznamy_slov", "fraze-vagni-atribuce"))
+        for t in ("Říká se, že trh roste.", "O městě se říká, že je drahé."):
+            with self.subTest(t=t):
+                self.assertTrue(ma(self.analyzuj(t), "seznamy_slov", "fraze-vagni-atribuce"))
+
     def test_dvouvetne_kontrasty(self):
         for t in ("Redaktor nemusí lovit pomlčky. Stačí číst jako čtenář.",
                   "Mě nezajímá, kdo text napsal. Chci, aby nepůsobil kostrbatě.",

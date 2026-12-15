@@ -138,7 +138,7 @@ Klasické selhání „humanizérů“ je výměna jednoho otisku za jiný. Kaž
 - **Upřímnost a kontroverze jen ze zdroje:** žádné dodatečné „Upřímně řečeno:“, „A víte, co je na tom nejlepší?“, „Všichni říkají X, ale…“.
 - **Spisovný text zůstává spisovný**, pokud autor nežádá jinak. Hovorovost přidaná kvůli „lidskosti“ je stejný otisk jako uhlazenost.
 - **Postoj, oslovení a konkrétnost zůstávají.** Česká AI píše o třetinu až polovinu méně modálních částic a jištění, zhruba poloviční počet otázek a 2. osoby (D5, D8) a zhruba o třetinu méně čísel a vlastních jmen (vlastní analýza AI-Koditexu). Částice a jištění (asi, snad, přece, prý, totiž, vlastně, zřejmě, docela, zhruba), skutečné otázky, oslovení, odbočky, čísla, data a jména ze zdroje proto nech a nové nepřidávej. Výjimky: vrstvené jištění v jednom tvrzení a „možná“, které AI píše častěji.
-- **Oprava nevnáší chyby.** Po sloučení vět, náhradě pomlčky a přestavbě slovosledu zkontroluj shodu podmětu s přísudkem, vazby, čárky a místo příklonek. Čtivost není cíl ani protivník.
+- **Oprava nevnáší chyby.** Po sloučení i rozdělení vět, náhradě pomlčky nebo dvojtečky, výměně slovesa a přestavbě slovosledu zkontroluj shodu podmětu s přísudkem, vazby a pády, čárky a místo příklonek (ve vedlejší větě hned za spojkou: „že se obec může“). Rozdělená věta nesmí utrhnout párovou spojku („sice…, ale“, „ani…, protože“) a zájmeno v ní musí dál ukazovat na totéž. Čtivost není cíl ani protivník.
 - **Nic tiše nezmizí.** Podložená tvrzení, čísla, jména, data, citace, pořadí a současnost dvou dějů přežijí přepis. Když mažeš pointu, shrnutí nebo trojici, jméno, číslo nebo fakt, který nesly, přenes do sousední věty. Význam zůstává ve stejné síle: příčina zůstane příčinou („způsobuje“ se nezmění na „ovlivňuje“), srovnání si nechá míru („třikrát rychlejší“), podmínka podmínkou, zápor se neoslabí, rozsah a základ zůstanou („73 % dotázaných“; „40 % datacenter“ se nezmění na „40 % elektřiny“), odhad zůstane odhadem („zhruba 50 %“) a citace si ponechá autora.
 - **Nosný jazyk zůstává.** V právních, zdravotnických, vědeckých a bezpečnostních textech jsou jištění, zápory a absolutní výrazy obsah („nesmí“, „může způsobit“, „s výhradou“); úřední text jmenný styl a pasivum mít smí. Nepodložené absolutní výrazy v přesvědčovacím textu jsou přehánění a označují se.
 - **Lidský text zůstává drsný.** Překlepy, zvláštnosti, odbočky a drsnější tón zůstávají; vyhlazený lidský text začne znít víc jako AI. Když je text dobrý, řekni to a změň jen nezbytné.
@@ -152,7 +152,7 @@ Klasické selhání „humanizérů“ je výměna jednoho otisku za jiný. Kaž
 3. Jen při přepisu: fakta, čísla, jména, data, termíny, pořadí a současnost ze zdroje jsou v nové verzi, i ze smazaných vět; hledej je v diffu, ne v dojmu.
 4. Jen při přepisu: síla příčiny, srovnání, podmínky, záporu, rozsahu, odhadu a nosného jištění se nezměnila.
 5. Jen při přepisu: zní výsledek jako tentýž autor (tykání a vykání, spisovnost, osobní tón), částice, otázky a odbočky zůstaly.
-6. Jen při přepisu: sloučené a přestavěné věty mají správnou shodu, vazby, čárky a příklonky.
+6. Jen při přepisu: sloučené, rozdělené a přestavěné věty mají správnou shodu, vazby, čárky a příklonky a zájmena ukazují tam co dřív.
 
 ## Formáty výstupu
 
@@ -191,7 +191,7 @@ Na nástroje se neptej, zjisti je sám. Když máš shell nebo upravuješ soubor
 3. Seznam značek `[OVĚŘIT: …]`.
 4. Jiné vady: nabídka pro autora, čistá verze je neopravuje.
 5. Ponechané nálezy: co bylo obhajitelné a proč, krátce, bez závažnosti.
-6. Řádek metrik před → po (částice, jištění, otázky, čísla, jména) a tichá ztráta: ze skriptu `diff.py`, přenes beze změny. Když `diff.py` hlásí Pravopis přepisu (P0), přepis zanesl neexistující tvar: oprav ho před odevzdáním.
+6. Řádek metrik před → po (částice, jištění, otázky, čísla, jména) a tichá ztráta: ze skriptu `diff.py`, přenes beze změny. Když `diff.py` hlásí Pravopis přepisu (P0), přepis zanesl neexistující tvar; Příklonka po přepisu znamená příklonku za podmětem ve vedlejší větě. Obojí oprav před odevzdáním.
 7. Druhý průchod: jen když něco našel.
 8. Čistá verze ke zkopírování.
 9. Nabídka oprav.

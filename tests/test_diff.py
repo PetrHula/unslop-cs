@@ -137,7 +137,7 @@ class Rozhrani(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             diff.main([pa, pb, "--format", "json", "--metriky"])
         v = json.loads(buf.getvalue())
-        self.assertEqual(set(v), {"zmeny", "ztraty", "metriky"})
+        self.assertEqual(set(v), {"zmeny", "ztraty", "priklonky", "presuny", "metriky"})
         self.assertIn("radek", v["metriky"])
         self.assertTrue(v["metriky"]["radek"].startswith("Metriky před → po:"))
 
@@ -149,6 +149,90 @@ class Rozhrani(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             diff.main([pa, pb])
         self.assertIn("Beze změny.", buf.getvalue())
+
+
+
+class PresunutyUdaj(unittest.TestCase):
+    def test_udaj_zmenil_sousedy(self):
+        v = diff.presunute_udaje(d("Ptal se, jestli firma prodává mléko od farmářů z kraje "
+                                   "od roku 2015.",
+                                   "Ptal se, jestli firma od roku 2015 prodává mléko od "
+                                   "farmářů z kraje."))
+        self.assertEqual([p["udaj"] for p in v], ["od roku 2015"])
+
+    def test_udaj_na_miste(self):
+        self.assertEqual(diff.presunute_udaje(d("Firma od roku 2015 prodává mléko.",
+                                                "Firma od roku 2015 vyrábí mléko.")), [])
+
+    def test_zmena_jen_na_jedne_strane(self):
+        self.assertEqual(diff.presunute_udaje(d("Ve městě žije 3 000 lidí.",
+                                                "V obci žije 3 000 lidí.")), [])
+
+    def test_md_ukaze_info(self):
+        zm = d("Prodává mléko z kraje od roku 2015.", "Od roku 2015 prodává mléko z kraje.")
+        out = diff.md(zm, diff.ztraty("a", "a"), None, None, diff.presunute_udaje(zm))
+        self.assertIn("přesunutý údaj", out)
+
+
+class PriklonkyBezModelu(unittest.TestCase):
+    def test_bez_modelu_neni_mereno(self):
+        zmeny = d("Úřad varuje: staré zálohy firem se ztratí.",
+                  "Úřad varuje, že staré zálohy firem se ztratí.")
+        self.assertIsNone(diff.priklonky_prepisu(zmeny, None))
+
+
+_MODEL = os.environ.get("UNSLOP_UDPIPE")
+
+
+@unittest.skipUnless(_MODEL and os.path.exists(_MODEL), "model UDPipe není k dispozici "
+                     "(nastav UNSLOP_UDPIPE)")
+class PriklonkySModelem(unittest.TestCase):
+    def p(self, pred, po):
+        return diff.priklonky_prepisu(d(pred, po), _MODEL)
+
+    def test_dvojtecka_na_ze_nechala_se_za_podmetem(self):
+        v = self.p("Úřad varuje: staré zálohy firem se ztratí.",
+                   "Úřad varuje, že staré zálohy firem se ztratí.")
+        self.assertEqual(len(v), 1)
+        self.assertTrue(v[0]["usek"].startswith("že"))
+
+    def test_pomocna_priklonka_za_predmetem(self):
+        v = self.p("Ukázal nám tabulku. Ten rozpočet jsme schválili.",
+                   "Ukázal nám, že ten rozpočet jsme schválili.")
+        self.assertEqual(len(v), 1)
+
+    def test_spravne_za_spojkou(self):
+        self.assertEqual(self.p("Úřad varuje: staré zálohy firem se ztratí.",
+                                "Úřad varuje, že se staré zálohy firem ztratí."), [])
+
+    def test_vyskyt_ze_zdroje_se_nehlasi(self):
+        self.assertEqual(self.p("Myslím, že knihovna se může přestěhovat do centra.",
+                                "Myslím, že knihovna se může přestěhovat na sídliště."), [])
+
+    def test_nezmenena_veta_se_nekontroluje(self):
+        self.assertEqual(self.p("Myslím, že knihovna se může přestěhovat. Je to blízko.",
+                                "Myslím, že knihovna se může přestěhovat. Je to daleko."), [])
+
+    def test_prislovce_pred_priklonkou_je_v_poradku(self):
+        self.assertEqual(self.p("Odešel. Už se nevrátil.",
+                                "Odešel, protože už se nevrátil."), [])
+
+    def test_md_a_prisne(self):
+        import io
+        import contextlib
+        import tempfile
+        cesty = []
+        for t in ("Úřad varuje: staré zálohy firem se ztratí.",
+                  "Úřad varuje, že staré zálohy firem se ztratí."):
+            f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8")
+            f.write(t)
+            f.close()
+            self.addCleanup(os.unlink, f.name)
+            cesty.append(f.name)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(diff.main(cesty + ["--udpipe", _MODEL, "--prisne"]), 1)
+        self.assertIn("Příklonka po přepisu", buf.getvalue())
 
 
 if __name__ == "__main__":

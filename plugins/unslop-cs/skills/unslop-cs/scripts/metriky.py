@@ -1230,12 +1230,33 @@ def najdi_vzor(veta, vz, model, prisne=False):
             pos = posl = nasel
         if not ok:
             continue
-        if vz[0].zvratne:
-            a, b = toks[i].idx - 3, toks[posl].idx + 3
-            if not any(t.low == vz[0].zvratne and a <= t.idx <= b for t in veta.tokens):
-                continue
+        if vz[0].zvratne and not _zvratne_u_vzoru(veta, vz[0].zvratne, toks[i], toks[posl]):
+            continue
         vysl.append((toks[i], toks[posl]))
     return vysl
+
+
+SPOJKY_KONEC_VZORU = {"že", "aby", "když", "kdo", "co", "který", "která", "které"}
+
+
+def _zvratne_u_vzoru(veta, zvr, prvni, posledni):
+    """Zvratné se/si ze vzoru („říká se, že“) stojí do tří slov od vzoru a ve stejné
+    větě: ne za čárkou ani za spojkou, kterou vzor končí („Zákon říká, že kdo svolí se…“
+    je jiná věta a „se“ patří k „svolí“)."""
+    for t in veta.tokens:
+        if t.low != zvr or not prvni.idx - 3 <= t.idx <= posledni.idx + 3:
+            continue
+        if t.idx < prvni.idx:
+            mezi = veta.tokens[t.idx + 1:prvni.idx]
+        elif t.idx > posledni.idx:
+            if posledni.low in SPOJKY_KONEC_VZORU:
+                continue
+            mezi = veta.tokens[posledni.idx + 1:t.idx]
+        else:
+            return True
+        if not any(not x.je_slovo() for x in mezi):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -2107,6 +2128,26 @@ class Analyza:
             self.pridej("kontrast", "kontrastni-obrat", zav, a, b, pozn)
 
     # -- 5 trojice --------------------------------------------------------
+    PODRADICI_NA_ZACATKU = {"když", "dokud", "kdo", "pokud", "jestli", "jestliže", "až",
+                            "jakmile", "zatímco", "protože", "ačkoli", "ačkoliv", "přestože",
+                            "kdyby", "než"}
+
+    def _konec_vedlejsi_vety(self, v, zacatek, clenove):
+        """Bez modelu: první člen uzavírá vedlejší větu na začátku souvětí („Když fotku
+        smažete, skončí i licence“), takže čárka za ním dělí věty, ne členy výčtu. Platí,
+        když souvětí začíná podřadicí spojkou, před prvním členem není čárka, mezi spojkou
+        a prvním členem jsou nejvýš dvě slova (člen je sloveso krátké vedlejší věty) a první
+        dva členy končí jiným písmenem (skutečná trojice: „Když je rychlý, levný i spolehlivý“).
+        Trojice ve vztažné větě uprostřed souvětí („které mají dost živin, vitamínů
+        a minerálů“) zůstává."""
+        pred = v.text[:zacatek]
+        slova = re.findall(r"[^\W\d_]+", pred)
+        if "," in pred or not slova or slova[0].lower() not in self.PODRADICI_NA_ZACATKU:
+            return False
+        if len(slova) > 3:
+            return False  # „Kdo hledá inspiraci pro záhony, balkon nebo terasu“: výčet
+        return clenove[0][-1].lower() != clenove[1][-1].lower()
+
     def m_trojice(self):
         slovnik = self._slovnik_klicu()
         pocet, prid = 0, []
@@ -2121,6 +2162,8 @@ class Analyza:
                 clenove = [m.group(1), m.group(2), m.group(4)]
                 if any(c.lower() in NEJSOU_CLENY or len(c) == 1 for c in clenove):
                     continue  # „redakcí, lidskou nebo s unslop-cs“: „s“ je předložka
+                if not self.model and self._konec_vedlejsi_vety(v, m.start(1), clenove):
+                    continue  # „Když fotku smažete, skončí i licence“: čárka dělí věty
                 upos = None
                 if self.model:
                     toks = []

@@ -11,7 +11,7 @@ kmeny pro skloňovaná jména a seznamy slov bere z metriky.py ve stejné složc
 
 Výstup md: slovní diff (jen změněné věty, značky [-smazáno-] a {+přidáno+}), oddíl
 Tichá ztráta a s --metriky řádek metrik před → po. Výstup json: zmeny, ztraty, metriky.
-Návratový kód je 0; s --prisne 1, když ztraty nejsou prázdné.
+Návratový kód je 0; s --prisne 1, když ztraty nejsou prázdné nebo přepis zanesl příklonku.
 
 Kontrola ztráty porovnává počty výskytů ve zdroji a v nové verzi: čísla (přesná shoda),
 vlastní jména (shoda kmene, bez modelu jen přibližně), částice a jištění ze seznamů
@@ -19,6 +19,12 @@ metriky.py a markery síly tvrzení (příčina, míra, absolutnost; jen info). 
 citacích „>“ a URL, se nepočítá. Slova, která v nové verzi přibyla a porušují český
 pravopis (ťe, kě, ůl na začátku, žy), hlásí oddíl Pravopis přepisu jako P0; slovník
 nemá, takže pravopisně možný neexistující tvar nepozná.
+
+S modelem UDPipe (--udpipe nebo UNSLOP_UDPIPE) hlásí oddíl Příklonka po přepisu příklonku,
+kterou přepis ve vedlejší větě nechal za podmětem („že obec se může“). Kontroluje jen
+změněné věty a jen výskyt, který ve zdrojové větě nebyl; json má klíč priklonky (bez
+modelu null). Info „přesunutý údaj“ hlásí číslo nebo datum, které ve změněné větě
+zůstalo, ale změnilo sousedy na obou stranách (json: presuny).
 """
 import argparse
 import difflib
@@ -184,6 +190,122 @@ def _pravopis(zdroj, nova):
     return vys
 
 
+# Příklonky ve vedlejší větě. Spojka stojí na prvním místě, příklonka patří hned za ni
+# („že se obec může“). Přepis ji při dělení věty nebo převodu dvojtečky na „že“ nechá
+# za podmětem („že obec se může“). Lidé to píšou taky (dev sada benchmarku 4,1 na 1 000
+# vět, AI 4–10), proto se hlásí jen výskyt, který ve zdrojové větě nebyl.
+PRIKLONKY_ZAJMENA = {"mi", "ti", "mu", "ho"}
+SPOJKY_S_PRIKLONKOU = {"aby", "kdyby"}  # příklonku nesou samy (a-by, kdy-by)
+
+
+def _je_priklonka(t):
+    if t.low in ("se", "si"):
+        return t.deprel.startswith("expl")
+    if t.low in metriky.POMOCNE_PRIKLONKY:
+        return t.deprel.startswith("aux")
+    return t.low in PRIKLONKY_ZAJMENA and t.upos == "PRON" and \
+        t.deprel in ("obj", "iobj", "obl")
+
+
+def _priklonky_ve_vete(v):
+    """Příklonky, které ve vedlejší větě stojí za podmětem nebo předmětem místo hned za
+    spojkou. Vrací (klíč, úsek) pro každý výskyt; klíč porovnává zdroj s novou verzí."""
+    out = []
+    for t in v:
+        if not _je_priklonka(t) or not t.head or t.head > len(v):
+            continue
+        sloveso = v[t.head - 1]
+        kandidati = [sloveso]
+        if sloveso.deprel == "xcomp" and sloveso.head and sloveso.head <= len(v):
+            kandidati.append(v[sloveso.head - 1])
+        spojka = None
+        for k in kandidati:
+            spojka = next((x for x in v if x.head == k.idx + 1 and x.deprel == "mark"
+                           and x.upos == "SCONJ" and x.idx < t.idx), None)
+            if spojka:
+                break
+        if not spojka or spojka.low in SPOJKY_S_PRIKLONKOU or t.idx == spojka.idx + 1:
+            continue
+        mezi = v[spojka.idx + 1:t.idx]
+        if any(x.upos in ("PUNCT", "VERB", "AUX", "SCONJ") for x in mezi):
+            continue  # vložená věta nebo jiná klauze
+        if all(_je_priklonka(x) or x.low in ("se", "si") or x.upos == "ADV" for x in mezi):
+            continue  # shluk příklonek nebo „protože už se“
+        if not any(x.deprel.startswith("nsubj") or (x.deprel == "obj" and x.upos == "NOUN")
+                   for x in mezi):
+            continue
+        klic = (spojka.low, tuple(x.low for x in mezi), t.low)
+        usek = " ".join(x.form for x in v[spojka.idx:t.idx + 1])
+        out.append((klic, usek))
+    return out
+
+
+def priklonky_prepisu(zmeny, udpipe):
+    """Příklonky za podmětem ve vedlejší větě, které přibyly v přepisu. Kontroluje jen
+    změněné věty a hlásí výskyt, který ve zdrojové větě nebyl. Bez modelu vrací None."""
+    model = metriky.nacti_udpipe(udpipe) if isinstance(udpipe, str) else udpipe
+    if not model:
+        return None
+    vys = []
+    for z in zmeny:
+        def nalezy(text):
+            vety = model.zpracuj(text.replace("\n", " ")) if text.strip() else []
+            return [n for v in vety for n in _priklonky_ve_vete(v)]
+        zdroj = Counter(k for k, _ in nalezy(z["veta_pred"]))
+        for klic, usek in nalezy(z["veta_po"]):
+            if zdroj[klic]:
+                zdroj[klic] -= 1
+                continue
+            vys.append({"usek": usek, "veta": z["veta_po"]})
+    return vys
+
+
+# Přesunutý údaj. Přesun čísla nebo data ve větě může změnit, k čemu patří: „trénuje AI
+# na příspěvcích od roku 2007“ (příspěvky od roku 2007) → „trénuje od roku 2007 AI na
+# příspěvcích“ (trénuje od roku 2007). Čísla zůstanou, tichá ztráta nic nehlásí.
+# Na přepisech dev sady benchmarku (555 změněných vět) se ozval jednou, proto jen info.
+UDAJ_PRED = {"od", "do", "v", "ve", "za", "po", "před", "na", "o", "k", "ke", "s", "se",
+             "z", "ze", "u", "kolem", "přes", "asi", "zhruba", "až", "roku", "roce"}
+UDAJ_ZA = {"%", "procent", "let", "lety", "roků", "lidí", "korun", "kč", "eur", "dolarů"}
+
+
+def _udaje(veta):
+    """Údaje ve větě: číslo s předložkou a jednotkou („od roku 2007“, „asi 30 %“) a jeho
+    sousedé vlevo a vpravo."""
+    t = SLOVO_UDAJ.findall(veta)
+    out = {}
+    for i, x in enumerate(t):
+        if not CISLO.search(x):
+            continue
+        j = i
+        while j > 0 and t[j - 1].lower() in UDAJ_PRED:
+            j -= 1
+        k = i + 1
+        while k < len(t) and t[k].lower() in UDAJ_ZA:
+            k += 1
+        udaj = " ".join(t[j:k]).lower()
+        okoli = (t[j - 1].lower() if j > 0 else "", t[k].lower() if k < len(t) else "")
+        out.setdefault(udaj, []).append(okoli)
+    return out
+
+
+SLOVO_UDAJ = re.compile(r"\w+(?:[.,]\d+)*|%")
+
+
+def presunute_udaje(zmeny):
+    """Údaj, který ve změněné větě zůstal, ale změnil sousedy na obou stranách."""
+    vys = []
+    for z in zmeny:
+        a, b = _udaje(z["veta_pred"]), _udaje(z["veta_po"])
+        for udaj, okoli in a.items():
+            if len(okoli) != 1 or len(b.get(udaj, [])) != 1:
+                continue
+            (l1, r1), (l2, r2) = okoli[0], b[udaj][0]
+            if l1 != l2 and r1 != r2:
+                vys.append({"udaj": udaj, "veta": z["veta_po"]})
+    return vys
+
+
 def ztraty(pred, po, model=False):
     tp, tn = _tokeny(pred), _tokeny(po)
     slova_p, slova_n = [t.lower() for t, _ in tp], [t.lower() for t, _ in tn]
@@ -227,7 +349,7 @@ def metriky_pred_po(pred, po, profil, udpipe):
             "radek": _radek_metrik(mp, mn)}
 
 
-def md(zmeny, z, met):
+def md(zmeny, z, met, prikl=None, presuny=None):
     out = []
     if zmeny:
         out += ["```text"]
@@ -239,6 +361,11 @@ def md(zmeny, z, met):
         out += ["", "**Pravopis přepisu (P0)**", "",
                 "Přepis zanesl slovo, které porušuje pravopis: %s. Oprav ho, nebo vrať tvar "
                 "ze zdroje." % ", ".join(z["pravopis"])]
+    if prikl:
+        out += ["", "**Příklonka po přepisu**", "",
+                "Přepis postavil příklonku ve vedlejší větě za podmět. Přesuň ji hned za "
+                "spojku („že se obec může“), nebo vrať slovosled ze zdroje:"]
+        out += ["- „%s“" % p["usek"] for p in prikl]
     out += ["", "**Tichá ztráta**", ""]
     if not any(z[k] for k in ("cisla", "jmena", "castice")):
         out += ["Nic nechybí: čísla, jména, částice ani jištění."]
@@ -252,6 +379,9 @@ def md(zmeny, z, met):
     if z["zesilovace_sily"]:
         out += ["- info, síla tvrzení: ubylo %s (ověř, že změna není oslabení)"
                 % ", ".join(z["zesilovace_sily"])]
+    for p in presuny or []:
+        out += ["- info, přesunutý údaj: „%s“ (ověř, že patří ke stejnému slovu jako ve "
+                "zdroji)" % p["udaj"]]
     if met:
         out += ["", met["radek"]]
     return "\n".join(out) + "\n"
@@ -273,12 +403,15 @@ def main(argv=None):
     zmeny = slovni_diff(pred, po)
     z = ztraty(pred, po, bool(a.udpipe))
     met = metriky_pred_po(pred, po, a.profil, a.udpipe) if a.metriky else None
+    prikl = priklonky_prepisu(zmeny, a.udpipe)
+    presuny = presunute_udaje(zmeny)
     if a.format in ("md", "oboje"):
-        sys.stdout.write(md(zmeny, z, met))
+        sys.stdout.write(md(zmeny, z, met, prikl, presuny))
     if a.format in ("json", "oboje"):
-        print(json.dumps({"zmeny": zmeny, "ztraty": z, "metriky": met},
+        print(json.dumps({"zmeny": zmeny, "ztraty": z, "priklonky": prikl,
+                          "presuny": presuny, "metriky": met},
                          ensure_ascii=False, indent=2))
-    return 1 if a.prisne and not _prazdne(z) else 0
+    return 1 if a.prisne and (not _prazdne(z) or prikl) else 0
 
 
 if __name__ == "__main__":

@@ -82,7 +82,9 @@ python3 <adresář skillu>/scripts/diff.py pred.txt po.txt --metriky --profil bl
 - Každá změněná věta z diffu musí mít řádek v tabulce. Změnu bez řádku vrať, nebo ji do tabulky doplň s důvodem.
 - Co skript hlásí jako tichou ztrátu, vrať do nové verze, nebo to zapiš do tabulky jako vědomý škrt s důvodem. Hlášení jmen je bez modelu přibližné, ověř ho v diffu.
 - Do odpovědi přenes beze změny oddíl Tichá ztráta (jen když něco hlásí) a řádek metrik. Blok diffu do odpovědi nedávej, ledaže o něj uživatel požádá; tabulka říká totéž čitelněji.
-- `--format json` dá stejná data strojově, `--prisne` vrátí kód 1 při ztrátě. Přepínač `--metriky` pustí `metriky.py` na oba texty; samostatný běh `metriky.py` na novou verzi proto nepouštěj.
+- S modelem UDPipe (`--udpipe` nebo proměnná `UNSLOP_UDPIPE`) hlásí oddíl Příklonka po přepisu příklonku, kterou přepis ve vedlejší větě nechal za podmětem nebo předmětem („že obec se může“, „že rozpočet jsme schválili“). Hlásí jen výskyt, který ve zdrojové větě nebyl; přesuň příklonku hned za spojku, nebo vrať slovosled ze zdroje. Nejčastěji vzniká, když se dvojtečka nebo samostatná věta mění na vedlejší větu se „že“.
+- Info „přesunutý údaj“ znamená, že číslo nebo datum ve změněné větě zůstalo, ale stojí jinde a změnilo sousedy. Ověř, že patří ke stejnému slovu: „trénuje AI na příspěvcích od roku 2010“ (příspěvky od roku 2010) a „trénuje od roku 2010 AI na příspěvcích“ (trénuje od roku 2010) jsou dvě různá tvrzení. Když se vztah změnil, vrať slovosled ze zdroje.
+- `--format json` dá stejná data strojově (příklonky v klíči `priklonky`, bez modelu `null`; přesunuté údaje v klíči `presuny`), `--prisne` vrátí kód 1 při ztrátě nebo nové příklonce. Přepínač `--metriky` pustí `metriky.py` na oba texty; samostatný běh `metriky.py` na novou verzi proto nepouštěj.
 
 **Git** (jen bez Pythonu). Rozděl oba texty na jednu větu na řádek, odstavec je jinak pro diff jeden dlouhý řádek. Regex drží pohromadě slova s diakritikou a čísla s desetinnou čárkou:
 
