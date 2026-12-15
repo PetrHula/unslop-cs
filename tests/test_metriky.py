@@ -405,6 +405,21 @@ class _Zaklad:
             with self.subTest(t=t):
                 self.assertTrue(ma(self.analyzuj(t), "seznamy_slov", "fraze-vagni-atribuce"))
 
+    def test_sdilet_fotky_a_kradez_identity_nejsou_uroven2(self):
+        v = self.analyzuj("Rodiče sdílejí fotky dětí a hrozí jim krádež identity.")
+        self.assertFalse(ma(v, "seznamy_slov", "uroven-2"))
+        v = self.analyzuj("Firma sdílí zkušenosti a čelí výzvě, kterou přinesla doba.")
+        self.assertTrue(ma(v, "seznamy_slov", "uroven-2"))
+
+    def test_slib_na_konci_je_info(self):
+        def slib(v):
+            return [n for n in v["nalezy"] if n["kategorie"] == "slib-na-konci"]
+        v = self.analyzuj("Cvičte každý den deset minut. Nic vás to nestojí a záda vám "
+                          "poděkují.")
+        self.assertEqual([n["zavaznost"] for n in slib(v)], ["info"])
+        v = self.analyzuj("Nic vás to nestojí a záda vám poděkují. Cvičte ráno a večer.")
+        self.assertEqual(slib(v), [])
+
     def test_dvouvetne_kontrasty(self):
         for t in ("Redaktor nemusí lovit pomlčky. Stačí číst jako čtenář.",
                   "Mě nezajímá, kdo text napsal. Chci, aby nepůsobil kostrbatě.",

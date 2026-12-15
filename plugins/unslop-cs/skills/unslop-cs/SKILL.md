@@ -206,7 +206,7 @@ Rozsah nabídni jako volbu: všechny nálezy, jen P0 a P1, nebo vybraná čísla
 
 **Úprava souboru:** diff ukáže rozhraní. Připoj tabulku změn s pozicemi `soubor:řádek`, potvrzení opětovného přečtení a krátce ponechané pasáže.
 
-**Volání z jiného skillu a psaní:** nikdy se neptej. Volající dostane opravený text a pod ním seznam změn bez tabulky: u každé hlavička `[1] ¶1.2 · P1 · vzorec · proč` a pod ní „před:“ a „po:“; značky `[OVĚŘIT: …]` jdou jen do seznamu, text zůstává bez nich; jiné vady vynech. Text v těchto režimech psala AI, proto v něm gramatické chyby, chybné vazby, nesouhlasící podmět a zkřížené idiomy rovnou oprav a v seznamu změn je označ „jiná vada“ místo P; ostatní jiné vady (opakované slovo, slovosled) jen oprav, když tím neměníš význam. Psaní bez zdroje vrací jen text a pod ním seznam „Neověřené údaje“. V textu nesmí zůstat značka ani zástupný text („[doplnit]“, „XX %“); chybějící údaj věta vynechá a seznam řekne, co doplnit.
+**Volání z jiného skillu a psaní:** nikdy se neptej. Volající dostane opravený text a pod ním seznam změn bez tabulky: u každé hlavička `[1] ¶1.2 · P1 · vzorec · proč` a pod ní „před:“ a „po:“; značky `[OVĚŘIT: …]` jdou jen do seznamu, text zůstává bez nich; jiné vady vynech. Text v těchto režimech psala AI, proto v něm gramatické chyby, chybné vazby, nesouhlasící podmět, zkřížené idiomy a nejasný odkaz zájmena (`vzorce.md`) rovnou oprav a v seznamu změn je označ „jiná vada“ místo P; ostatní jiné vady (opakované slovo, slovosled) jen oprav, když tím neměníš význam. Psaní bez zdroje vrací jen text a pod ním seznam „Neověřené údaje“. V textu nesmí zůstat značka ani zástupný text („[doplnit]“, „XX %“); chybějící údaj věta vynechá a seznam řekne, co doplnit.
 
 ## Reference
 

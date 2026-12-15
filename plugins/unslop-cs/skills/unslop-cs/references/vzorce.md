@@ -199,6 +199,13 @@ V češtině nese důraz konec věty. Anglický slovosled s podmětem vždy na z
 - PO: „Přes třetinu českých firem už používá AI.“, nebo jednoznačný tvar: „AI už používá třetina českých firem.“
 - PONECHAT: „ČEZ zaměstnává přes 20 000 lidí.“ Obrácené čtení nedává smysl.
 
+**Nejasný odkaz zájmena** (jiná vada, ne vzorec AI; patří do tabulky Jiné vady, v režimu psaní a při volání z jiného skillu ho rovnou oprav). Zájmeno („jim“, „ní“, „to“, „s tím“) nebo vztažné „které, kterou“ se nabízí vztáhnout k bližšímu slovu, než autor myslel. Nejčastěji po dvou podstatných jménech stejného rodu nebo čísla, po rozdělení věty a po vložené větě, která odkaz oddálí. Pojmenuj věc znovu, nebo přestav větu tak, aby bližší slovo bylo to správné. V revizích autorových textů s AI je to nejčastější oprava, která není znakem AI.
+
+- PŘED: „Knihovny dostaly od ministerstva počítače. Učitelé o nich říkají, že jim chybí software.“ (komu chybí: knihovnám, nebo učitelům?) → PO: „Učitelé říkají, že knihovnám chybí software.“
+- PŘED: „Spolek má právo výhrady, které rada může odmítnout.“ (rada odmítá výhradu, ne právo; „které“ míří na právo) → PO: „…právo výhrady, kterou rada může odmítnout.“
+- PŘED: „Paní Nováková se ptala sestry, jestli jí může poslat výsledky. Podle ní je dostala už v pondělí.“ (podle koho?) → PO: „Podle sestry je dostala už v pondělí.“
+- PONECHAT: „Petr koupil kolo a hned na něm odjel.“ Zájmeno může ukazovat jen na jednu věc.
+
 ### Příklonky za prvním větným členem
 
 *se, si, jsem, bych, mi, ho* stojí hned za prvním větným členem, ve vedlejší větě za spojkou nebo vztažným slovem.
@@ -342,7 +349,11 @@ Nezačínej širokoúhlým kontextem („V dnešní rychle se měnící době…
 - PŘED (poslední věta): „Technologie se mění, ale lidé zůstávají.“ → PO: smazat a skončit nejkonkrétnější větou, kterou text už má.
 - PŘED (perex nebo podtitulek, kde se pointa objevuje nejčastěji): „Evropa umí AI regulovat, ale ne stavět. Na mapě umělé inteligence je zákazníkem, ne hráčem.“ → PO: perex řekne, co text ukáže, a převezme jeho nejsilnější údaj (počet, firmu, datum), který text sám uvádí; nový nepřidává. Když údaj v textu není, `[OVĚŘIT: čím perex podložit]`. Povinné shrnutí v perexu zůstává (oddíl Pointa jednou); vzorec je maxima místo shrnutí.
 - PŘED: „Potvrdilo mi to jednu věc: AI není o technologii.“ → PO: `[OVĚŘIT: co konkrétně autor viděl]`, nebo celé smazat.
+- PŘED (poslední věta po radě čtenáři): „Zkuste to jeden týden. Nic vás to nestojí a záda vám poděkují.“ Maxima nemusí mít souběžnou stavbu: výzva se slibem odměny („nic to nestojí“, „nebudete litovat“, „poděkuje vám“) je stejný povyšující konec. → PO: smazat a skončit radou samotnou, nebo konkrétním údajem (`[OVĚŘIT: o kolik se bolest zad za týden zmenšila, má-li autor údaj]`).
+- PONECHAT: konkrétní výzva na konci, která nese fakt: „Přihlášky přijímá úřad do 15. ledna.“
 - PONECHAT: přímá citace, která moudro obsahuje a je přisouzená autorovi.
+
+Skript hlásí výzvu se slibem odměny v poslední větě textu jako informaci (`stavba/slib-na-konci`); posuď ji čtením. Opora v datech zatím chybí, proto ne P.
 
 ### Okřídlené metafory o AI
 

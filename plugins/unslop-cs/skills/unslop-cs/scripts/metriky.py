@@ -1367,6 +1367,7 @@ class Analyza:
         self.m_postoj()
         self.m_titulky()
         self.m_pointa()
+        self.m_slib_na_konci()
         self.m_refren()
         self.m_opakovani()
         self.m_navesti()
@@ -1740,7 +1741,32 @@ class Analyza:
         if pol.raw.startswith("spleť") and (lem == "splést" or re.fullmatch(
                 r"splet(?:u|eš|e|eme|ete|ou|l[aoiy]?|en[aoiy]?)", f)):
             return True
+        if pol.raw.startswith("sdílet"):
+            return self._v_klauzi(t0, self.RE_SDILET_SOUBOR)
+        if pol.raw.startswith("identita"):
+            pred = self.m[max(0, t0.start - 25):t0.start].lower()
+            return bool(self.RE_IDENTITA_TERMIN.search(pred))
         return False
+
+    # „sdílet (mimo soubory a odkazy)“: sdílí se fotka, video, odkaz nebo poloha, ne
+    # zkušenost a vize. Předmět stojí do 40 znaků před slovesem nebo za ním, ve stejné
+    # klauzi.
+    RE_SDILET_SOUBOR = re.compile(
+        r"\b(fot(?:k|ograf|e?č)\w*|foto|snímk\w*|snímek|vide[ia]\w*|video|soubor\w*|"
+        r"odkaz\w*|dokument\w*|obráz\w*|obrázek|příspěv\w*|příspěvek|poloh\w*|"
+        r"nahráv\w*|záznam\w*|tabulk\w*|složk\w*|obrazovk\w*|kalendář\w*|"
+        r"heslo|hesl[ae]m?)\b", re.I)
+    # „identita“ jako termín: krádež, ověření nebo zneužití identity
+    RE_IDENTITA_TERMIN = re.compile(r"\b(krádež\w*|odcizení|zneužití|ověř\w*|prokáz\w*|"
+                                    r"elektronick\w*|občansk\w*)\s+$")
+
+    def _v_klauzi(self, t0, vzor):
+        """Vzor stojí do 40 znaků před slovem nebo za ním a mezi nimi není konec klauze."""
+        pred = self.m[max(0, t0.start - 40):t0.start]
+        za = self.m[t0.end:t0.end + 40]
+        pred = re.split(r"[.!?;:,]", pred)[-1]
+        za = re.split(r"[.!?;:,]", za)[0]
+        return bool(vzor.search(pred) or vzor.search(za))
 
     RE_ZDROJ_JEDNOTNE = re.compile(r"(?:podle|dle)\s+(?:loňské\s+|nové\s+|poslední\s+)?"
                                    r"(?:studie|zprávy|průzkumu|analýzy|výzkumu|odhadu)$", re.I)
@@ -2390,6 +2416,27 @@ class Analyza:
                 k = zacatky.index(z, i + 1)
                 return z, {re.sub(r"\W", "", casti[x][1]) for x in (i, k)}
         return None, set()
+
+    RE_SLIB_NA_KONCI = re.compile(
+        r"\b(nic (?:vás |tě |nás )?to nestojí|nebudete litovat|nebudeš litovat|"
+        r"(?:vám|ti) (?:\w+ )?(?:za to )?poděkuj\w*|poděkuj\w* (?:vám|ti)|"
+        r"stojí to za (?:to|zkoušku)|vyplatí se to|budete rádi|budeš rád)\b", re.I)
+
+    def m_slib_na_konci(self):
+        """Poslední věta textu s výzvou a slibem odměny („Nic to nestojí a dítě vám
+        poděkuje.“). Maxima bez souběžné stavby; m_pointa ji nenajde. Jen info: frázi
+        jsme nenašli v žádném textu benchmarku, opora v datech chybí."""
+        if self.profil_jm not in ("blog", "socialni"):
+            return
+        vety = [v for v in self.doc.vety if v.druh == "veta"]
+        if not vety:
+            return
+        v = vety[-1]
+        m = self.RE_SLIB_NA_KONCI.search(self.m[v.start:v.end])
+        if m:
+            self.pridej("stavba", "slib-na-konci", "info", v.start, v.end,
+                        f"výzva se slibem odměny na konci textu („{m.group(0)}“): maxima "
+                        "bez souběžné stavby; konec má nést nejkonkrétnější věta")
 
     def m_pointa(self):
         """Poslední věta textu a poslední věta oddílu před titulkem: souběžná stavba bez
