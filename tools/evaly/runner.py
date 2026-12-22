@@ -359,13 +359,13 @@ def _prostredi(udpipe):
     return env
 
 
-def _s_opakovanim(fn, a, *args):
+def _s_opakovanim(fn, a, *args, **kwargs):
     """Zavolá fn; při InfraChyba počká a zkusí znovu. Vrátí (výsledek, pokusy,
     seznam chyb infrastruktury). Když se nepodaří, výsledek je None."""
     chyby = []
     for pokus in range(1, a.opakovani + 2):
         try:
-            return fn(*args), pokus, chyby
+            return fn(*args, **kwargs), pokus, chyby
         except InfraChyba as e:
             chyby.append(str(e))
             if pokus <= a.opakovani:
