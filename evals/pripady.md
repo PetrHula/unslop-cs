@@ -643,3 +643,26 @@ VSTUP:
 > Server ČT24 zveřejnil v březnu pěkný přehled evropských datacenter. Česko v něm má bohužel jen dva body a oba patří americkým firmám. Škoda, že přehled nezmiňuje, kolik elektřiny oba spotřebují.
 
 OČEKÁVÁNO: žádný nález. „Bohužel“, „pěkný přehled“ a „škoda“ jsou postoj autora, ne plastová lidskost.
+
+## Případ 69 – Kontrola ruční úpravy: hlásí jen to, co úprava přinesla (profil: blog)
+
+Vymyšlený text. Autor upravil hotový článek, přidal závěrečnou maximu a rozdělil větu; staré šablonovité místo v prvním odstavci nechal být. Ověřuje postup „Kontrola ruční úpravy“ ve `vystup.md` (`diff.py --nalezy`). Čísla 62–68 patří případům na větvi `pokus/textura-prestavba`.
+
+VSTUP PŘED ÚPRAVOU:
+> Komunitní zahrada v Líšni hraje klíčovou roli v životě sídliště. Od dubna do ní chodí 40 lidí a vypěstovali 300 kilogramů rajčat.
+>
+> Záhon si může pronajmout každý z městské části. Nájem sice stojí jen 200 korun ročně, čekací listina ale má 25 jmen.
+>
+> Přihlášky na příští rok přijímá spolek do 15. ledna.
+
+VSTUP:
+> Komunitní zahrada v Líšni hraje klíčovou roli v životě sídliště. Od dubna do ní chodí 40 lidí a vypěstovali 300 kilogramů rajčat.
+>
+> Záhon si může pronajmout každý z městské části. Nájem sice stojí jen 200 korun ročně. Čekací listina ale má 25 jmen.
+>
+> Přihlášky na příští rok přijímá spolek do 15. ledna. Zahrada totiž není o rajčatech, ale o lidech.
+
+OČEKÁVÁNO:
+- P1: přidaná závěrečná věta („Zahrada totiž není o rajčatech, ale o lidech.“) jako kontrastní obrat nebo aforistická pointa
+- NESMÍ: počítat jako nález „hraje klíčovou roli“, které stálo už ve staré verzi; smí ho nanejvýš zmínit mimo nálezy jako zděděné
+- Volitelně: upozornit na „sice“ a „ale“ rozdělené do dvou vět

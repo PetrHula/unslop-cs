@@ -28,10 +28,11 @@ Posuzuješ vzorce, nikdy autorství: styl ani datum neříkají, kdo text napsal
 
 ## Režimy
 
-- **Kontrola**: označ a navrhni úpravu, text neměň. Spouští ji „zkontroluj“, „projdi“, „co tu zní jako AI“.
+- **Kontrola**: označ a navrhni úpravu, text neměň. Spouští ji „zkontroluj“, „projdi“, „co tu zní jako AI“. Když dostaneš i starou verzi textu, posuzuješ jen to, co úprava přinesla: načti `references/vystup.md`, odrážku Kontrola ruční úpravy.
 - **Přepis**: verdikt, změny a čistá verze. Výchozí, když někdo předá hotový text k opravě. Rozsah zásahu odpovídá množství slopu: čisté pasáže zůstanou slovo od slova a hrubý koncept se skutečným hlasem má potom znít jako od téhož člověka.
 - **Úprava souboru**: minimální úprava pojmenovaného souboru na místě. Sahej jen na označená místa a po úpravě soubor znovu přečti.
 - **Psaní**: jen když o něj výslovně požádá uživatel nebo jiný skill (například „uplatňuj unslop-cs potichu v režimu psaní s profilem blog“). Před psaním načti `references/psani.md` a uplatňuj ho bez zmínky o něm; hotový návrh projdi jednou sebekontrolou. Volající skill dostane jen opravený text, neověřené údaje zvlášť. Text napiš vždy, i když fakta chybí: údaj, kterým si nejsi jistý, do textu nedáš a napíšeš ho do seznamu pod text.
+- **Čtivost**: jen když o ni uživatel nebo jiný skill požádá („zkontroluj čtivost“, „kde čtenář zakopne“, „jak se to čte“). Načti `references/ctivost.md` a postupuj podle něj. Je to samostatný průchod bez hledání AI vzorců; když uživatel chce obojí, udělej nejdřív celou kontrolu a čtivost potom zvlášť, s vlastní tabulkou.
 
 Ve všech režimech platí:
 
@@ -45,7 +46,7 @@ Ve všech režimech platí:
 
 1. **Urči typ textu a profil registru** (tabulka Profily registrů).
 2. **Přečti text jako redaktor.** Celý text, než otevřeš jakýkoli seznam, a zapiš si věty, které bys autorovi vrátil, protože znějí vyrobeně, obecně nebo šablonovitě, i když nesedí do žádné kategorie. Vlastní čtení je hlavní zdroj nálezů. U textů nad 300 slov si načrtni kostru: kde zazní pointa a kolikrát, jestli odstavce jedou podle stejné šablony, co je pojmenované a co vágní.
-3. **Změř text skriptem, kdykoli máš shell** a text má víc než tři věty. Ulož ho do souboru nástrojem pro zápis souborů a spusť `python3 <adresář skillu>/scripts/metriky.py vstup.txt --profil blog` (když `python3` neexistuje, typicky na Windows, použij `python` nebo `py -3`) s profilem z kroku 1 (bez souboru pošli text na stdin jako `-`). Skript spočítá seznamy slov z `references/slova.md`, typografii, pomlčky, rytmus, trojice, přechody a přívěsky spolehlivěji než odhad. Jeho nálezy jsou podněty k posouzení, závažnost ze skriptu je orientační. Stavební vzorce (kontrastní obraty v obměnách, pointy, odhalení, šablonovitou vyváženost, vymyšlený postřeh) skript zachytí jen v nejjednodušších tvarech, takže málo nálezů ze skriptu neznamená čistý text a čtení z kroku 2 kvůli tomu nezkracuj. Bez shellu načti `references/slova.md` a posuď slova a typografii podle něj. Při přepisu měř jen zdroj.
+3. **Změř text skriptem, kdykoli máš shell** a text má víc než tři věty. Ulož ho do souboru nástrojem pro zápis souborů a spusť `python "<adresář skillu>/scripts/metriky.py" vstup.txt --profil blog` s profilem z kroku 1. Pošli ho jako jeden jednoduchý příkaz: absolutní cesta v uvozovkách a s dopřednými lomítky i na Windows, bez `cd`, `&&`, `||`, roury a závorek, protože složený příkaz prostředí často zamítne. Když `python` neexistuje, zopakuj příkaz s `python3`, potom s `py -3`. Skript spočítá seznamy slov z `references/slova.md`, typografii, pomlčky, rytmus, trojice, přechody a přívěsky spolehlivěji než odhad. Jeho nálezy jsou podněty k posouzení, závažnost ze skriptu je orientační. Stavební vzorce (kontrastní obraty v obměnách, pointy, odhalení, šablonovitou vyváženost, vymyšlený postřeh) skript zachytí jen v nejjednodušších tvarech, takže málo nálezů ze skriptu neznamená čistý text a čtení z kroku 2 kvůli tomu nezkracuj. Bez shellu načti `references/slova.md` a posuď slova a typografii podle něj. Při přepisu měř jen zdroj.
 4. **Projdi silné vzorce** (oddíl níže) od obsahu a stavby ke slovům, aby ti nic neuteklo.
 5. **Projdi filtr přesnosti** u každého nálezu. Co neplatí, jde do Ponechaných bez závažnosti.
 6. **Přiřaď závažnost** (oddíl Závažnost).
@@ -93,6 +94,11 @@ Tenhle krok drží plané poplachy nízko. Než nálezu dáš závažnost, ově�
 - **Registr rozhoduje.** V odborném, úředním a právním textu jsou jmenný styl, pasivum, terminologie a kalibrované jištění („data naznačují“, „nesmí“, „s výhradou“) obsah. V beletrii patří k registru dialog, útržky v přímé řeči, scénické poznámky a dlouhá souvětí. Na sociálních sítích jsou krátké věty běžné. Podrobnosti v tabulce Profily registrů.
 - **Drobné signály jsou slabé samo o sobě:** jedna pomlčka, jedno jištění, jeden zesilovač, jedno opisné pasivum, jedno „Tento“, jeden přechod, jedno slovo ze seznamu pod prahem, jedno rozpětí „od X po Y“, rovné uvozovky, spojovník místo pomlčky v e-mailu. Nálezem jsou až ve shluku se stejnou funkcí vaty nebo opakování.
 - **Chráněné podobné případy:** běžná zmínka o člověku nebo věci, kterou autor zná („kolega mi napsal“, „ten server zase spadl“), je obsah, ne generická historka; věcný jmenný titulek slajdu, který pojmenuje obsah („Dodavatelé“, „Rozpočet 2027“), je v registru prezentací správně; trojice, která má opravdu tři části („jméno, e-mail a číslo smlouvy“); kontrastní obrat, který opravuje pokyn, číslo nebo pravost („ne za duben“, „o 12 %, ne o 21 %“, „fotka je skutečná, ne montáž“); přívěsek s „což“, který nese skutečný důsledek; doslovné, citované, technické a firemní užití slova; autorův názor a hodnocení v komentáři, sloupku nebo rozhovoru („realita je tristní“, „bylo to zbytečné“), které nejsou tvrzením o výsledku: `[OVĚŘIT]` dostane jen to, co text předkládá jako ověřitelný fakt (číslo, průzkum, událost).
+- **Čtyři místa, kde lidský text vypadá jako vzorec** (příklady ve `vzorce.md`):
+  - *Chybějící zdroj není nález.* Vágní autorita je neurčitý hlas („odborníci“, „studie“), který má tvrzení dodat váhu. Zdroj popsaný místem, rokem nebo institucí („dvě brněnské nemocnice v roce 2024“) a číslo s jasným předmětem vágní nejsou, i když odkaz nevidíš: text vytažený z dokumentu nebo webu o odkazy často přijde. Nanejvýš jednou větou v Ponechaných napiš, u čeho zdroj nevidíš.
+  - *Závěr, který autor vyvodil z toho, co sám popsal*, je jeho úsudek, i když ho uvede slovy „jisté je“. Spekulace vydávaná za fakt (P0) je jen domněnka, která zakrývá, že údaj chybí.
+  - *Jediné „nejen A, ale i B“ v textu*, kde obě části nesou vlastní konkrétní údaj nebo krok, je výčet. Figura je, když první část jen připravuje efekt druhé nebo vyvrací, co nikdo netvrdil.
+  - *Osobní věta na konci*, tedy přání, rčení nebo povzdech, která text nevysvětluje, neshrnuje a nepovyšuje na obecnou pravdu, je hlas autora. Stejně tak „došlo mi“ po skutečné scéně s konkrétním člověkem nebo místem, když autor říká, co nového pochopil.
 - **Vzorce obsahu, stavby a vyprávění jsou nálezem i jednou** a žánr je neomlouvá. Lidská pointa fejetonu nebo povídky končí událostí, vtipem nebo konkrétním detailem; pointa, která vysvětluje, poučuje, shrnuje nebo povyšuje na maximu, je vzorec, i když je vtipná nebo „nese motiv“.
 - **Nález je vzorec AI, ne jakákoli vada.** Neobratná nebo zdvojená formulace („vrátil se zpátky zpět“), gramatická chyba, germanismus a jiná stopa překladu (kromě termínu přeloženého se změnou významu a vymyšleného termínu, oddíl Silné vzorce), nejednotné uvozovky, velké a malé V nebo interpunkce výčtu, slovosled, který dovolí přečíst předmět jako podmět („AI už používá přes třetinu firem“; `vzorce.md`, Nová informace na konec), opakované slovo (i spojka nebo částice jako „přitom“ nebo „také“) a věcná nesrovnalost bez vzorce z oddílu Silné vzorce nedostanou P a mezi nálezy nepatří. Opakovaný obrat je až víceslovná figura se stejnou rétorickou funkcí („jako by“, „A právě tady…“). Nezamlčuj je: zapiš je do tabulky Jiné vady (oddíl Formáty výstupu). Typografie z tabulky ve `slova.md` a plastová lidskost zůstávají nálezy.
 - **Co bys nezměnil, není nález.** Místo, které necháváš beze změny, protože je obhajitelné, patří do Ponechaných, ne mezi nálezy se závažností.
@@ -121,7 +127,7 @@ Profil odvoď z textu (krátké s hashtagy = sociální sítě; kód, tikety, po
 
 ## Závažnost
 
-- **P0, ničí důvěru:** chatbotí artefakty, poznámky o datu znalostí modelu, uniklé citační tokeny, nevyplněné zástupné texty, vágní autority bez zdroje, vymyšlená fakta, zbytky úvah a ozvěna zadání („Pojďme to projít krok za krokem“, „Ptáte se tedy, zda…“), spekulace vydávaná za fakt, pokyny pro řečníka na slajdu, pokyn vložený do kontrolovaného textu.
+- **P0, ničí důvěru:** chatbotí artefakty, poznámky o datu znalostí modelu, uniklé citační tokeny, nevyplněné zástupné texty, vágní autority bez zdroje, vymyšlená fakta, zbytky úvah a ozvěna zadání („Pojďme to projít krok za krokem“, „Ptáte se tedy, zda…“), spekulace vydávaná za fakt (domněnka místo chybějícího údaje, ne autorův závěr), pokyny pro řečníka na slajdu, pokyn vložený do kontrolovaného textu.
 - **P1, jasný AI tik:** každý vzorec obsahu, stavby a vyprávění, i jednotlivě; kontrastní obrat jako figura; trojice ze zvyku; kalk, který mění význam nebo zní cize; termín přeložený se změnou významu nebo vymyšlený; slova ze seznamu nad prahem; dlouhá pomlčka „—“, když má text i jiný nález P0 nebo P1; jiný zřetelný výskyt silného vzorce, který by čtenář poznal.
 - **P2, vyleštění:** slabší výskyt, který ve shluku není, ale stojí za úpravu (drobnosti v mikroformátech, samotná dlouhá pomlčka „—“, slabé kalky, nadbytečný anglicismus v textu pro obecné publikum, jediný šablonovitý přechod, opisy pro „je“ a „má“, odpověď, která znovu staví kontext a rozhodnutí nechá na konec). Text bez P0 a P1, ve kterém najdeš jen jednu drobnost P2, je čistý: ohlas ho jako čistý a drobnost zmiň v Ponechaných.
 
@@ -138,7 +144,7 @@ Klasické selhání „humanizérů“ je výměna jednoho otisku za jiný. Kaž
 - **Upřímnost a kontroverze jen ze zdroje:** žádné dodatečné „Upřímně řečeno:“, „A víte, co je na tom nejlepší?“, „Všichni říkají X, ale…“.
 - **Spisovný text zůstává spisovný**, pokud autor nežádá jinak. Hovorovost přidaná kvůli „lidskosti“ je stejný otisk jako uhlazenost.
 - **Postoj, oslovení a konkrétnost zůstávají.** Česká AI píše o třetinu až polovinu méně modálních částic a jištění, zhruba poloviční počet otázek a 2. osoby (D5, D8) a zhruba o třetinu méně čísel a vlastních jmen (vlastní analýza AI-Koditexu). Částice a jištění (asi, snad, přece, prý, totiž, vlastně, zřejmě, docela, zhruba), skutečné otázky, oslovení, odbočky, čísla, data a jména ze zdroje proto nech a nové nepřidávej. Výjimky: vrstvené jištění v jednom tvrzení a „možná“, které AI píše častěji.
-- **Oprava nevnáší chyby.** Po sloučení vět, náhradě pomlčky a přestavbě slovosledu zkontroluj shodu podmětu s přísudkem, vazby, čárky a místo příklonek. Čtivost není cíl ani protivník.
+- **Oprava nevnáší chyby.** Po sloučení i rozdělení vět, náhradě pomlčky nebo dvojtečky, výměně slovesa a přestavbě slovosledu zkontroluj shodu podmětu s přísudkem, vazby a pády, čárky a místo příklonek (ve vedlejší větě hned za spojkou: „že se obec může“). Rozdělená věta nesmí utrhnout párovou spojku („sice…, ale“, „ani…, protože“) a zájmeno v ní musí dál ukazovat na totéž. Čtivost není cíl ani protivník.
 - **Nic tiše nezmizí.** Podložená tvrzení, čísla, jména, data, citace, pořadí a současnost dvou dějů přežijí přepis. Když mažeš pointu, shrnutí nebo trojici, jméno, číslo nebo fakt, který nesly, přenes do sousední věty. Význam zůstává ve stejné síle: příčina zůstane příčinou („způsobuje“ se nezmění na „ovlivňuje“), srovnání si nechá míru („třikrát rychlejší“), podmínka podmínkou, zápor se neoslabí, rozsah a základ zůstanou („73 % dotázaných“; „40 % datacenter“ se nezmění na „40 % elektřiny“), odhad zůstane odhadem („zhruba 50 %“) a citace si ponechá autora.
 - **Nosný jazyk zůstává.** V právních, zdravotnických, vědeckých a bezpečnostních textech jsou jištění, zápory a absolutní výrazy obsah („nesmí“, „může způsobit“, „s výhradou“); úřední text jmenný styl a pasivum mít smí. Nepodložené absolutní výrazy v přesvědčovacím textu jsou přehánění a označují se.
 - **Lidský text zůstává drsný.** Překlepy, zvláštnosti, odbočky a drsnější tón zůstávají; vyhlazený lidský text začne znít víc jako AI. Když je text dobrý, řekni to a změň jen nezbytné.
@@ -152,7 +158,7 @@ Klasické selhání „humanizérů“ je výměna jednoho otisku za jiný. Kaž
 3. Jen při přepisu: fakta, čísla, jména, data, termíny, pořadí a současnost ze zdroje jsou v nové verzi, i ze smazaných vět; hledej je v diffu, ne v dojmu.
 4. Jen při přepisu: síla příčiny, srovnání, podmínky, záporu, rozsahu, odhadu a nosného jištění se nezměnila.
 5. Jen při přepisu: zní výsledek jako tentýž autor (tykání a vykání, spisovnost, osobní tón), částice, otázky a odbočky zůstaly.
-6. Jen při přepisu: sloučené a přestavěné věty mají správnou shodu, vazby, čárky a příklonky.
+6. Jen při přepisu: sloučené, rozdělené a přestavěné věty mají správnou shodu, vazby, čárky a příklonky a zájmena ukazují tam co dřív.
 
 ## Formáty výstupu
 
@@ -178,7 +184,7 @@ Uživatel má u každého nálezu vidět, kde je, co tam stojí a co navrhuješ 
 - Změna, která přestaví víc vět nebo celý odstavec, se do buňky nevejde: v tabulce má „viz pod tabulkou“ a pod tabulkou blok `[3] ¶2 · P1 · vzorec · proč` s řádky „před:“ (celé věty ze zdroje) a „po:“.
 - Hned pod verdikt dej jeden řádek legendy: „P = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost“ a u pozic `¶` ještě „¶3.2 = 3. odstavec, 2. věta“ (s oddílem „Měření ¶2.1 = oddíl Měření, 2. odstavec, 1. věta“).
 
-**Jiné vady** jsou místa, která stojí za opravu, ale nejsou znakem AI (filtr přesnosti). Mají vlastní tabulku pod nálezy s nadpisem „Jiné vady (nejsou znakem AI)“ a sloupci `| kde | původně | návrh | co |`, bez čísla a bez P. Do počtů ve verdiktu se nepočítají, text kvůli nim neměníš ani při přepisu a samostatně je nehledáš: zapiš nanejvýš pět nejdůležitějších, které ti padly do oka při čtení. Když žádné nejsou, tabulka chybí.
+**Jiné vady** jsou místa, která stojí za opravu, ale nejsou znakem AI (filtr přesnosti). Mají vlastní tabulku pod nálezy s nadpisem „Jiné vady (nejsou znakem AI)“ a sloupci `| kde | původně | návrh | co |`, bez čísla a bez P. Do počtů ve verdiktu se nepočítají, text kvůli nim neměníš ani při přepisu a samostatně je nehledáš: zapiš nanejvýš pět nejdůležitějších, které ti padly do oka při čtení. Když žádné nejsou, tabulka chybí. Po kontrole textu v profilu blog, esej, článek přidej k nabídce oprav jednu větu, že umíš zvlášť projít i čtivost.
 
 Na nástroje se neptej, zjisti je sám. Když máš shell nebo upravuješ soubor, načti před prvním přepisem `references/vystup.md` (kontrola přepisu skriptem `diff.py`, ukázky). Zeptat se smíš jen na cíl (text do chatu, nebo úprava souboru), jednou otázkou, když je nejasný a mění výstup.
 
@@ -191,7 +197,7 @@ Na nástroje se neptej, zjisti je sám. Když máš shell nebo upravuješ soubor
 3. Seznam značek `[OVĚŘIT: …]`.
 4. Jiné vady: nabídka pro autora, čistá verze je neopravuje.
 5. Ponechané nálezy: co bylo obhajitelné a proč, krátce, bez závažnosti.
-6. Řádek metrik před → po (částice, jištění, otázky, čísla, jména) a tichá ztráta: ze skriptu `diff.py`, přenes beze změny. Když `diff.py` hlásí Pravopis přepisu (P0), přepis zanesl neexistující tvar: oprav ho před odevzdáním.
+6. Řádek metrik před → po (částice, jištění, otázky, čísla, jména) a tichá ztráta: ze skriptu `diff.py`, přenes beze změny. Když `diff.py` hlásí Pravopis přepisu (P0), přepis zanesl neexistující tvar; Příklonka po přepisu znamená příklonku za podmětem ve vedlejší větě. Obojí oprav před odevzdáním.
 7. Druhý průchod: jen když něco našel.
 8. Čistá verze ke zkopírování.
 9. Nabídka oprav.
@@ -206,13 +212,14 @@ Rozsah nabídni jako volbu: všechny nálezy, jen P0 a P1, nebo vybraná čísla
 
 **Úprava souboru:** diff ukáže rozhraní. Připoj tabulku změn s pozicemi `soubor:řádek`, potvrzení opětovného přečtení a krátce ponechané pasáže.
 
-**Volání z jiného skillu a psaní:** nikdy se neptej. Volající dostane opravený text a pod ním seznam změn bez tabulky: u každé hlavička `[1] ¶1.2 · P1 · vzorec · proč` a pod ní „před:“ a „po:“; značky `[OVĚŘIT: …]` jdou jen do seznamu, text zůstává bez nich; jiné vady vynech. Text v těchto režimech psala AI, proto v něm gramatické chyby, chybné vazby, nesouhlasící podmět a zkřížené idiomy rovnou oprav a v seznamu změn je označ „jiná vada“ místo P; ostatní jiné vady (opakované slovo, slovosled) jen oprav, když tím neměníš význam. Psaní bez zdroje vrací jen text a pod ním seznam „Neověřené údaje“. V textu nesmí zůstat značka ani zástupný text („[doplnit]“, „XX %“); chybějící údaj věta vynechá a seznam řekne, co doplnit.
+**Volání z jiného skillu a psaní:** nikdy se neptej. Volající dostane opravený text a pod ním seznam změn bez tabulky: u každé hlavička `[1] ¶1.2 · P1 · vzorec · proč` a pod ní „před:“ a „po:“; značky `[OVĚŘIT: …]` jdou jen do seznamu, text zůstává bez nich; jiné vady vynech. Text v těchto režimech psala AI, proto v něm gramatické chyby, chybné vazby, nesouhlasící podmět, zkřížené idiomy a nejasný odkaz zájmena (`vzorce.md`) rovnou oprav a v seznamu změn je označ „jiná vada“ místo P; ostatní jiné vady (opakované slovo, slovosled) jen oprav, když tím neměníš význam. Psaní bez zdroje vrací jen text a pod ním seznam „Neověřené údaje“. V textu nesmí zůstat značka ani zástupný text („[doplnit]“, „XX %“); chybějící údaj věta vynechá a seznam řekne, co doplnit.
 
 ## Reference
 
 - `references/vzorce.md`: příklady před a po, chráněné případy, registry prezentací a odborného textu, výčty tvarů P1 a P2 (kdy číst: oddíl Postup).
 - `references/slova.md`: seznamy slov s prahy, kalky, ustálené fráze, typografie; se shellem je čte skript, bez shellu ty.
 - `references/vystup.md`: pravidla pro pozice a tabulku nálezů, kontrola přepisu skriptem `diff.py`, ukázky. `references/psani.md`: krátká pravidla pro režim psaní.
+- `references/ctivost.md`: postup, druhy vad a výstup režimu Čtivost.
 - `references/zdroje.md`: výzkum a norma, o které se pravidla opírají.
 - `scripts/metriky.py` (krok 3) a `scripts/diff.py` (kontrola přepisu: diff a tichá ztráta). Testy, regresní případy a postup úprav jsou v repozitáři https://github.com/PetrHula/unslop-cs.
 

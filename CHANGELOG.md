@@ -1,5 +1,23 @@
 # Změny
 
+## 1.0.6 – 2026-12-22
+
+Méně planých poplachů na lidské publicistice, nový režim Čtivost a kontrola ručních úprav.
+
+- **Režim Čtivost** na vyžádání („zkontroluj čtivost“): samostatný průchod, který hledá slepené věty, nejasné odkazy, obrazná slovesa, vazby, vynechaná slova a slovosled, který čtenáře svede. Vypíše 5 až 20 míst podle délky textu, opraví je jen na přání.
+- **Kontrola ruční úpravy:** když skill dostane starou i novou verzi textu, posuzuje jen to, co úprava přinesla (`diff.py --nalezy`).
+- **Méně planých poplachů:** chybějící odkaz u určeného zdroje, závěr, který autor vyvodil z vlastního popisu, jediné „nejen A, ale i B“ s údajem v obou částech, osobní věta na konci a „došlo mi“ po skutečné scéně. Skript nehlásí krátké repliky v dialogu, „sdílet fotky“, „krádež identity“ ani větu, která jmenuje mluvčího („zákon říká, že“).
+- **Přepis:** `diff.py` upozorní na příklonku za podmětem (s modelem UDPipe), přesunutý údaj, rozdělenou větu s visící spojkou nebo zájmenem a obecné slovo, které mohlo nahradit konkrétní věc.
+- **Psaní a volání z jiného skillu:** nejasný odkaz zájmena se rovnou opraví.
+- **Spouštění skriptu:** jeden jednoduchý příkaz, který prostředí nezamítá.
+
+### Změřeno
+
+- **Benchmark na dev sadě, párově s 1.0.5** (stejných 97 AI textů, Claude Sonnet 5.5, 1 běh): texty s nálezem P0 nebo P1 66 → 65. Lidské texty dev sady se znovu neměřily.
+- **Lidská publicistika z let 2008–2015:** osm textů, které dřív neprošly, má na Sonnetu 5.5 místo 43 nálezů P0 a P1 sedm (24 běhů). Výjimky vznikly z týchž textů, na jiných čekejte menší zlepšení.
+- **Regresní případy na Claude Sonnet 5.6** (58 případů, 1 běh): prošlo 51. Opakovaně neprochází šest lidských komentářů a článků, většinou proto, že v nich hledané vzorce opravdu jsou.
+- **Režim Čtivost** najde na dvou esejích zhruba čtvrtinu míst, která autor opravil, asi dvakrát víc než běžná kontrola. Vlastní čtení nenahradí.
+
 ## 1.0.5 – 2026-11-30
 
 Nové stavební vzorce z redakce esejí a článků, méně planých poplachů.

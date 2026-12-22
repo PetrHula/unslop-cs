@@ -62,7 +62,7 @@ Jiné vady (nejsou znakem AI):
 Na nástroje se uživatele neptej. Zjisti je sám, bez komentáře:
 
 ```sh
-python3 --version   # když python3 neexistuje (typicky Windows), použij python nebo py -3
+python --version   # když neexistuje, zkus python3, potom py -3
 git --version
 [ "$(LC_ALL=C.UTF-8 locale charmap 2>/dev/null)" = UTF-8 ] && echo utf8
 ```
@@ -76,13 +76,17 @@ Tabulka je pro uživatele, diff je pro tebe: ověří, že přepis nezměnil nic
 **Python (výchozí).** `scripts/diff.py` rozdělí oba texty na věty, vynechá kód a citace, vypíše slovní diff změněných vět a hlídá tichou ztrátu (čísla, jména, částice a jištění, markery síly tvrzení). Na locale nezávisí:
 
 ```sh
-python3 <adresář skillu>/scripts/diff.py pred.txt po.txt --metriky --profil blog
+python "<adresář skillu>/scripts/diff.py" pred.txt po.txt --metriky --profil blog
 ```
 
 - Každá změněná věta z diffu musí mít řádek v tabulce. Změnu bez řádku vrať, nebo ji do tabulky doplň s důvodem.
 - Co skript hlásí jako tichou ztrátu, vrať do nové verze, nebo to zapiš do tabulky jako vědomý škrt s důvodem. Hlášení jmen je bez modelu přibližné, ověř ho v diffu.
 - Do odpovědi přenes beze změny oddíl Tichá ztráta (jen když něco hlásí) a řádek metrik. Blok diffu do odpovědi nedávej, ledaže o něj uživatel požádá; tabulka říká totéž čitelněji.
-- `--format json` dá stejná data strojově, `--prisne` vrátí kód 1 při ztrátě. Přepínač `--metriky` pustí `metriky.py` na oba texty; samostatný běh `metriky.py` na novou verzi proto nepouštěj.
+- S modelem UDPipe (`--udpipe` nebo proměnná `UNSLOP_UDPIPE`) hlásí oddíl Příklonka po přepisu příklonku, kterou přepis ve vedlejší větě nechal za podmětem nebo předmětem („že obec se může“, „že rozpočet jsme schválili“). Hlásí jen výskyt, který ve zdrojové větě nebyl; přesuň příklonku hned za spojku, nebo vrať slovosled ze zdroje. Nejčastěji vzniká, když se dvojtečka nebo samostatná věta mění na vedlejší větu se „že“.
+- Info „přesunutý údaj“ znamená, že číslo nebo datum ve změněné větě zůstalo, ale stojí jinde a změnilo sousedy. Ověř, že patří ke stejnému slovu: „trénuje AI na příspěvcích od roku 2010“ (příspěvky od roku 2010) a „trénuje od roku 2010 AI na příspěvcích“ (trénuje od roku 2010) jsou dvě různá tvrzení. Když se vztah změnil, vrať slovosled ze zdroje.
+- Info „rozdělená věta“ ukazuje větu, která po rozdělení začíná spojkou nebo zájmenem, nebo „sice“, „buď“ a „nejen“ bez protějšku. Vrať protějšek do téže věty a zájmeno nahraď slovem, když už neukazuje na totéž. Info „zobecnění“ znamená, že do změněné věty přibylo obecné slovo („instituce“, „aktivity“): ověř, že nenahradilo konkrétní věc ze zdroje („škola a knihovna“).
+- **Kontrola ruční úpravy.** Když jiný skill nebo uživatel předá starou a novou verzi textu a chce zkontrolovat, co úprava přinesla, přidej `--nalezy`. Oddíl Nálezy v upravených větách vypíše nálezy `metriky.py`, které leží ve změněných nebo nových větách a v odpovídajícím úseku staré verze nebyly. Co úprava zdědila, nehlásí. Tyto nálezy posuď jako běžné nálezy kroku 3; text zbytku neprocházej, ledaže o to uživatel požádá.
+- `--format json` dá stejná data strojově (příklonky v klíči `priklonky`, bez modelu `null`; přesunuté údaje v klíči `presuny`, rozdělené věty v `rozdelene`, zobecnění v `zobecneni`; nálezy z `--nalezy` v klíči `nalezy`, bez přepínače `null`), `--prisne` vrátí kód 1 při ztrátě, nové příklonce nebo (s `--nalezy`) novém nálezu P0 či P1. Přepínač `--metriky` pustí `metriky.py` na oba texty; samostatný běh `metriky.py` na novou verzi proto nepouštěj.
 
 **Git** (jen bez Pythonu). Rozděl oba texty na jednu větu na řádek, odstavec je jinak pro diff jeden dlouhý řádek. Regex drží pohromadě slova s diakritikou a čísla s desetinnou čárkou:
 

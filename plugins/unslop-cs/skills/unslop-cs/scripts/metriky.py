@@ -37,7 +37,7 @@ import statistics
 import sys
 from dataclasses import dataclass, field
 
-VERZE = "0.4.0"
+VERZE = "0.5.0"
 
 # ---------------------------------------------------------------------------
 # Prahy. "puvod": SKILL = převzato ze SKILL.md / slova.md beze změny,
@@ -1230,12 +1230,33 @@ def najdi_vzor(veta, vz, model, prisne=False):
             pos = posl = nasel
         if not ok:
             continue
-        if vz[0].zvratne:
-            a, b = toks[i].idx - 3, toks[posl].idx + 3
-            if not any(t.low == vz[0].zvratne and a <= t.idx <= b for t in veta.tokens):
-                continue
+        if vz[0].zvratne and not _zvratne_u_vzoru(veta, vz[0].zvratne, toks[i], toks[posl]):
+            continue
         vysl.append((toks[i], toks[posl]))
     return vysl
+
+
+SPOJKY_KONEC_VZORU = {"že", "aby", "když", "kdo", "co", "který", "která", "které"}
+
+
+def _zvratne_u_vzoru(veta, zvr, prvni, posledni):
+    """Zvratné se/si ze vzoru („říká se, že“) stojí do tří slov od vzoru a ve stejné
+    větě: ne za čárkou ani za spojkou, kterou vzor končí („Zákon říká, že kdo svolí se…“
+    je jiná věta a „se“ patří k „svolí“)."""
+    for t in veta.tokens:
+        if t.low != zvr or not prvni.idx - 3 <= t.idx <= posledni.idx + 3:
+            continue
+        if t.idx < prvni.idx:
+            mezi = veta.tokens[t.idx + 1:prvni.idx]
+        elif t.idx > posledni.idx:
+            if posledni.low in SPOJKY_KONEC_VZORU:
+                continue
+            mezi = veta.tokens[posledni.idx + 1:t.idx]
+        else:
+            return True
+        if not any(not x.je_slovo() for x in mezi):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -1346,6 +1367,7 @@ class Analyza:
         self.m_postoj()
         self.m_titulky()
         self.m_pointa()
+        self.m_slib_na_konci()
         self.m_refren()
         self.m_opakovani()
         self.m_navesti()
@@ -1719,7 +1741,32 @@ class Analyza:
         if pol.raw.startswith("spleť") and (lem == "splést" or re.fullmatch(
                 r"splet(?:u|eš|e|eme|ete|ou|l[aoiy]?|en[aoiy]?)", f)):
             return True
+        if pol.raw.startswith("sdílet"):
+            return self._v_klauzi(t0, self.RE_SDILET_SOUBOR)
+        if pol.raw.startswith("identita"):
+            pred = self.m[max(0, t0.start - 25):t0.start].lower()
+            return bool(self.RE_IDENTITA_TERMIN.search(pred))
         return False
+
+    # „sdílet (mimo soubory a odkazy)“: sdílí se fotka, video, odkaz nebo poloha, ne
+    # zkušenost a vize. Předmět stojí do 40 znaků před slovesem nebo za ním, ve stejné
+    # klauzi.
+    RE_SDILET_SOUBOR = re.compile(
+        r"\b(fot(?:k|ograf|e?č)\w*|foto|snímk\w*|snímek|vide[ia]\w*|video|soubor\w*|"
+        r"odkaz\w*|dokument\w*|obráz\w*|obrázek|příspěv\w*|příspěvek|poloh\w*|"
+        r"nahráv\w*|záznam\w*|tabulk\w*|složk\w*|obrazovk\w*|kalendář\w*|"
+        r"heslo|hesl[ae]m?)\b", re.I)
+    # „identita“ jako termín: krádež, ověření nebo zneužití identity
+    RE_IDENTITA_TERMIN = re.compile(r"\b(krádež\w*|odcizení|zneužití|ověř\w*|prokáz\w*|"
+                                    r"elektronick\w*|občansk\w*)\s+$")
+
+    def _v_klauzi(self, t0, vzor):
+        """Vzor stojí do 40 znaků před slovem nebo za ním a mezi nimi není konec klauze."""
+        pred = self.m[max(0, t0.start - 40):t0.start]
+        za = self.m[t0.end:t0.end + 40]
+        pred = re.split(r"[.!?;:,]", pred)[-1]
+        za = re.split(r"[.!?;:,]", za)[0]
+        return bool(vzor.search(pred) or vzor.search(za))
 
     RE_ZDROJ_JEDNOTNE = re.compile(r"(?:podle|dle)\s+(?:loňské\s+|nové\s+|poslední\s+)?"
                                    r"(?:studie|zprávy|průzkumu|analýzy|výzkumu|odhadu)$", re.I)
@@ -1831,7 +1878,7 @@ class Analyza:
                                 "otázka s okamžitou odpovědí inscenuje pauzu")
                 m = re.match(r"^([^\W\d_]+(?:\s+[^\W\d_]+){0,2}):\s+(.+)$", txt)
                 if m and n <= 8 and not re.search(r"\d", m.group(2)) and \
-                        not re.match(r"[„\"“»‚']", m.group(2)):  # dvojtečka před citací
+                        not re.match(r"[„\"“»‚']|\[OVĚŘIT", m.group(2)):  # před citací, značkou
                     self.pridej("vestavene", "dvojteckove-odhaleni", "P1", v.start, v.end,
                                 "dvojtečkové odhalení; dvojtečka před výčtem nebo citací "
                                 "je v pořádku")
@@ -1853,9 +1900,30 @@ class Analyza:
                     r"zásadn|neúprosn)\w*|\bzní\b|\bvyšl[aoy]?\b")
 
     # -- 2 rytmus ---------------------------------------------------------
+    # scénická poznámka v divadelním textu: „(Rozhodí rukama.)“
+    RE_SCENICKA = re.compile(r"\([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^()\n]*[.!?…]\)")
+
+    def _prima_rec(self, v):
+        """Věta je přímá řeč (leží aspoň z půlky v uvozovkách), nebo stojí v řádku se dvěma
+        a více scénickými poznámkami (divadelní hra). Útržky a krátké repliky jsou tam
+        registr, ne rytmus psaný pro efekt."""
+        delka = max(1, v.end - v.start)
+        v_uv = sum(max(0, min(e, v.end) - max(s, v.start))
+                   for s, e, druh in self.uvozovky if druh == "uvozovky")
+        if 2 * v_uv >= delka:
+            return True
+        a = self.m.rfind("\n", 0, v.start) + 1
+        b = self.m.find("\n", v.end)
+        radek = self.m[a:b if b >= 0 else len(self.m)]
+        return len(self.RE_SCENICKA.findall(radek)) >= 2
+
     def m_rytmus(self):
         vety = self.doc.prozni_vety()
-        delky = [v.pocet_slov() for v in vety]
+        # značka [OVĚŘIT: …] není text autora, její slova se do délky věty nepočítají
+        delky = [max(0, v.pocet_slov() - sum(len(re.findall(r"\w+", z)) for z in
+                                             re.findall(r"\[OVĚŘIT[^\]\n]*\]?", v.text)))
+                 for v in vety]
+        rec = [self._prima_rec(v) for v in vety]
         met = {"vet": len(delky)}
         if delky:
             met["prumer"] = round(statistics.mean(delky), 1)
@@ -1892,7 +1960,8 @@ class Analyza:
         i = 0
         while i < len(delky):
             j = i
-            while j < len(delky) and delky[j] <= kr and (j == i or not predel[j]):
+            while j < len(delky) and delky[j] <= kr and not rec[j] and \
+                    (j == i or not predel[j]):
                 j += 1
             if j - i >= prah("retez_kratkych_vet"):
                 retezy.append((i, j))
@@ -1908,7 +1977,7 @@ class Analyza:
             je = False
             if cis:
                 je = "par"
-            elif n <= prah("heslo_slov") and not txt.endswith("?") and \
+            elif n <= prah("heslo_slov") and not rec[i] and not txt.endswith("?") and \
                     not re.search(r"[\"„“”»«]", txt) and \
                     not any(a <= v.start and v.end <= b for a, b in self._kontrast_rozsahy):
                 if self.model:
@@ -2107,6 +2176,26 @@ class Analyza:
             self.pridej("kontrast", "kontrastni-obrat", zav, a, b, pozn)
 
     # -- 5 trojice --------------------------------------------------------
+    PODRADICI_NA_ZACATKU = {"když", "dokud", "kdo", "pokud", "jestli", "jestliže", "až",
+                            "jakmile", "zatímco", "protože", "ačkoli", "ačkoliv", "přestože",
+                            "kdyby", "než"}
+
+    def _konec_vedlejsi_vety(self, v, zacatek, clenove):
+        """Bez modelu: první člen uzavírá vedlejší větu na začátku souvětí („Když fotku
+        smažete, skončí i licence“), takže čárka za ním dělí věty, ne členy výčtu. Platí,
+        když souvětí začíná podřadicí spojkou, před prvním členem není čárka, mezi spojkou
+        a prvním členem jsou nejvýš dvě slova (člen je sloveso krátké vedlejší věty) a první
+        dva členy končí jiným písmenem (skutečná trojice: „Když je rychlý, levný i spolehlivý“).
+        Trojice ve vztažné větě uprostřed souvětí („které mají dost živin, vitamínů
+        a minerálů“) zůstává."""
+        pred = v.text[:zacatek]
+        slova = re.findall(r"[^\W\d_]+", pred)
+        if "," in pred or not slova or slova[0].lower() not in self.PODRADICI_NA_ZACATKU:
+            return False
+        if len(slova) > 3:
+            return False  # „Kdo hledá inspiraci pro záhony, balkon nebo terasu“: výčet
+        return clenove[0][-1].lower() != clenove[1][-1].lower()
+
     def m_trojice(self):
         slovnik = self._slovnik_klicu()
         pocet, prid = 0, []
@@ -2121,6 +2210,8 @@ class Analyza:
                 clenove = [m.group(1), m.group(2), m.group(4)]
                 if any(c.lower() in NEJSOU_CLENY or len(c) == 1 for c in clenove):
                     continue  # „redakcí, lidskou nebo s unslop-cs“: „s“ je předložka
+                if not self.model and self._konec_vedlejsi_vety(v, m.start(1), clenove):
+                    continue  # „Když fotku smažete, skončí i licence“: čárka dělí věty
                 upos = None
                 if self.model:
                     toks = []
@@ -2347,6 +2438,27 @@ class Analyza:
                 k = zacatky.index(z, i + 1)
                 return z, {re.sub(r"\W", "", casti[x][1]) for x in (i, k)}
         return None, set()
+
+    RE_SLIB_NA_KONCI = re.compile(
+        r"\b(nic (?:vás |tě |nás )?to nestojí|nebudete litovat|nebudeš litovat|"
+        r"(?:vám|ti) (?:\w+ )?(?:za to )?poděkuj\w*|poděkuj\w* (?:vám|ti)|"
+        r"stojí to za (?:to|zkoušku)|vyplatí se to|budete rádi|budeš rád)\b", re.I)
+
+    def m_slib_na_konci(self):
+        """Poslední věta textu s výzvou a slibem odměny („Nic to nestojí a dítě vám
+        poděkuje.“). Maxima bez souběžné stavby; m_pointa ji nenajde. Jen info: frázi
+        jsme nenašli v žádném textu benchmarku, opora v datech chybí."""
+        if self.profil_jm not in ("blog", "socialni"):
+            return
+        vety = [v for v in self.doc.vety if v.druh == "veta"]
+        if not vety:
+            return
+        v = vety[-1]
+        m = self.RE_SLIB_NA_KONCI.search(self.m[v.start:v.end])
+        if m:
+            self.pridej("stavba", "slib-na-konci", "info", v.start, v.end,
+                        f"výzva se slibem odměny na konci textu („{m.group(0)}“): maxima "
+                        "bez souběžné stavby; konec má nést nejkonkrétnější věta")
 
     def m_pointa(self):
         """Poslední věta textu a poslední věta oddílu před titulkem: souběžná stavba bez

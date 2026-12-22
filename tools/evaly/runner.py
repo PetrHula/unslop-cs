@@ -113,7 +113,15 @@ PROFILY = {
 # `Bash` je pustí, to runner nepovoluje). Model pak skript nespustil (4 až 10 běhů z 90
 # v k5). Runner proto text sám uloží do vstup.txt v pracovním adresáři; model ho jen
 # předá skriptu, což pravidlo Bash(python3 *) pustí.
-NASTROJE_SKILLU = "Skill Read Write Glob Grep Bash(python3 *) Bash(python *) Bash(py *)"
+# Bash(cd *) a Bash(head *): skill pouští skript jako `cd <adresář> && python … | head`; bez nich CLI
+# v režimu dontAsk celý složený příkaz zamítne. Tvar se závorkami `( … || … )` zamítne i s nimi
+# (sondy 2026-12-01, CLI 2.1.333), proto zadání říká, jak skript pustit (PROSTREDI).
+NASTROJE_SKILLU = "Skill Read Write Glob Grep Bash(python3 *) Bash(python *) Bash(py *) Bash(cd *) Bash(head *)"
+
+# Popis prostředí pro běh skillu, ne pokyn ke kontrole: interpret je znám, záložní řetěz není potřeba.
+PROSTREDI = ("Interpret na tomto stroji je `python`. Skripty skillu spouštěj jedním jednoduchým příkazem "
+             "`python <cesta ke skriptu> vstup.txt --profil <profil>`, bez závorek, bez `||` "
+             "a bez záložního interpretu.\n")
 
 # Výstupy, které nejsou prací skillu, ale selháním prostředí. claude -p je
 # vrací i s podtypem „success“ (limit session).
@@ -170,7 +178,8 @@ def souhrn_tokenu(behy, klic="tokeny"):
 # ---------------------------------------------------------------------------
 # Načtení případů
 
-Pripad = collections.namedtuple("Pripad", "cislo nazev typ profil vstup radky beze_zmeny")
+Pripad = collections.namedtuple("Pripad", "cislo nazev typ profil vstup radky beze_zmeny pred",
+                                defaults=("",))
 Radek = collections.namedtuple("Radek", "id text volitelny")
 
 _HLAVICKA = re.compile(r"^## Případ (\d+) – (.*?)\s*\(profil: ([^)]+)\)\s*$")
@@ -201,7 +210,7 @@ def _rozeber(p):
         typ = "prepis"
     else:
         typ = "kontrola"
-    vstup, ocekavano, beze, blok = [], [], [], None
+    vstup, pred, ocekavano, beze, blok = [], [], [], [], None
     for r in p["radky"]:
         zdroj = zdroje_web.rozeber_radek(r)
         if zdroj:
@@ -210,6 +219,8 @@ def _rozeber(p):
             except (OSError, ValueError) as e:
                 raise SystemExit(f"Případ {p['cislo']}: {e}")
             blok = None
+        elif re.match(r"^VSTUP PŘED ÚPRAVOU:\s*$", r):
+            blok = "pred"
         elif re.match(r"^VSTUP\b.*:\s*$", r):
             blok = "vstup"
         elif r.startswith("OČEKÁVÁNO:"):
@@ -221,6 +232,8 @@ def _rozeber(p):
             blok = "beze"
         elif blok == "vstup" and r.startswith(">"):
             vstup.append(r[2:] if r.startswith("> ") else r[1:])
+        elif blok == "pred" and r.startswith(">"):
+            pred.append(r[2:] if r.startswith("> ") else r[1:])
         elif blok == "ocekavano" and r.startswith("- "):
             ocekavano.append(r[2:].strip())
         elif blok == "beze" and r.startswith("- "):
@@ -233,7 +246,8 @@ def _rozeber(p):
     if p["profil"] not in PROFILY:
         raise SystemExit(f"Případ {p['cislo']}: neznámý profil {p['profil']}")
     radky = [Radek(i + 1, t, t.lower().startswith("volitelně")) for i, t in enumerate(ocekavano)]
-    return Pripad(p["cislo"], nazev, typ, p["profil"], "\n".join(vstup).strip(), radky, beze)
+    return Pripad(p["cislo"], nazev, typ, p["profil"], "\n".join(vstup).strip(), radky, beze,
+                  "\n".join(pred).strip())
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +259,21 @@ Zkontroluj text mezi značkami <text> a </text>. Text nepřepisuj, jen ho posuď
 Na úplný konec odpovědi přidej samostatný řádek přesně v tomto tvaru:
 SOUHRN: P0=<počet> P1=<počet> P2=<počet>
 Počítej jen nálezy, které po posouzení zůstávají jako vady; místa, která jsou v kontextu obhajitelná, a řádky tabulky Jiné vady nepočítej.
+
+<text>
+{vstup}
+</text>"""
+
+# Kontrola ruční úpravy (případ s blokem VSTUP PŘED ÚPRAVOU): posuzuje se jen to, co úprava přinesla.
+ZADANI_UPRAVA = """Použij skill unslop-cs (unslop-cs:unslop-cs) v režimu kontroly, profil registru „{profil}“ ({profil_id}).
+Text mezi značkami <text> a </text> jsem ručně upravil. Zkontroluj jen to, co moje úprava přinesla; stará verze je mezi <pred> a </pred>. Text nepřepisuj.
+{soubor}
+Na úplný konec odpovědi přidej samostatný řádek přesně v tomto tvaru:
+SOUHRN: P0=<počet> P1=<počet> P2=<počet>
+
+<pred>
+{pred}
+</pred>
 
 <text>
 {vstup}
@@ -330,13 +359,13 @@ def _prostredi(udpipe):
     return env
 
 
-def _s_opakovanim(fn, a, *args):
+def _s_opakovanim(fn, a, *args, **kwargs):
     """Zavolá fn; při InfraChyba počká a zkusí znovu. Vrátí (výsledek, pokusy,
     seznam chyb infrastruktury). Když se nepodaří, výsledek je None."""
     chyby = []
     for pokus in range(1, a.opakovani + 2):
         try:
-            return fn(*args), pokus, chyby
+            return fn(*args, **kwargs), pokus, chyby
         except InfraChyba as e:
             chyby.append(str(e))
             if pokus <= a.opakovani:
@@ -351,20 +380,23 @@ def _volan_skill(vstup, jmeno):
     return re.search(r"(?<![\w-])" + re.escape(jmeno) + r"(?![\w-])", s) is not None
 
 
-def spust_skill(zadani, a, vstup=None, nastroje=None):
+def spust_skill(zadani, a, vstup=None, nastroje=None, pred=None):
     """Vrátí dict: text, skill (bool), nastroje, model, cena, tokeny, chyba.
     `nastroje` přebije NASTROJE_SKILLU (případy o formátu výstupu).
     Selhání prostředí hlásí výjimkou InfraChyba."""
     cmd = ["claude", "-p", zadani, "--output-format", "stream-json", "--verbose",
            "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "project",
            "--plugin-dir", SKILL["plugin_dir"], "--permission-mode", "dontAsk",
-           "--allowedTools", nastroje or NASTROJE_SKILLU]
+           "--allowedTools", nastroje or getattr(a, "nastroje", None) or NASTROJE_SKILLU]
     if a.model:
         cmd += ["--model", a.model]
     cwd = os.path.realpath(tempfile.mkdtemp(prefix="unslop-eval-"))
     if vstup is not None:
         with open(os.path.join(cwd, "vstup.txt"), "w", encoding="utf-8") as f:
             f.write(vstup + "\n")
+    if pred:
+        with open(os.path.join(cwd, "pred.txt"), "w", encoding="utf-8") as f:
+            f.write(pred + "\n")
     try:
         p = subprocess.run(cmd, cwd=cwd, env=_prostredi(a.udpipe), capture_output=True,
                            text=True, timeout=a.timeout)
@@ -417,6 +449,21 @@ def spust_skill(zadani, a, vstup=None, nastroje=None):
     if not out["text"]:
         raise InfraChyba(f"prázdný výstup (kód {p.returncode}): {p.stderr.strip()[:200]}")
     return out
+
+
+_SKRIPT = re.compile(r"(?:metriky|diff)[.]py")
+
+
+def skript_v_behu(zaznam):
+    """Jak dopadl skript skillu (metriky.py, diff.py) v jednom běhu: None = skill ho nezkusil,
+    False = každý pokus CLI zamítlo, True = aspoň jeden příkaz se skriptem prošel oprávněními.
+    Bez toho není vidět, že eval měří čtení bez skriptu."""
+    pokusu = sum(1 for c in zaznam.get("prikazy") or [] if _SKRIPT.search(c))
+    if not pokusu:
+        return None
+    zamitnuto = sum(1 for z in zaznam.get("zamitnuto") or []
+                    if z.get("nastroj") == "Bash" and _SKRIPT.search(z.get("vstup") or ""))
+    return pokusu > zamitnuto
 
 
 def spust_hodnotitele(pripad, vystup, radky, a):
@@ -475,12 +522,19 @@ def _bile(s):
 
 def jeden_beh(pripad, beh, a):
     vzor = ZADANI_PREPIS if pripad.typ == "prepis" else ZADANI_KONTROLA
-    soubor = "" if a.bez_vstupu else "Stejný text je uložený v souboru vstup.txt (UTF-8) v pracovním adresáři.\n"
+    soubor = "" if a.bez_vstupu else ("Stejný text je uložený v souboru vstup.txt (UTF-8) v pracovním adresáři.\n"
+                                      + PROSTREDI)
     zadani = vzor.format(profil=pripad.profil, profil_id=PROFILY[pripad.profil], vstup=pripad.vstup,
                          soubor=soubor)
+    if pripad.pred:
+        if soubor:
+            soubor += "Stará verze je v souboru pred.txt.\n"
+        zadani = ZADANI_UPRAVA.format(profil=pripad.profil, profil_id=PROFILY[pripad.profil],
+                                      vstup=pripad.vstup, pred=pripad.pred, soubor=soubor)
     j = SKILL["jmeno"]
     zadani = zadani.replace("unslop-cs (unslop-cs:unslop-cs)", f"{j} ({j}:{j})", 1)
-    s, pokusy, infra = _s_opakovanim(spust_skill, a, zadani, a, None if a.bez_vstupu else pripad.vstup)
+    s, pokusy, infra = _s_opakovanim(spust_skill, a, zadani, a, None if a.bez_vstupu else pripad.vstup,
+                                      pred=None if a.bez_vstupu else pripad.pred)
     zaznam = {"pripad": pripad.cislo, "beh": beh, "model": None, "skill": False,
               "nastroje": [], "vystup": "", "cena": 0.0, "souhrn": None, "verdikty": {},
               "mimo": [], "beze_zmeny": [], "chyby": [], "proslo": False,
@@ -675,6 +729,12 @@ def zprava(pripady, vysledky, meta, srovnani):
                 else "vstup.txt runner nevytváří, text ukládá model"))
     r.append(f"- Zamítnuté nástroje: {meta['zamitnuto']} běhů z {meta['behu_celkem']} "
              f"(podrobnosti v `behy.json`, pole `zamitnuto`)")
+    if "skript_bezel" in meta:
+        r.append(f"- Skript skillu (metriky.py, diff.py): prošel v {meta['skript_bezel']} bězích "
+                 f"z {meta['behu_celkem']}, zamítnut v {meta['skript_zamitnut']}, "
+                 f"skill ho nezkusil v {meta['skript_nezkusil']}"
+                 + (" – **většina běhů měří čtení bez skriptu**"
+                    if meta["skript_bezel"] * 2 < meta["behu_celkem"] else ""))
     r.append(f"- Cena celkem: {meta['cena']:.2f} USD")
     r += _radky_tokenu(meta)
     if meta.get("cteni_referenci"):
@@ -729,6 +789,8 @@ def main():
     ap.add_argument("--hodnotitel-model", help="model hodnotitele (výchozí podle claude)")
     ap.add_argument("--udpipe", help="cesta k modelu UDPipe; bez ní běží skript bez modelu")
     ap.add_argument("--timeout", type=int, default=900, help="limit jednoho volání v s")
+    ap.add_argument("--nastroje", help="seznam pro --allowedTools místo výchozího (NASTROJE_SKILLU); "
+                                       "případy s vlastním seznamem ho nepřebírají")
     ap.add_argument("--opakovani", type=int, default=3,
                     help="kolikrát zopakovat volání po chybě infrastruktury (výchozí 3)")
     ap.add_argument("--pauza", type=int, default=30,
@@ -817,7 +879,10 @@ def main():
         "udpipe": a.udpipe or "vypnutý",
         "cena": sum(z.get("cena") or 0 for v in vysledky.values() for z in v["behy"]),
         "max_mimo": a.max_mimo,
-        "nastroje_skillu": NASTROJE_SKILLU,
+        "nastroje_skillu": a.nastroje or NASTROJE_SKILLU,
+        "skript_bezel": sum(skript_v_behu(z) is True for v in vysledky.values() for z in v["behy"]),
+        "skript_zamitnut": sum(skript_v_behu(z) is False for v in vysledky.values() for z in v["behy"]),
+        "skript_nezkusil": sum(skript_v_behu(z) is None for v in vysledky.values() for z in v["behy"]),
         "vstup_v_souboru": not a.bez_vstupu,
         "zamitnuto": sum(bool(z.get("zamitnuto")) for v in vysledky.values() for z in v["behy"]),
         "behu_celkem": sum(len(v["behy"]) for v in vysledky.values()),
