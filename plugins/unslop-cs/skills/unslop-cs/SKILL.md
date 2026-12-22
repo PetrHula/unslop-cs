@@ -32,6 +32,7 @@ Posuzuješ vzorce, nikdy autorství: styl ani datum neříkají, kdo text napsal
 - **Přepis**: verdikt, změny a čistá verze. Výchozí, když někdo předá hotový text k opravě. Rozsah zásahu odpovídá množství slopu: čisté pasáže zůstanou slovo od slova a hrubý koncept se skutečným hlasem má potom znít jako od téhož člověka.
 - **Úprava souboru**: minimální úprava pojmenovaného souboru na místě. Sahej jen na označená místa a po úpravě soubor znovu přečti.
 - **Psaní**: jen když o něj výslovně požádá uživatel nebo jiný skill (například „uplatňuj unslop-cs potichu v režimu psaní s profilem blog“). Před psaním načti `references/psani.md` a uplatňuj ho bez zmínky o něm; hotový návrh projdi jednou sebekontrolou. Volající skill dostane jen opravený text, neověřené údaje zvlášť. Text napiš vždy, i když fakta chybí: údaj, kterým si nejsi jistý, do textu nedáš a napíšeš ho do seznamu pod text.
+- **Čtivost**: jen když o ni uživatel nebo jiný skill požádá („zkontroluj čtivost“, „kde čtenář zakopne“, „jak se to čte“). Načti `references/ctivost.md` a postupuj podle něj. Je to samostatný průchod bez hledání AI vzorců; když uživatel chce obojí, udělej nejdřív celou kontrolu a čtivost potom zvlášť, s vlastní tabulkou.
 
 Ve všech režimech platí:
 
@@ -183,7 +184,7 @@ Uživatel má u každého nálezu vidět, kde je, co tam stojí a co navrhuješ 
 - Změna, která přestaví víc vět nebo celý odstavec, se do buňky nevejde: v tabulce má „viz pod tabulkou“ a pod tabulkou blok `[3] ¶2 · P1 · vzorec · proč` s řádky „před:“ (celé věty ze zdroje) a „po:“.
 - Hned pod verdikt dej jeden řádek legendy: „P = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost“ a u pozic `¶` ještě „¶3.2 = 3. odstavec, 2. věta“ (s oddílem „Měření ¶2.1 = oddíl Měření, 2. odstavec, 1. věta“).
 
-**Jiné vady** jsou místa, která stojí za opravu, ale nejsou znakem AI (filtr přesnosti). Mají vlastní tabulku pod nálezy s nadpisem „Jiné vady (nejsou znakem AI)“ a sloupci `| kde | původně | návrh | co |`, bez čísla a bez P. Do počtů ve verdiktu se nepočítají, text kvůli nim neměníš ani při přepisu a samostatně je nehledáš: zapiš nanejvýš pět nejdůležitějších, které ti padly do oka při čtení. Když žádné nejsou, tabulka chybí.
+**Jiné vady** jsou místa, která stojí za opravu, ale nejsou znakem AI (filtr přesnosti). Mají vlastní tabulku pod nálezy s nadpisem „Jiné vady (nejsou znakem AI)“ a sloupci `| kde | původně | návrh | co |`, bez čísla a bez P. Do počtů ve verdiktu se nepočítají, text kvůli nim neměníš ani při přepisu a samostatně je nehledáš: zapiš nanejvýš pět nejdůležitějších, které ti padly do oka při čtení. Když žádné nejsou, tabulka chybí. Po kontrole textu v profilu blog, esej, článek přidej k nabídce oprav jednu větu, že umíš zvlášť projít i čtivost.
 
 Na nástroje se neptej, zjisti je sám. Když máš shell nebo upravuješ soubor, načti před prvním přepisem `references/vystup.md` (kontrola přepisu skriptem `diff.py`, ukázky). Zeptat se smíš jen na cíl (text do chatu, nebo úprava souboru), jednou otázkou, když je nejasný a mění výstup.
 
@@ -218,6 +219,7 @@ Rozsah nabídni jako volbu: všechny nálezy, jen P0 a P1, nebo vybraná čísla
 - `references/vzorce.md`: příklady před a po, chráněné případy, registry prezentací a odborného textu, výčty tvarů P1 a P2 (kdy číst: oddíl Postup).
 - `references/slova.md`: seznamy slov s prahy, kalky, ustálené fráze, typografie; se shellem je čte skript, bez shellu ty.
 - `references/vystup.md`: pravidla pro pozice a tabulku nálezů, kontrola přepisu skriptem `diff.py`, ukázky. `references/psani.md`: krátká pravidla pro režim psaní.
+- `references/ctivost.md`: postup, druhy vad a výstup režimu Čtivost.
 - `references/zdroje.md`: výzkum a norma, o které se pravidla opírají.
 - `scripts/metriky.py` (krok 3) a `scripts/diff.py` (kontrola přepisu: diff a tichá ztráta). Testy, regresní případy a postup úprav jsou v repozitáři https://github.com/PetrHula/unslop-cs.
 

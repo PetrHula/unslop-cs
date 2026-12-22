@@ -9,6 +9,7 @@ Cesty ve skillu jsou relativní k `plugins/unslop-cs/skills/unslop-cs`.
 - `SKILL.md` – jádro, které model čte vždy: description, princip, režimy, postup (redaktorské čtení, skript, silné vzorce, filtr přesnosti), profily registrů, závažnost, pojistky, sebekontrola a formáty výstupu. Reference se nečtou povinně, takže jádro samo musí stačit na běžný text; nové příklady a výjimky patří do referencí, nové vzorce s vysokou výpovědí do oddílu Silné vzorce.
 - `references/vzorce.md` – pravidla úrovní 1–3, česká skladba, vyprávění a registry, ke každému vzorci příklad před a po a chráněný podobný případ; úplné výčty tvarů P1 a P2.
 - `references/slova.md` – seznamy slov s prahy, kalky, ustálené fráze, vágní autority, chatbotí artefakty, typografie a mikroformáty.
+- `references/ctivost.md` – režim Čtivost, samostatný průchod mimo kontrolu AI vzorců.
 - `references/vystup.md` – úrovně výstupu a diff; `references/psani.md` – krátká verze pravidel pro režim psaní (načítá se jen v režimu Psaní).
 - `references/zdroje.md` – opora pravidel.
 - `scripts/metriky.py` – měřitelné kontroly; prahy převzaté ze `SKILL.md` a `slova.md` musí s nimi souhlasit; testy `python3 tests/test_metriky.py`.
