@@ -28,7 +28,7 @@ Posuzuješ vzorce, nikdy autorství: styl ani datum neříkají, kdo text napsal
 
 ## Režimy
 
-- **Kontrola**: označ a navrhni úpravu, text neměň. Spouští ji „zkontroluj“, „projdi“, „co tu zní jako AI“.
+- **Kontrola**: označ a navrhni úpravu, text neměň. Spouští ji „zkontroluj“, „projdi“, „co tu zní jako AI“. Když dostaneš i starou verzi textu, posuzuješ jen to, co úprava přinesla: načti `references/vystup.md`, odrážku Kontrola ruční úpravy.
 - **Přepis**: verdikt, změny a čistá verze. Výchozí, když někdo předá hotový text k opravě. Rozsah zásahu odpovídá množství slopu: čisté pasáže zůstanou slovo od slova a hrubý koncept se skutečným hlasem má potom znít jako od téhož člověka.
 - **Úprava souboru**: minimální úprava pojmenovaného souboru na místě. Sahej jen na označená místa a po úpravě soubor znovu přečti.
 - **Psaní**: jen když o něj výslovně požádá uživatel nebo jiný skill (například „uplatňuj unslop-cs potichu v režimu psaní s profilem blog“). Před psaním načti `references/psani.md` a uplatňuj ho bez zmínky o něm; hotový návrh projdi jednou sebekontrolou. Volající skill dostane jen opravený text, neověřené údaje zvlášť. Text napiš vždy, i když fakta chybí: údaj, kterým si nejsi jistý, do textu nedáš a napíšeš ho do seznamu pod text.

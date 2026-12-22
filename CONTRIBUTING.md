@@ -28,6 +28,8 @@ Postup v `SKILL.md` říká, kdy model spouští skript (krok 3, kdykoli má she
 
 ## Regresní kontrola
 
+Všechny testy skriptů pustí `python tests/spust.py` souběžně; s `UNSLOP_UDPIPE` i ty s modelem.
+
 Po každé změně spusť případy z `evals/pripady.md` a porovnej výsledek s posledním uloženým během. Čisté případy musí zůstat čisté; přehnané označování je taky regrese.
 
 ```

@@ -125,7 +125,7 @@ class _Zaklad:
 
     # -- evals ---------------------------------------------------------------
     def test_pocet_pripadu(self):
-        self.assertEqual(len(self.pripady), 40)
+        self.assertEqual(len(self.pripady), 41)
 
     def test_ciste_pripady_bez_p0_p1(self):
         for c in sorted(CISTE):
@@ -1002,6 +1002,22 @@ class _Zaklad:
                     self.assertTrue(any((n.get("zdroj") or "").startswith("slova.md:")
                                         for n in v["nalezy"]),
                                     f"„{veta}“ nechytí položku „{p.raw}“")
+
+
+    def test_prima_rec_neni_rytmus_pro_efekt(self):
+        hra = ("Karel (Vstane od stolu.) A na zdraví. A na léto. A na… na všechno. (Zvedne "
+               "sklenici.) Tak pojď. No tak. Honem.")
+        dialog = "Zavřel dveře.\n\n„Kdo je tam?“\n\n„Nikdo. Vítr. Spi.“\n\nZhasl."
+        for text in (hra, dialog):
+            n = [x["kategorie"] for x in self.analyzuj(text)["nalezy"]
+                 if x["zavaznost"] != "info"]
+            self.assertNotIn("heslovita-kadence", n)
+            self.assertNotIn("retez-kratkych-vet", n)
+
+    def test_znacka_overit_neni_nalez(self):
+        r = self.analyzuj("Měření proběhlo v pondělí v obou halách. Výsledky testů: "
+                          "[OVĚŘIT: naměřená čísla]")
+        self.assertNotIn("dvojteckove-odhaleni", [x["kategorie"] for x in r["nalezy"]])
 
 
 class BezModelu(_Zaklad, unittest.TestCase):

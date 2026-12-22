@@ -137,7 +137,8 @@ class Rozhrani(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             diff.main([pa, pb, "--format", "json", "--metriky"])
         v = json.loads(buf.getvalue())
-        self.assertEqual(set(v), {"zmeny", "ztraty", "priklonky", "presuny", "nalezy",
+        self.assertEqual(set(v), {"zmeny", "ztraty", "priklonky", "presuny", "rozdelene",
+                                  "zobecneni", "nalezy",
                                   "metriky"})
         self.assertIsNone(v["nalezy"])
         self.assertIn("radek", v["metriky"])
@@ -314,6 +315,45 @@ class PriklonkySModelem(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(diff.main(cesty + ["--udpipe", _MODEL, "--prisne"]), 1)
         self.assertIn("Příklonka po přepisu", buf.getvalue())
+
+
+class RozdeleniAZobecneni(unittest.TestCase):
+    def r(self, pred, po):
+        return [x["duvod"] for x in diff.rozdelene_vety(d(pred, po))]
+
+    def o(self, pred, po):
+        return [(x["obecne"], x["ubylo"]) for x in diff.zobecneni(d(pred, po))]
+
+    def test_utrzena_parova_spojka(self):
+        self.assertEqual(self.r("Pokladna sice bere karty, automat ale ne.",
+                                "Pokladna sice bere karty. Automat ale ne."),
+                         ["„sice“ bez protějšku"])
+
+    def test_veta_zacina_zajmenem(self):
+        self.assertEqual(self.r("Obec dostala pokutu, které se chtěla vyhnout už loni.",
+                                "Obec dostala pokutu. Té se chtěla vyhnout už loni."),
+                         ["začíná „té“"])
+
+    def test_rozdeleni_bez_visici_spojky(self):
+        self.assertEqual(self.r("Most otevřeli v květnu a řidiči jezdí rychleji.",
+                                "Most otevřeli v květnu. Řidiči jezdí rychleji."), [])
+
+    def test_stejny_pocet_vet_se_nehlasi(self):
+        self.assertEqual(self.r("Bylo pozdě. Jeho vlak odjel.",
+                                "Bylo už pozdě. Ale vlak odjel."), [])
+
+    def test_zobecneni(self):
+        nalez = self.o("Fotky ukazuje škola a knihovna.", "Fotky ukazují různé instituce.")
+        self.assertEqual(nalez[0][0], "instituce")
+        self.assertIn("knihovna", nalez[0][1])
+
+    def test_konkretizace_se_nehlasi(self):
+        self.assertEqual(self.o("Fotky ukazují různé instituce.",
+                                "Fotky ukazuje škola a knihovna."), [])
+
+    def test_obecne_slovo_uz_ve_zdroji(self):
+        self.assertEqual(self.o("Instituce ve městě zavřela dveře.",
+                                "Ve městě zavřela instituce vrata."), [])
 
 
 if __name__ == "__main__":

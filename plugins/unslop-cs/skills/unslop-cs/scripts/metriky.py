@@ -1878,7 +1878,7 @@ class Analyza:
                                 "otázka s okamžitou odpovědí inscenuje pauzu")
                 m = re.match(r"^([^\W\d_]+(?:\s+[^\W\d_]+){0,2}):\s+(.+)$", txt)
                 if m and n <= 8 and not re.search(r"\d", m.group(2)) and \
-                        not re.match(r"[„\"“»‚']", m.group(2)):  # dvojtečka před citací
+                        not re.match(r"[„\"“»‚']|\[OVĚŘIT", m.group(2)):  # před citací, značkou
                     self.pridej("vestavene", "dvojteckove-odhaleni", "P1", v.start, v.end,
                                 "dvojtečkové odhalení; dvojtečka před výčtem nebo citací "
                                 "je v pořádku")
@@ -1900,9 +1900,30 @@ class Analyza:
                     r"zásadn|neúprosn)\w*|\bzní\b|\bvyšl[aoy]?\b")
 
     # -- 2 rytmus ---------------------------------------------------------
+    # scénická poznámka v divadelním textu: „(Rozhodí rukama.)“
+    RE_SCENICKA = re.compile(r"\([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^()\n]*[.!?…]\)")
+
+    def _prima_rec(self, v):
+        """Věta je přímá řeč (leží aspoň z půlky v uvozovkách), nebo stojí v řádku se dvěma
+        a více scénickými poznámkami (divadelní hra). Útržky a krátké repliky jsou tam
+        registr, ne rytmus psaný pro efekt."""
+        delka = max(1, v.end - v.start)
+        v_uv = sum(max(0, min(e, v.end) - max(s, v.start))
+                   for s, e, druh in self.uvozovky if druh == "uvozovky")
+        if 2 * v_uv >= delka:
+            return True
+        a = self.m.rfind("\n", 0, v.start) + 1
+        b = self.m.find("\n", v.end)
+        radek = self.m[a:b if b >= 0 else len(self.m)]
+        return len(self.RE_SCENICKA.findall(radek)) >= 2
+
     def m_rytmus(self):
         vety = self.doc.prozni_vety()
-        delky = [v.pocet_slov() for v in vety]
+        # značka [OVĚŘIT: …] není text autora, její slova se do délky věty nepočítají
+        delky = [max(0, v.pocet_slov() - sum(len(re.findall(r"\w+", z)) for z in
+                                             re.findall(r"\[OVĚŘIT[^\]\n]*\]?", v.text)))
+                 for v in vety]
+        rec = [self._prima_rec(v) for v in vety]
         met = {"vet": len(delky)}
         if delky:
             met["prumer"] = round(statistics.mean(delky), 1)
@@ -1939,7 +1960,8 @@ class Analyza:
         i = 0
         while i < len(delky):
             j = i
-            while j < len(delky) and delky[j] <= kr and (j == i or not predel[j]):
+            while j < len(delky) and delky[j] <= kr and not rec[j] and \
+                    (j == i or not predel[j]):
                 j += 1
             if j - i >= prah("retez_kratkych_vet"):
                 retezy.append((i, j))
@@ -1955,7 +1977,7 @@ class Analyza:
             je = False
             if cis:
                 je = "par"
-            elif n <= prah("heslo_slov") and not txt.endswith("?") and \
+            elif n <= prah("heslo_slov") and not rec[i] and not txt.endswith("?") and \
                     not re.search(r"[\"„“”»«]", txt) and \
                     not any(a <= v.start and v.end <= b for a, b in self._kontrast_rozsahy):
                 if self.model:

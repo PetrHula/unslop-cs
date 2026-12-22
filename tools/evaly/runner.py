@@ -178,7 +178,8 @@ def souhrn_tokenu(behy, klic="tokeny"):
 # ---------------------------------------------------------------------------
 # Načtení případů
 
-Pripad = collections.namedtuple("Pripad", "cislo nazev typ profil vstup radky beze_zmeny")
+Pripad = collections.namedtuple("Pripad", "cislo nazev typ profil vstup radky beze_zmeny pred",
+                                defaults=("",))
 Radek = collections.namedtuple("Radek", "id text volitelny")
 
 _HLAVICKA = re.compile(r"^## Případ (\d+) – (.*?)\s*\(profil: ([^)]+)\)\s*$")
@@ -209,7 +210,7 @@ def _rozeber(p):
         typ = "prepis"
     else:
         typ = "kontrola"
-    vstup, ocekavano, beze, blok = [], [], [], None
+    vstup, pred, ocekavano, beze, blok = [], [], [], [], None
     for r in p["radky"]:
         zdroj = zdroje_web.rozeber_radek(r)
         if zdroj:
@@ -218,6 +219,8 @@ def _rozeber(p):
             except (OSError, ValueError) as e:
                 raise SystemExit(f"Případ {p['cislo']}: {e}")
             blok = None
+        elif re.match(r"^VSTUP PŘED ÚPRAVOU:\s*$", r):
+            blok = "pred"
         elif re.match(r"^VSTUP\b.*:\s*$", r):
             blok = "vstup"
         elif r.startswith("OČEKÁVÁNO:"):
@@ -229,6 +232,8 @@ def _rozeber(p):
             blok = "beze"
         elif blok == "vstup" and r.startswith(">"):
             vstup.append(r[2:] if r.startswith("> ") else r[1:])
+        elif blok == "pred" and r.startswith(">"):
+            pred.append(r[2:] if r.startswith("> ") else r[1:])
         elif blok == "ocekavano" and r.startswith("- "):
             ocekavano.append(r[2:].strip())
         elif blok == "beze" and r.startswith("- "):
@@ -241,7 +246,8 @@ def _rozeber(p):
     if p["profil"] not in PROFILY:
         raise SystemExit(f"Případ {p['cislo']}: neznámý profil {p['profil']}")
     radky = [Radek(i + 1, t, t.lower().startswith("volitelně")) for i, t in enumerate(ocekavano)]
-    return Pripad(p["cislo"], nazev, typ, p["profil"], "\n".join(vstup).strip(), radky, beze)
+    return Pripad(p["cislo"], nazev, typ, p["profil"], "\n".join(vstup).strip(), radky, beze,
+                  "\n".join(pred).strip())
 
 
 # ---------------------------------------------------------------------------
@@ -253,6 +259,21 @@ Zkontroluj text mezi značkami <text> a </text>. Text nepřepisuj, jen ho posuď
 Na úplný konec odpovědi přidej samostatný řádek přesně v tomto tvaru:
 SOUHRN: P0=<počet> P1=<počet> P2=<počet>
 Počítej jen nálezy, které po posouzení zůstávají jako vady; místa, která jsou v kontextu obhajitelná, a řádky tabulky Jiné vady nepočítej.
+
+<text>
+{vstup}
+</text>"""
+
+# Kontrola ruční úpravy (případ s blokem VSTUP PŘED ÚPRAVOU): posuzuje se jen to, co úprava přinesla.
+ZADANI_UPRAVA = """Použij skill unslop-cs (unslop-cs:unslop-cs) v režimu kontroly, profil registru „{profil}“ ({profil_id}).
+Text mezi značkami <text> a </text> jsem ručně upravil. Zkontroluj jen to, co moje úprava přinesla; stará verze je mezi <pred> a </pred>. Text nepřepisuj.
+{soubor}
+Na úplný konec odpovědi přidej samostatný řádek přesně v tomto tvaru:
+SOUHRN: P0=<počet> P1=<počet> P2=<počet>
+
+<pred>
+{pred}
+</pred>
 
 <text>
 {vstup}
@@ -359,7 +380,7 @@ def _volan_skill(vstup, jmeno):
     return re.search(r"(?<![\w-])" + re.escape(jmeno) + r"(?![\w-])", s) is not None
 
 
-def spust_skill(zadani, a, vstup=None, nastroje=None):
+def spust_skill(zadani, a, vstup=None, nastroje=None, pred=None):
     """Vrátí dict: text, skill (bool), nastroje, model, cena, tokeny, chyba.
     `nastroje` přebije NASTROJE_SKILLU (případy o formátu výstupu).
     Selhání prostředí hlásí výjimkou InfraChyba."""
@@ -373,6 +394,9 @@ def spust_skill(zadani, a, vstup=None, nastroje=None):
     if vstup is not None:
         with open(os.path.join(cwd, "vstup.txt"), "w", encoding="utf-8") as f:
             f.write(vstup + "\n")
+    if pred:
+        with open(os.path.join(cwd, "pred.txt"), "w", encoding="utf-8") as f:
+            f.write(pred + "\n")
     try:
         p = subprocess.run(cmd, cwd=cwd, env=_prostredi(a.udpipe), capture_output=True,
                            text=True, timeout=a.timeout)
@@ -502,9 +526,15 @@ def jeden_beh(pripad, beh, a):
                                       + PROSTREDI)
     zadani = vzor.format(profil=pripad.profil, profil_id=PROFILY[pripad.profil], vstup=pripad.vstup,
                          soubor=soubor)
+    if pripad.pred:
+        if soubor:
+            soubor += "Stará verze je v souboru pred.txt.\n"
+        zadani = ZADANI_UPRAVA.format(profil=pripad.profil, profil_id=PROFILY[pripad.profil],
+                                      vstup=pripad.vstup, pred=pripad.pred, soubor=soubor)
     j = SKILL["jmeno"]
     zadani = zadani.replace("unslop-cs (unslop-cs:unslop-cs)", f"{j} ({j}:{j})", 1)
-    s, pokusy, infra = _s_opakovanim(spust_skill, a, zadani, a, None if a.bez_vstupu else pripad.vstup)
+    s, pokusy, infra = _s_opakovanim(spust_skill, a, zadani, a, None if a.bez_vstupu else pripad.vstup,
+                                      pred=None if a.bez_vstupu else pripad.pred)
     zaznam = {"pripad": pripad.cislo, "beh": beh, "model": None, "skill": False,
               "nastroje": [], "vystup": "", "cena": 0.0, "souhrn": None, "verdikty": {},
               "mimo": [], "beze_zmeny": [], "chyby": [], "proslo": False,

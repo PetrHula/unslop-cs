@@ -30,7 +30,9 @@ S modelem UDPipe (--udpipe nebo UNSLOP_UDPIPE) hlásí oddíl Příklonka po př
 kterou přepis ve vedlejší větě nechal za podmětem („že obec se může“). Kontroluje jen
 změněné věty a jen výskyt, který ve zdrojové větě nebyl; json má klíč priklonky (bez
 modelu null). Info „přesunutý údaj“ hlásí číslo nebo datum, které ve změněné větě
-zůstalo, ale změnilo sousedy na obou stranách (json: presuny).
+zůstalo, ale změnilo sousedy na obou stranách (json: presuny). Info „rozdělená věta“ hlásí
+novou větu, která po rozdělení začíná spojkou nebo zájmenem, a párovou spojku bez protějšku
+(json: rozdelene); info „zobecnění“ obecné slovo místo konkrétního (json: zobecneni).
 """
 import argparse
 import difflib
@@ -312,6 +314,70 @@ def presunute_udaje(zmeny):
     return vys
 
 
+# Rozdělená věta. Když přepis rozdělí souvětí, může druhá část začínat spojkou nebo zájmenem,
+# které ztratily oporu („Podmínky sice platí. Rodiče ale…“, „…pokutu. Té se nevyhnul.“). Jen info:
+# věta začínající „Ale“ nebo „To“ je často v pořádku, rozhodne čtení.
+SPOJKY_VISICI = {"ale", "avšak", "nýbrž", "protože", "neboť", "přičemž", "zatímco", "takže",
+                 "aby", "který", "která", "které", "kterou", "kterého", "kterým"}
+ZAJMENA_VISICI = {"ten", "ta", "ti", "té", "tu", "tím", "tomu", "ji", "jí", "jím", "jim", "ho",
+                  "mu", "jej", "jeho", "její", "jejich", "ní", "něj", "něm", "nich", "nimi"}
+PAROVE = (("sice", {"ale", "avšak", "jenže", "ovšem", "však"}), ("buď", {"nebo", "anebo"}),
+          ("nejen", {"ale", "nýbrž"}))
+
+
+def _vety_radku(s):
+    return [v for v in s.split("\n") if v]
+
+
+def _slova(s):
+    return [w.lower() for w in re.findall(r"[^\W\d_]+", s)]
+
+
+def rozdelene_vety(zmeny):
+    """Věty, které vznikly rozdělením a začínají spojkou nebo zájmenem, nebo přišly
+    o protějšek párové spojky. Vrací [{duvod, veta}]."""
+    vys = []
+    for z in zmeny:
+        a, b = _vety_radku(z["veta_pred"]), _vety_radku(z["veta_po"])
+        if len(b) <= len(a) or not a:
+            continue
+        zacatky = {(_slova(v) or [""])[0] for v in a}
+        for i, v in enumerate(b):
+            s = _slova(v)
+            if not s:
+                continue
+            if i and s[0] not in zacatky and s[0] in SPOJKY_VISICI | ZAJMENA_VISICI:
+                vys.append({"duvod": "začíná „%s“" % s[0], "veta": v})
+            for prvni, druhe in PAROVE:
+                if prvni in s and not druhe & set(s[s.index(prvni):]) and any(
+                        prvni in w and druhe & set(w[w.index(prvni):]) for w in map(_slova, a)):
+                    vys.append({"duvod": "„%s“ bez protějšku" % prvni, "veta": v})
+    return vys
+
+
+# Zobecnění: ve změněné větě přibylo obecné slovo a ubylo konkrétní („škola a knihovna“ →
+# „instituce“). Čísla a jména hlídá tichá ztráta, tohle hlídá obyčejná podstatná jména.
+OBECNA = ("instituc", "subjekt", "organizac", "aktivit", "záležitost", "prostředí", "zařízení",
+          "problemati", "skutečnost", "okolnost", "faktor", "aspekt")
+
+
+def zobecneni(zmeny):
+    """[{obecne, ubylo, veta}]: ve stejném úseku diffu přibylo obecné slovo, které ve zdrojové
+    větě nebylo, a ubylo slovo o pěti a více písmenech bez protějšku v nové větě."""
+    vys = []
+    for z in zmeny:
+        pred = {metriky.kmen(w) for w in _slova(z["veta_pred"])}
+        po = {metriky.kmen(w) for w in _slova(z["veta_po"])}
+        for u in z["useky"]:
+            nova = [w for w in _slova(u["po"]) if w.startswith(OBECNA)
+                    and metriky.kmen(w) not in pred]
+            ubylo = [w for w in _slova(u["pred"]) if len(w) >= 5 and metriky.kmen(w) not in po
+                     and not w.startswith(OBECNA)]
+            if nova and ubylo:
+                vys.append({"obecne": nova[0], "ubylo": ubylo[:4], "veta": z["veta_po"]})
+    return vys
+
+
 # Nálezy v upravených větách (--nalezy). Kontrola ruční úpravy: metriky.py běží na celém
 # textu (kvůli opakování a pozici v oddílu), ale hlásí se jen nález, který leží ve větě,
 # jež ve zdroji není, a který v odpovídajícím úseku zdroje neměl dvojče. Úseky páruje
@@ -439,7 +505,7 @@ def _md_nalezy(nalezy):
     return out
 
 
-def md(zmeny, z, met, prikl=None, presuny=None, nalezy=None):
+def md(zmeny, z, met, prikl=None, presuny=None, nalezy=None, rozdelene=None, obecne=None):
     out = []
     if zmeny:
         out += ["```text"]
@@ -474,6 +540,12 @@ def md(zmeny, z, met, prikl=None, presuny=None, nalezy=None):
     for p in presuny or []:
         out += ["- info, přesunutý údaj: „%s“ (ověř, že patří ke stejnému slovu jako ve "
                 "zdroji)" % p["udaj"]]
+    for r in rozdelene or []:
+        out += ["- info, rozdělená věta %s: „%s“ (ověř, že spojka má protějšek a zájmeno "
+                "ukazuje tam co dřív)" % (r["duvod"], r["veta"][:80])]
+    for o in obecne or []:
+        out += ["- info, zobecnění: přibylo „%s“ (ověř, že nenahradilo konkrétní věc ze zdroje)"
+                % o["obecne"]]
     if met:
         out += ["", met["radek"]]
     return "\n".join(out) + "\n"
@@ -505,11 +577,13 @@ def main(argv=None):
     nal = nove_nalezy(pred, po, mp, mn) if a.nalezy else None
     prikl = priklonky_prepisu(zmeny, a.udpipe)
     presuny = presunute_udaje(zmeny)
+    rozdelene, obecne = rozdelene_vety(zmeny), zobecneni(zmeny)
     if a.format in ("md", "oboje"):
-        sys.stdout.write(md(zmeny, z, met, prikl, presuny, nal))
+        sys.stdout.write(md(zmeny, z, met, prikl, presuny, nal, rozdelene, obecne))
     if a.format in ("json", "oboje"):
         print(json.dumps({"zmeny": zmeny, "ztraty": z, "priklonky": prikl,
-                          "presuny": presuny, "nalezy": nal, "metriky": met},
+                          "presuny": presuny, "rozdelene": rozdelene,
+                          "zobecneni": obecne, "nalezy": nal, "metriky": met},
                          ensure_ascii=False, indent=2))
     return 1 if a.prisne and (not _prazdne(z) or prikl or _vazne(nal)) else 0
 
