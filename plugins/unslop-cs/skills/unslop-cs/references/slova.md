@@ -134,7 +134,7 @@ Uplatni závažnost odpovídajícího pravidla (`vzorce.md`, oddíl Výčty tvar
 
 Autorita bez jména, kterou skript hledá i v dalších tvarech: „studie ukazují“, „výzkumy ukazují“, „průzkumy ukazují“, „odborníci se shodují“, „odborníci tvrdí“, „experti se shodují“, „vědci zjistili“, „podle odborníků“, „podle expertů“, „podle studií“, „je vědecky prokázáno“, „je dokázáno“
 
-Nález neplatí, když hned následuje pojmenovaný zdroj („Podle studie ČSÚ z roku 2025…“), a v citaci.
+Nález neplatí, když hned následuje pojmenovaný zdroj („Podle studie ČSÚ z roku 2025…“), v citaci a u zdroje, který je určený místem, rokem nebo institucí, i když u něj chybí odkaz.
 
 ## Chatbotí artefakty (P0)
 

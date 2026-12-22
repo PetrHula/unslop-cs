@@ -47,6 +47,10 @@ Celý běh (32 případů × 3) stojí zhruba 33 USD; dva lidské sloupky jsou d
 
 Po změně `references/slova.md` nebo skriptu spusť i testy skriptu (`python3 tests/test_metriky.py`) a kalibraci na lidských textech (`tools/kalibrace/kalibrace_ud.py`; data UD v repozitáři nejsou, postup je v hlavičce skriptu). Položka, která dává P1 ve víc než 5 % lidských úseků, jde o úroveň níž.
 
+## Měřítko z autorových oprav
+
+`tools/vlastni/meritko.py` porovná výstup skillu s tím, co autor v textu sám opravil: kolik jeho oprav skill označí a kolik označených míst autor nechal být. Texty jsou soukromé a v repozitáři nejsou; složka textu má `pred.txt`, `po.txt` a ručně sepsané `opravy.json` (formát je v hlavičce skriptu). Porovnává se místo, ne důvod. Pravidla se na týchž textech ladila, takže výsledek slouží ke srovnání verzí skillu, ne jako odhad pro neznámý text.
+
 ## Vydání
 
 Větev `develop` má stejné rozložení jako `main`. Vydání do `main` převezme ze `develop` všechny soubory kromě:

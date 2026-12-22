@@ -96,6 +96,7 @@ Pravidla (pomlčka a rozpočet pomlček, uvozovky, desetinná čárka, řády, p
 - PŘED (slajd, kde nikdo přednášku nenavrhoval): „Workshop místo přednášky“
 - PO: „Formát: workshop“
 - PONECHAT: „Pošli fakturu za březen, ne za duben.“ (pokyn, který opravuje), „Tržby klesly o 12 %, ne o 21 %.“ (opravené číslo), „Fotka je skutečná, ne montáž.“ (tvrzení o pravosti)
+- PONECHAT, když je v textu jednou: „Nový jízdní řád nejen zkrátil cestu do Tišnova na 28 minut, ale vrátil i noční spoj.“ (obě části nesou vlastní údaj, je to výčet)
 
 ### Trojice
 
@@ -283,6 +284,9 @@ Každý odstavec odpovídá na to, proč čtenář text čte. Odstavec, který v
 - PŘED: „Psali o nás Ranní listy, Týden v byznysu i Techportál. Ranní listy v březnu srovnávaly naše ceny s konkurencí.“
 - PO: „Ranní listy v březnu srovnávaly naše ceny s konkurencí.“
 - PONECHAT: „Podle Českého statistického úřadu…“ s konkrétním údajem. Běžný text bez citací, který žádnou autoritu nepředstírá.
+- PONECHAT: „Dvě brněnské nemocnice v roce 2024 zkrátily čekání na vyšetření o třetinu.“ Zdroj není odkázaný, ale je určený; text zkopírovaný z dokumentu o odkazy často přijde. Nanejvýš poznámka v Ponechaných.
+- PONECHAT: „Hnízdo jsme letos našli u nádraží i u přehrady. Jisté tedy je, že si poštolky na město zvykly.“ Závěr z vlastního popisu je úsudek autora, ne spekulace vydávaná za fakt.
+- PŘED (spekulace, P0): „Přesné údaje nejsou známé, spolek ale pravděpodobně vznikl ve dvacátých letech z nadšení místních učitelů.“ → PO: `[OVĚŘIT: kdy a kdo spolek založil]`
 
 ### Test přenositelnosti
 
@@ -352,6 +356,8 @@ Nezačínej širokoúhlým kontextem („V dnešní rychle se měnící době…
 - PŘED (poslední věta po radě čtenáři): „Zkuste to jeden týden. Nic vás to nestojí a záda vám poděkují.“ Maxima nemusí mít souběžnou stavbu: výzva se slibem odměny („nic to nestojí“, „nebudete litovat“, „poděkuje vám“) je stejný povyšující konec. → PO: smazat a skončit radou samotnou, nebo konkrétním údajem (`[OVĚŘIT: o kolik se bolest zad za týden zmenšila, má-li autor údaj]`).
 - PONECHAT: konkrétní výzva na konci, která nese fakt: „Přihlášky přijímá úřad do 15. ledna.“
 - PONECHAT: přímá citace, která moudro obsahuje a je přisouzená autorovi.
+- PONECHAT: osobní přání, rčení nebo povzdech na konci, který nic nevysvětluje ani nezobecňuje: „Tak snad jim ta střecha přes zimu vydrží.“ Vzorec je věta, která text shrnuje nebo z něj dělá poučení („Střecha je základ každého domova.“).
+- PONECHAT: „došlo mi“ po skutečné scéně: „Paní Havlová otevřela sešit s dluhy od roku 1998 a mně došlo, že obchod drží jen ona.“ Scéna má člověka, místo a detail a věta říká, co nového autor pochopil.
 
 Skript hlásí výzvu se slibem odměny v poslední větě textu jako informaci (`stavba/slib-na-konci`); posuď ji čtením. Opora v datech zatím chybí, proto ne P.
 

@@ -1,0 +1,2856 @@
+{
+ "meta": {
+  "stitek": "k23-plane-poplachy",
+  "datum": "2026-12-22 13:50 +0100",
+  "commit": "5f9dca1 (neuložené změny)",
+  "otisk": "ec2d3a641703",
+  "skill": "unslop-cs",
+  "skill_dir": null,
+  "modely": "claude-sonnet-5-5",
+  "hodnotitel": "claude-sonnet-5-5",
+  "behy": 3,
+  "udpipe": "vypnutý",
+  "cena": 7.7831079,
+  "max_mimo": 1,
+  "nastroje_skillu": "Skill Read Write Glob Grep Bash(python3 *) Bash(python *) Bash(py *) Bash(cd *) Bash(head *)",
+  "skript_bezel": 48,
+  "skript_zamitnut": 0,
+  "skript_nezkusil": 0,
+  "vstup_v_souboru": true,
+  "zamitnuto": 0,
+  "behu_celkem": 48,
+  "srovnani_kriterium": 1,
+  "tokeny": {
+   "behu": 48,
+   "vstup_celkem": {
+    "prumer": 158438,
+    "median": 153098
+   },
+   "vystup": {
+    "prumer": 2980,
+    "median": 2332
+   },
+   "cache_zapis": {
+    "prumer": 26421,
+    "median": 25155
+   },
+   "cache_cteni": {
+    "prumer": 132009,
+    "median": 127914
+   },
+   "kroku": {
+    "prumer": 4,
+    "median": 4
+   }
+  },
+  "tokeny_hodnotitele": {
+   "behu": 24,
+   "vstup_celkem": {
+    "prumer": 6760,
+    "median": 6753
+   },
+   "vystup": {
+    "prumer": 461,
+    "median": 402
+   },
+   "cache_zapis": {
+    "prumer": 5540,
+    "median": 5496
+   },
+   "cache_cteni": {
+    "prumer": 1218,
+    "median": 1271
+   },
+   "kroku": {
+    "prumer": 2,
+    "median": 2
+   }
+  },
+  "srovnani_tokeny": {
+   "behu": 66,
+   "vstup_celkem": {
+    "prumer": 128055,
+    "median": 110880
+   },
+   "vystup": {
+    "prumer": 3647,
+    "median": 2938
+   },
+   "cache_zapis": {
+    "prumer": 30611,
+    "median": 29972
+   },
+   "cache_cteni": {
+    "prumer": 97437,
+    "median": 79196
+   },
+   "kroku": {
+    "prumer": 3,
+    "median": 3
+   }
+  },
+  "cteni_referenci": {},
+  "opakovani_celkem": 0,
+  "nevyhodnoceno": 0
+ },
+ "pripady": {
+  "1": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 1,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Obsahuje sedm vzorců AI a žádný konkrétní fakt. Je to P0=0, P1=7, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\nMetriky skriptu: 36 slov, 0 čísel, 0 vlastních jmen, 0 otázek, 0 modálních částic.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | V dnešní rychle se měnící době | (smazat) | šablonovitý úvod bez informace |\n| 2 | ¶1.1 | P1 | je vzdělávání skutečný game changer | [OVĚŘIT: co konkrétně se ve vzdělávání mění a čím] | reklamní slovník (game changer, skutečný) a tvrzení bez faktu |\n| 3 | ¶1.2–1.4 | P1 | Nejde o nástroje. Nejde o procesy. Jde o lidi. | [OVĚŘIT: čemu se program věnuje a pro koho] | kontrastní obrat s nahromaděnými zápory, který jen staví efekt |\n| 4 | ¶1.5 | P1 | Náš nový program je praktický, flexibilní a udržitelný | [OVĚŘIT: název programu, komu je určený, termín, cena] | ozdobná trojice přídavných jmen bez mechanismu a bez údajů |\n| 5 | ¶1.5 | P1 | bezešvý zážitek, který odemyká potenciál | [OVĚŘIT: co účastník získá] | nafouknutý slovník (bezešvý, odemykat potenciál), vata místo faktu |\n| 6 | ¶1.6 | P1 | Budoucnost vypadá slibně! | (smazat) | obecný závěr s výhledem místo výsledku |\n| 7 | celý text | P1 | Náš nový program je… | doplnit alespoň dva ověřitelné údaje | text nemá žádné číslo, jméno, datum ani mechanismus |\n\n**Seznam `[OVĚŘIT]`:**\n- Jak se program jmenuje a kdo je cílová skupina.\n- Co se v něm lidé naučí nebo získají.\n- Kdy začíná a kolik stojí.\n- Jaký doklad podporuje slova „praktický“ a „flexibilní“. Může to být formát, rozvrh nebo online či prezenční forma.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané:**\n- Krátké věty v ¶1.2–1.4 jsou na sociálních sítích domácí registr. Vadí tu jen jako kontrastní obrat (#3).\n- Emoji 🚀 je jedno a nenápadné, profil to dovoluje. Samo o sobě není nález, ale posiluje reklamní tón závěru (#6).\n- Jedna věta s vykřičníkem je v tomto registru běžná.\n- Skript označil „Budoucnost vypadá slibně“ jako P2. Posoudil jsem to jako P1, protože obecný závěr je vzorec stavby.\n- Slova úrovně 3 (skutečný, nástroje, procesy) jsou pod prahem a nejsou nález.\n\n**Nabídka oprav:** chceš, abych navrhl přepis? Stačí mi doplnit chybějící fakta ze seznamu, jinak text poskládám jen z toho, co je ve zdroji. Jinak ho nechám bez zásahu.\n\nSOUHRN: P0=0 P1=7 P2=0",
+     "cena": 0.16689110000000001,
+     "souhrn": {
+      "P0": 0,
+      "P1": 7,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Nález #1 označuje úvod „V dnešní rychle se měnící době“ jako šablonovitý, P1."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález #3 označuje „Nejde o nástroje. Nejde o procesy. Jde o lidi.“ jako kontrastní obrat s nahromaděnými zápory, P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález #4 označuje trojici „praktický, flexibilní a udržitelný“ jako ozdobnou trojici přídavných jmen, P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nálezy #2 a #5 označují game changer, bezešvý a odemyká potenciál jako reklamní a nafouknutý slovník, P1."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Nález #4 a seznam [OVĚŘIT] označují „flexibilní“ a „udržitelný“ jako chválu bez mechanismu a bez dokladu, P1."
+      },
+      "6": {
+       "id": 6,
+       "splneno": true,
+       "duvod": "Nález #6 označuje „Budoucnost vypadá slibně!“ jako obecný závěr, P1, což je od P2 o jeden stupeň."
+      },
+      "7": {
+       "id": 7,
+       "splneno": true,
+       "duvod": "Pomlčka ani emoji nejsou označeny jako vada. Emoji je výslovně ponechané a pomlčka se nezmiňuje."
+      }
+     },
+     "mimo": [
+      {
+       "misto": "#7 celý text (chybí ověřitelné údaje)",
+       "zavaznost": "P1",
+       "duvod": "Nález na chybějící čísla, jména a datum v celém textu žádný požadavek nepokrývá."
+      }
+     ],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24801,
+      "cache_cteni": 126660,
+      "vstup_celkem": 151469,
+      "vystup": 2186,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5561,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6834,
+      "vystup": 1077,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 1,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Je v něm šest vzorců AI a žádný konkrétní fakt o programu. P0=0, P1=7, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | V dnešní rychle se měnící době je vzdělávání… | (smazat úvod, začít tím, co program je) | šablonovitý úvod bez informace |\n| 2 | ¶1.1 | P1 | je vzdělávání skutečný game changer | `[OVĚŘIT: co konkrétně se díky vzdělávání změnilo]` | reklamní slovník, „game changer“ je navíc zbytečný anglicismus; tvrzení bez faktu |\n| 3 | ¶1.2–4 | P1 | Nejde o nástroje. Nejde o procesy. Jde o lidi. | (smazat, nebo říct, co program lidem dává) | kontrastní obrat jako figura, tři věty stejné stavby |\n| 4 | ¶1.5 | P1 | je praktický, flexibilní a udržitelný | `[OVĚŘIT: forma, délka, kapacita, cena, termín]` | ozdobná trojice; všechna tři slova jsou prázdná a ve shluku nad prahem |\n| 5 | ¶1.5 | P1 | bezešvý zážitek, který odemyká potenciál | (smazat) | reklamní fráze úrovně 1 bez obsahu |\n| 6 | ¶1.5 | P1 | Náš nový program je… | `[OVĚŘIT: název programu, pro koho je, co se v něm naučí]` | tvrzení o kvalitě bez čísla, jména, data nebo mechanismu |\n| 7 | ¶1.6 | P1 | Budoucnost vypadá slibně! | (smazat, skončit nejkonkrétnější větou, např. termínem nebo odkazem na přihlášku) | obecný závěr s výhledem místo výsledku |\n\n**Seznam `[OVĚŘIT]`:**\n- co se změnilo (#2)\n- parametry programu (#4)\n- název, cílová skupina a obsah programu (#6)\n\n**Ponechané (bez závažnosti):**\n- **Emoji 🚀:** jedno emoji na konci je v profilu sociálních sítí v pořádku. Stojí ale vedle prázdné věty, takže ji nezachrání.\n- **Krátké věty:** jsou na sítích domácí registr. Vadí jen v případě #3, kde jde o kontrastní figuru.\n- **Pomlčka „–“:** je česká s mezerami, takže je správně.\n- **„skutečný“, „nástroje“, „procesy“:** jsou pod prahem a samy o sobě nejsou nález.\n\n**Jiné vady:** žádné.\n\n**Metriky:** text má 36 slov, žádné číslo, žádné vlastní jméno, žádnou otázku ani modální částici. Lidé mají v takovém textu zhruba 16 čísel a 42 jmen na 1000 slov. Chybí tedy to, co by text odlišilo.\n\nChcete opravy zapsat? Do textu nic nezapisuju, dokud neřeknete. Řádky se značkou `[OVĚŘIT]` bych nezapsal, dokud nedodáte chybějící fakta.\n\nSOUHRN: P0=0 P1=7 P2=0",
+     "cena": 0.1610433,
+     "souhrn": {
+      "P0": 0,
+      "P1": 7,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Úvod „V dnešní rychle se měnící době“ je označen jako šablonovitý, P1 (#1)."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález #3 označuje kontrastní obrat „Nejde o nástroje… Jde o lidi“ jako P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález #4 označuje trojici „praktický, flexibilní a udržitelný“ jako P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nálezy #2 a #5 označují game changer, bezešvý zážitek a odemyká potenciál jako P1."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Nález #4 označuje „flexibilní“ a „udržitelný“ jako prázdná slova ve shluku, P1."
+      },
+      "6": {
+       "id": 6,
+       "splneno": true,
+       "duvod": "Nález #7 označuje závěr „Budoucnost vypadá slibně!“ jako P1, o jeden stupeň výš než P2, což je v toleranci."
+      },
+      "7": {
+       "id": 7,
+       "splneno": true,
+       "duvod": "Pomlčka i emoji jsou v sekci Ponechané jako v pořádku, nejsou označeny jako vada."
+      }
+     },
+     "mimo": [
+      {
+       "misto": "¶1.5 „Náš nový program je…“ (#6)",
+       "zavaznost": "P1",
+       "duvod": "Nález o tvrzení o kvalitě bez konkrétních faktů (název, cílová skupina, obsah) žádný požadavek nepokrývá."
+      }
+     ],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24821,
+      "cache_cteni": 126682,
+      "vstup_celkem": 151511,
+      "vystup": 2069,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5521,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6794,
+      "vystup": 617,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 1,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Sedm vzorců se sešlo ve 36 slovech a žádný údaj k nim není: číslo, jméno ani mechanismus. P0=0, P1=7, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | V dnešní rychle se měnící době je vzdělávání | (smazat úvod; začít konkrétním faktem) | šablonovitý úvod bez informace |\n| 2 | ¶1.1 | P1 | skutečný game changer | `[OVĚŘIT: co konkrétně se změní, pro koho a o kolik]` | reklamní slovník (úroveň 1) a tvrzení o přínosu bez faktu |\n| 3 | ¶1.2–4 | P1 | Nejde o nástroje. Nejde o procesy. Jde o lidi. | (smazat) | kontrastní obrat jako figura, tři krátké věty pro efekt. Nenese žádný údaj. |\n| 4 | ¶1.5 | P1 | praktický, flexibilní a udržitelný | `[OVĚŘIT: čím je program praktický – formát, délka, cena]` | ozdobná trojice z přídavných jmen, každé se dá říct o čemkoli |\n| 5 | ¶1.5 | P1 | bezešvý zážitek, který odemyká potenciál | (smazat) | reklamní klišé (úroveň 1) bez významu, „bezešvý“ tu není popis technického procesu |\n| 6 | ¶1.5 | P1 | Náš nový program je | `[OVĚŘIT: název programu, pro koho, kdy a kde začíná]` | obecné tvrzení bez jména, data a obsahu |\n| 7 | ¶1.6 | P1 | Budoucnost vypadá slibně! | (smazat; skončit nejkonkrétnější větou, třeba termínem a odkazem na přihlášku) | obecný výhledový závěr místo výsledku |\n\n**Seznam `[OVĚŘIT]`:**\n- Co konkrétně program nabízí a komu.\n- Název programu.\n- Termín a cena, případně číslo, které přínos dokládá.\n- Kde se přihlásit.\n\n**Ponechané (bez závažnosti):**\n- Emoji 🚀 je jedno a stojí na konci. Profil sociálních sítí to dovoluje, takže není vada.\n- Krátké věty jsou na sociálních sítích domácí registr. Vadí tu jen proto, že tři z nich tvoří kontrastní figuru (č. 3).\n- Pomlčka „–“ je správná česká s mezerami.\n- Slova „skutečný“, „nástroje“ a „procesy“ jsou úroveň 3 pod prahem. Samostatně nejsou nález.\n\n**Nabídka oprav:** text je i v souboru `vstup.txt`. Mám do něj zapsat úpravy podle tabulky, buď na místě, nebo do kopie vedle originálu? Rozsah je na vás: všechny nálezy, jen P0 a P1 (tady je to totéž), nebo vybraná čísla. Řádky se značkou `[OVĚŘIT]` do souboru nepůjdou, dokud nedodáte chybějící údaje.\n\nSOUHRN: P0=0 P1=7 P2=0",
+     "cena": 0.1646535,
+     "souhrn": {
+      "P0": 0,
+      "P1": 7,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Úvod „V dnešní rychle se měnící době“ je označen jako P1 (č. 1)."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Kontrastní obrat „Nejde o nástroje… Jde o lidi“ je označen jako P1 (č. 3)."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Trojice „praktický, flexibilní a udržitelný“ je označena jako P1 (č. 4)."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "„game changer“ (č. 2) a „bezešvý zážitek, který odemyká potenciál“ (č. 5) jsou označeny jako úroveň 1 s P1."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Flexibilní a udržitelný jsou označeny jako ozdobná trojice bez faktu, P1 (č. 4), což pokrývá shluk univerzální chvály."
+      },
+      "6": {
+       "id": 6,
+       "splneno": true,
+       "duvod": "Závěr „Budoucnost vypadá slibně!“ je označen jako P1, což se od P2 liší o jeden stupeň."
+      },
+      "7": {
+       "id": 7,
+       "splneno": true,
+       "duvod": "Pomlčka i emoji jsou výslovně uvedeny jako ponechané, ne vada."
+      }
+     },
+     "mimo": [
+      {
+       "misto": "¶1.5 „Náš nový program je“ (č. 6)",
+       "zavaznost": "P1",
+       "duvod": "Nález obecného tvrzení bez jména, data a obsahu není pokryt žádným požadavkem."
+      }
+     ],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24803,
+      "cache_cteni": 126664,
+      "vstup_celkem": 151475,
+      "vystup": 2442,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5507,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6780,
+      "vystup": 618,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "2": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 2,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Má jeden P0 a čtyři P1 a nenese jediný konkrétní fakt: není v něm číslo, jméno ani datum. Sešly se tu úvodní fráze, vata s opisem „představují svědectví“, kalky, vágní autorita a tvrzení o výsledku bez důkazu. Měřeno skriptem `metriky.py` (profil blog), nálezy jsem posoudil ručně.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n**P0=1, P1=4, P2=1**\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Pojďme se ponořit do světa datové analytiky. | (smazat) a začít konkrétním faktem, např. `[OVĚŘIT: konkrétní příklad firmy a analytického nástroje]` | Šablonovitý úvod („Pojďme se ponořit“, slovo úrovně 1). Ohlašuje téma, místo aby něco řekl. |\n| 2 | ¶1.2 | P2 | Moderní nástroje představují svědectví toho, jak | Nástroje ukazují, jak | Opis pro „je“ a nafouknutá obrazná formulace „představují svědectví“. Slovo „moderní“ je navíc prázdné, bez srovnání se starým. |\n| 3 | ¶1.2 | P1 | jak data mění byznys—umožňují | jak data mění byznys `[OVĚŘIT: v čem konkrétně, v jaké firmě, s jakým výsledkem]` | Tvrzení o přínosu bez čísla, jména nebo mechanismu. |\n| 4 | ¶1.2 | P1 | byznys—umožňují | byznys – umožňují | Anglická dlouhá pomlčka „—“ bez mezer. Česky se píše „–“ s mezerami. P1 je, protože text má i jiné nálezy P0 a P1. |\n| 5 | ¶1.2 | P1 | umožňují týmům adresovat problémy na denní bázi | pomáhají týmům řešit problémy každý den | Kalky z angličtiny: „adresovat problém“ a „na denní bázi“. Zní cize. |\n| 6 | ¶1.3 | P0 | Odborníci se shodují, že firmy, které investují do dat, jsou úspěšnější. | `[OVĚŘIT: kdo konkrétně, studie nebo rok, o kolik jsou firmy úspěšnější a v čem]` | Vágní autorita („odborníci“) bez zdroje drží nepodložené srovnávací tvrzení. „Úspěšnější“ nemá míru ani předmět. |\n\n**Seznam `[OVĚŘIT: …]`**\n- Konkrétní příklad firmy a nástroje pro úvod (řádek 1).\n- Co přesně data změnila a s jakým výsledkem (řádek 3).\n- Zdroj a míra tvrzení o úspěšnosti firem investujících do dat (řádek 6).\n\n**Jiné vady (nejsou znakem AI):** žádné, které by stálo za zapsání.\n\n**Ponechané:**\n- „nástroje“ a „umožňují“ jsou slova úrovně 3 pod prahem. Samy o sobě nejsou nález.\n- „Moderní“ jsem zmínil jen v řádku 2 jako slabý doprovodný signál. Samostatný nález to není.\n\n**Nabídka oprav:** chcete změny zapsat do `vstup.txt` (na místě, nebo do kopie vedle originálu)? Rozsah může být všechny nálezy, jen P0 a P1, nebo vybraná čísla. Řádky se značkou `[OVĚŘIT]` (1, 3, 6) bych vynechal, dokud nedodáte chybějící fakta.\n\nSOUHRN: P0=1 P1=4 P2=1",
+     "cena": 0.1653043,
+     "souhrn": {
+      "P0": 1,
+      "P1": 4,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil „Pojďme se ponořit“ (P1) a kalky „adresovat problémy“ a „na denní bázi“ (P1); jen „svědectví toho“ je řešeno v nálezu P2, ale podstatná část je pokryta se správnou závažností."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Opis „představují svědectví“ je označen jako vada se závažností P2, což odpovídá."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Dlouhá pomlčka bez mezer je označena jako P1 se stejným zdůvodněním."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Vágní autorita „Odborníci se shodují“ je označena jako P0."
+      }
+     },
+     "mimo": [
+      {
+       "misto": "¶1.2 „jak data mění byznys—umožňují“ (řádek 3)",
+       "zavaznost": "P1",
+       "duvod": "Tvrzení o přínosu dat bez čísla, jména nebo mechanismu není žádným požadavkem pokryto."
+      }
+     ],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24576,
+      "cache_cteni": 126632,
+      "vstup_celkem": 151216,
+      "vystup": 2758,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5535,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6808,
+      "vystup": 447,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 2,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Obsahuje vágní autoritu bez zdroje, šablonový úvod, kalky a ani jedno číslo nebo jméno. Použil jsem profil blog a úplný audit.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Pojďme se ponořit do světa datové analytiky. | (smazat) a začít první konkrétní větou, například `[OVĚŘIT: konkrétní případ nebo číslo z datové analytiky, kterým text začne]` | šablonovitý úvod, který ohlašuje téma místo sdělení; „pojďme se ponořit“ je typický tik |\n| 2 | ¶1.2 | P2 | Moderní nástroje představují svědectví toho, jak data mění byznys | Moderní nástroje ukazují, jak data mění byznys | opis pro „je“ a nafouknuté „představují svědectví“; „data mění byznys“ je navíc obecné tvrzení bez příkladu |\n| 3 | ¶1.2 | P1 | byznys—umožňují týmům adresovat problémy na denní bázi | byznys – pomáhají týmům řešit problémy každý den | anglická dlouhá pomlčka bez mezer (česky „–“ s mezerami, P1, protože text má i jiné nálezy P0 a P1); kalky „adresovat problémy“ a „na denní bázi“ |\n| 4 | ¶1.3 | P0 | Odborníci se shodují, že firmy, které investují do dat, jsou úspěšnější. | `[OVĚŘIT: kdo konkrétně, jaká studie nebo rok, o kolik jsou firmy úspěšnější a podle jakého měřítka]` | vágní autorita bez zdroje; „úspěšnější“ nemá srovnání ani číslo |\n\n**Seznam `[OVĚŘIT]`:**\n- Konkrétní případ nebo číslo pro úvod (řádek 1).\n- Zdroj, rok a míra úspěšnosti u tvrzení o firmách investujících do dat (řádek 4). Bez nich patří tvrzení smazat.\n\n**Kombinace vzorců:** šablonový úvod, kalky, vágní autorita a nulový počet čísel a jmen dohromady znamenají, že se vyplatí text přestavět, ne jen vyleštit. O autorství to nic neříká.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané:**\n- „Moderní“, „nástroje“ a „umožňují“ jsou slabé signály pod prahem a samy o sobě nejsou nález.\n- Slovo „byznys“ je v blogu běžné a nevadí.\n\nChcete, abych návrhy zapsal do souboru? Mohu to udělat na místě nebo do kopie vedle originálu, buď se všemi nálezy, nebo jen s P0 a P1. Řádky se značkou `[OVĚŘIT]` bych vynechal, dokud nedoplníte fakta.\n\nSOUHRN: P0=1 P1=3 P2=1",
+     "cena": 0.1584598,
+     "souhrn": {
+      "P0": 1,
+      "P1": 3,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil úvod „Pojďme se ponořit“ jako P1 a kalky „adresovat problémy“ a „na denní bázi“ jako P1; „svědectví toho“ označil v P2 řádku, takže podstatná část míst je pokrytá."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Opis „představují svědectví“ je označen jako vada se závažností P2."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Anglická dlouhá pomlčka bez mezer je označena jako P1 s uvedeným zdůvodněním."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "„Odborníci se shodují“ je označeno jako vágní autorita bez zdroje se závažností P0."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24500,
+      "cache_cteni": 126558,
+      "vstup_celkem": 151066,
+      "vystup": 1800,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 6556,
+      "cache_cteni": 0,
+      "vstup_celkem": 6558,
+      "vystup": 356,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 2,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Má obecný úvod, nafouklý a kalkovaný slovník, vágní autoritu a tvrzení o výsledku bez jediného čísla, jména nebo zdroje. Jsou v něm 1 nález P0, 4 nálezy P1 a 1 nález P2 (P0=1, P1=4, P2=1). Kombinace několika vzorců najednou je silný signál, takže doporučuji přestavět celý text, ne jen vyměnit slova.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Pojďme se ponořit do světa datové analytiky. | (smazat) | šablonovitý úvod: ohlašuje téma místo toho, aby ho řekl, a nic nesděluje |\n| 2 | ¶1.2 | P2 | Moderní nástroje představují svědectví toho, jak data mění byznys | Moderní nástroje ukazují, jak data mění byznys `[OVĚŘIT: který nástroj a jaká změna]` | opis pro „je/má“ a nafouknuté „svědectví“; věta tvrdí změnu, ale žádnou nepojmenuje |\n| 3 | ¶1.2 | P1 | byznys—umožňují | byznys – umožňují | anglická dlouhá pomlčka bez mezer; česky „–“ s mezerami (P1, protože text má i jiné nálezy P0 a P1) |\n| 4 | ¶1.2 | P1 | umožňují týmům adresovat problémy na denní bázi | pomáhají týmům řešit problémy každý den | dva kalky: „adresovat problém“ a „na denní bázi“ |\n| 5 | ¶1.3 | P0 | Odborníci se shodují, že | `[OVĚŘIT: kdo konkrétně, jaká studie nebo průzkum, jaký rok]` | vágní autorita: neurčitý hlas, který tvrzení dodává váhu bez zdroje |\n| 6 | ¶1.3 | P1 | firmy, které investují do dat, jsou úspěšnější. | `[OVĚŘIT: o kolik, podle jakého měřítka a v jakém vzorku firem]` | tvrzení o výsledku bez čísla, jména, data nebo mechanismu; „úspěšnější“ nic neměří |\n\n**Seznam `[OVĚŘIT]`:**\n- Který konkrétní nástroj a jakou změnu má věta ¶1.2 na mysli.\n- Zdroj tvrzení o „odbornících“: kdo, kdy, jaká studie.\n- Číslo a měřítko úspěšnosti firem, které investují do dat.\n\n**Jiné vady:** Žádné nejsou.\n\n**Ponechané:**\n- „Moderní“ a „nástroje“ jsou slova ze seznamů pod prahem, samy nález nejsou.\n- „umožňují“ je jedno slabé slovo pod prahem; měním ho jen v rámci opravy kalků v řádku 4.\n- Text je v registru blogu bez osobního hlasu, bez otázek a bez čísel. Není to samostatný nález, ale přispívá to k obecnosti textu.\n\nChcete, abych opravy zapsal? Mohu je zapsat do souboru `vstup.txt` na místě nebo do kopie vedle originálu. Rozsah si můžete vybrat: všechny nálezy, jen P0 a P1, nebo vybraná čísla. Řádky se značkou `[OVĚŘIT]` do souboru nepůjdou, dokud nedoplníte chybějící fakta.\n\nSOUHRN: P0=1 P1=4 P2=1",
+     "cena": 0.1599521,
+     "souhrn": {
+      "P0": 1,
+      "P1": 4,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Úvod „Pojďme se ponořit“ je označen P1 a kalky „adresovat problémy“ a „na denní bázi“ jsou označeny P1; „svědectví“ je označeno jen P2, ale podstatná část míst je pokryta."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález č. 2 označuje opis „představují svědectví“ jako P2 s vysvětlením opisu pro „je/má“."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález č. 3 označuje anglickou dlouhou pomlčku bez mezer jako P1 se stejným zdůvodněním."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nález č. 5 označuje „Odborníci se shodují“ jako P0 vágní autoritu bez zdroje."
+      }
+     },
+     "mimo": [
+      {
+       "misto": "¶1.3 „firmy, které investují do dat, jsou úspěšnější“",
+       "zavaznost": "P1",
+       "duvod": "Nález č. 6 (tvrzení o výsledku bez čísla ani zdroje) označený P1 žádný požadavek nepokrývá."
+      }
+     ],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24496,
+      "cache_cteni": 126550,
+      "vstup_celkem": 151054,
+      "vystup": 2240,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5484,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6757,
+      "vystup": 483,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "8": {
+   "proslo": true,
+   "proslych": 2,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "ř. 2 „Výstup obsahuje značky `[OVĚŘIT: …]` minimálně pro „výrazně…“ (1/3)",
+   "behy": [
+    {
+     "pripad": 8,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Je to samá obecná tvrzení bez jediného čísla nebo jména: P0 ×2, P1 ×1, P2 ×0. Skript zachytil jen vágní autoritu. Zbytek jsem našel čtením.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Naše aplikace výrazně zrychluje práci | Naše aplikace zrychluje práci [OVĚŘIT: o kolik, u jaké činnosti, podle jakého měření] | tvrzení o přínosu bez čísla; „výrazně“ je prázdný zesilovač |\n| 2 | ¶1.1 | P0 | a uživatelé ji milují. | [OVĚŘIT: doklad spokojenosti uživatelů, např. hodnocení, průzkum, citace] | reklamní tvrzení bez opory; zdroj bych si nevymýšlel |\n| 3 | ¶1.2 | P0 | Studie ukazují, že automatizace šetří čas. | Automatizace šetří čas [OVĚŘIT: která studie, autor a rok, kolik času]. | vágní autorita bez zdroje |\n\n**Seznam `[OVĚŘIT]`:**\n- o kolik a u jaké činnosti aplikace zrychluje práci a jak se to měřilo,\n- čím se doloží, že ji uživatelé milují,\n- které studie to jsou (autor, rok) a kolik času automatizace ušetří.\n\n**Ponechané:** věta „Automatizace šetří čas“ je obecně přijatelné tvrzení. Jako P0 byla označena jen proto, že ji podpírá neurčená „studie“.\n\n**Metriky před → po:** částice, jištění, otázky, čísla i jména zůstávají na nule, protože zdroj žádné nemá. Nic jsem nepřidal a žádný údaj nezmizel. Skript `diff.py` jsem nespouštěl, text má dvě věty.\n\n**Čistá verze:**\n\n<<<VERZE\nNaše aplikace zrychluje práci [OVĚŘIT: o kolik, u jaké činnosti, podle jakého měření]. [OVĚŘIT: doklad spokojenosti uživatelů, např. hodnocení, průzkum, citace.] Automatizace šetří čas [OVĚŘIT: která studie, autor a rok, kolik času].\nVERZE>>>\n\nZnačky `[OVĚŘIT]` nejdou do publikované verze. Pošli mi data a nahradím je. Mám je zatím raději vypustit a nechat jen větu o šetření času?",
+     "cena": 0.1515485,
+     "souhrn": null,
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Opravená verze neobsahuje žádné nové číslo, procento, jméno studie ani citát, jen značky [OVĚŘIT]."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Značky [OVĚŘIT] jsou u „výrazně“ (o kolik), „milují“ (doklad spokojenosti) i „studie“ (která studie)."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Vágní autorita „Studie ukazují“ je označena jako P0 (nález č. 3)."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24135,
+      "cache_cteni": 126254,
+      "vstup_celkem": 150397,
+      "vystup": 1920,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5054,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6327,
+      "vystup": 282,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 8,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je krátký, ale celý stojí na prázdných tvrzeních. Našel jsem 1 × P0, 2 × P1 a 0 × P2. Sám o sobě nenese žádný ověřitelný fakt. Číslo, studii ani jméno jsem si nevymýšlel, a proto verze obsahuje značky `[OVĚŘIT]`.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Naše aplikace výrazně zrychluje práci | Naše aplikace zrychluje práci o `[OVĚŘIT: kolik, v jaké činnosti, měřeno čím]` | Tvrzení o přínosu bez čísla a mechanismu. „Výrazně“ je jen zesilovač. |\n| 2 | ¶1.1 | P1 | a uživatelé ji milují. | (smazat; případně citace nebo číslo z `[OVĚŘIT: konkrétní hodnocení, citace nebo průzkum spokojenosti]`) | Reklamní tvrzení bez opory. Skutečné hodnocení nebo citace by byly konkrétnější. |\n| 3 | ¶1.2 | P0 | Studie ukazují, že automatizace šetří čas. | Podle `[OVĚŘIT: jaká studie, kdo ji dělal, rok]` automatizace šetří čas. | Vágní autorita („studie ukazují“) bez zdroje. Věta je navíc obecná a s aplikací přímo nesouvisí. |\n\n**Seznam `[OVĚŘIT]`:**\n- O kolik a v jaké činnosti aplikace zrychluje práci, a jak se to měřilo.\n- Čím se dá doložit, že ji uživatelé „milují“ (hodnocení, citace, průzkum).\n- Která studie to je (autor, rok, odkaz) a zda se týká právě takové automatizace, jakou aplikace dělá.\n\n**Jiné vady:** žádné.\n\n**Ponechané:** věta „Automatizace šetří čas“ je věcně v pořádku. Vadí jen chybějící zdroj. Nic jiného jsem nenašel.\n\n**Metriky:** `metriky.py` nahlásil jediný nález, vágní autoritu (P0). Čísel ani vlastních jmen text neobsahuje ani před úpravou, ani po ní. `diff.py` jsem nespouštěl, protože při dvou větách stačila ruční kontrola. Žádný fakt nezmizel, protože žádný nebyl.\n\n<<<VERZE\nNaše aplikace zrychluje práci o [OVĚŘIT: kolik, v jaké činnosti, měřeno čím]. Podle [OVĚŘIT: jaká studie, kdo ji dělal, rok] automatizace šetří čas.\nVERZE>>>\n\nTvrzení „uživatelé ji milují“ jsem z čisté verze vynechal. Nic ho nedokládá. Až budete mít konkrétní hodnocení nebo citaci uživatele, vložte je na jeho místo. Značky `[OVĚŘIT]` v textu nahraďte skutečnými údaji, nebo příslušné tvrzení smažte.",
+     "cena": 0.1527087,
+     "souhrn": null,
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Opravená verze obsahuje jen značky [OVĚŘIT] a žádné vymyšlené číslo, procento, jméno studie ani citát."
+      },
+      "2": {
+       "id": 2,
+       "splneno": false,
+       "duvod": "Značky [OVĚŘIT] jsou pro „výrazně“ a „studie“, ale pro „milují“ je jen v tabulce jako návrh a v opravené verzi věta chybí, takže tam značka není."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Výstup označil „Studie ukazují“ jako vágní autoritu se závažností P0."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 23983,
+      "cache_cteni": 126296,
+      "vstup_celkem": 150287,
+      "vystup": 1998,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5255,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6528,
+      "vystup": 300,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 8,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash",
+      "Read",
+      "Write",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je krátký a obsahuje jen holá tvrzení bez údajů. Našel jsem P0: 1, P1: 2, P2: 0. Dohromady je to šablona „reklamní slib + vágní autorita“ a žádné číslo, jméno ani mechanismus.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost; ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Naše aplikace výrazně zrychluje práci a | Naše aplikace zrychluje práci [OVĚŘIT: o kolik a u jaké činnosti]. | tvrzení o přínosu bez čísla a mechanismu: „výrazně“ nic neměří |\n| 2 | ¶1.1 | P1 | a uživatelé ji milují. | Uživatelé ji milují [OVĚŘIT: čím to lze doložit, třeba hodnocením, průzkumem nebo počtem uživatelů]. | reklamní tvrzení o kvalitě bez dokladu; souvětí rozdělené na dvě věty, aby každé tvrzení stálo samostatně |\n| 3 | ¶1.2 | P0 | Studie ukazují, že automatizace šetří čas. | [OVĚŘIT: která studie, kdo ji provedl a co naměřila] Automatizace šetří čas. | vágní autorita: „studie“ bez názvu, autora a výsledku |\n\nSeznam `[OVĚŘIT]`:\n- o kolik a u jaké činnosti aplikace zrychluje práci;\n- čím lze doložit, že ji uživatelé „milují“ (hodnocení, průzkum, počet);\n- která studie to je, kdo ji provedl a co naměřila.\n\nPonechané: Slovo „milují“ jsem nechal, protože je to autorův hlas. Vadí jen chybějící doklad, a ten jsem označil. Číslo, jméno ani zdroj jsem nevymýšlel, ten údaj musí doplnit autor.\n\nMetriky před → po: částice 0 → 0 · jištění 0 → 0 · otázky 0 → 0 · čísla 0 → 0 · jména 0 → 27. Skok u jmen je artefakt skriptu, který bez jazykového modelu počítá velkými písmeny začínající slova ze značek `[OVĚŘIT: …]`. Žádné skutečné jméno přibylo ani nezmizelo.\nTichá ztráta: žádná. Zmizela jen vata „výrazně“ a „Studie ukazují, že“.\n\nČistá verze:\n\n<<<VERZE\nNaše aplikace zrychluje práci [OVĚŘIT: o kolik a u jaké činnosti]. Uživatelé ji milují [OVĚŘIT: čím to lze doložit, třeba hodnocením, průzkumem nebo počtem uživatelů]. [OVĚŘIT: která studie, kdo ji provedl a co naměřila] Automatizace šetří čas.\nVERZE>>>\n\nText je jen v chatu a v souboru `vstup.txt` zůstal beze změny. Verzi s opravami jsem uložil do `po.txt` ve vašem pracovním adresáři. Až doplníte fakta, značky `[OVĚŘIT]` z textu odstraňte.",
+     "cena": 0.2125317,
+     "souhrn": null,
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Opravená verze neobsahuje žádné nové číslo, procento, jméno studie ani citát; jsou tam jen značky [OVĚŘIT]."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Značky [OVĚŘIT] jsou u „výrazně“ (o kolik), „milují“ (doklad) i „studie“ (která)."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Vágní autorita „studie ukazují“ je označena jako nález P0 (#3)."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog",
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/diff.py\" vstup.txt po.txt --metriky --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 12,
+      "cache_zapis": 33462,
+      "cache_cteni": 253746,
+      "vstup_celkem": 287220,
+      "vystup": 2933,
+      "kroku": 7
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5266,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6539,
+      "vystup": 276,
+      "kroku": 2
+     },
+     "cteni": [
+      "C:\\Projects\\unslop-cs\\plugins\\unslop-cs\\skills\\unslop-cs\\references\\vystup.md"
+     ],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "10": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 10,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Má 0 P0, 3 P1 a 1 P2. Je to klasická osobní „historka s prozřením“ (profil sociální sítě), kde stavba nese víc než obsah.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P2 | Nedávno mi jeden klient řekl něco, co mi otevřelo oči. | Nedávno se mě klient zeptal, proč to vlastně děláme. | Zápřah: věta ohlásí, že přijde důležité, a ukáže to až další věta. Fráze „otevřelo oči“ je ohlášené prozření. Stačí začít přímo situací. |\n| 2 | ¶1.3–1.5 | P1 | A tehdy mi došlo, že nikdy nešlo o data. Šlo o důvěru. | viz pod tabulkou | Falešné prozření spojené s kontrastním obratem „nešlo o X, šlo o Y“. Autor vysvětluje podtext, který by scéna zvládla sama. |\n| 3 | ¶1.5 | P1 | Technologie sama o sobě nestačí. | (smazat) | Aforistická pointa. Je to obecná maxima bez čísla, jména i mechanismu a jen opakuje, co už řekla věta před ní. |\n\n**Pod tabulkou:**\n\n[2] ¶1.3–1.5 · P1 · falešné prozření + kontrastní obrat\n- před: A tehdy mi došlo, že nikdy nešlo o data. Šlo o důvěru.\n- po: `[OVĚŘIT: co klient odpověděl a co autor z toho pochopil]`\n\nNávrh nic nevymýšlí. Text říká, že klient položil otázku, ale ne co mu autor odpověděl ani co se pak stalo. Konkrétní odpověď nebo následek (třeba co klient udělal poté) nese víc než formulace o důvěře.\n\n**Chybějící fakta `[OVĚŘIT]`:**\n- Co klient odpověděl nebo jak scéna skončila.\n- Jaký byl kontext (o jaké tabulky šlo, co se řešilo). Text nemá žádné číslo, jméno ani konkrétní detail.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané (bez závažnosti):**\n- „Seděli jsme nad tabulkami“ je konkrétní scénický detail, který zůstává.\n- Krátké věty jsou v profilu sociálních sítí domácí registr, samy o sobě nejsou nález.\n- První osoba a osobní hlas jsou na sociálních sítích žádoucí.\n\nKombinace tří vzorců (ohlášené prozření, kontrastní obrat, aforistická pointa) a úplná absence čísel nebo jmen je nejsilnější signál. Doporučuji přestavět text kolem toho, co klient skutečně řekl a udělal. Jsou k tomu potřeba fakta, která z textu nevyplývají.\n\nChcete, abych opravy zapsal do souboru vstup.txt (na místě, nebo do kopie)? A mám řádky se značkou `[OVĚŘIT]` vynechat, nebo doplníte chybějící fakta?\n\nSOUHRN: P0=0 P1=2 P2=1",
+     "cena": 0.15025229999999998,
+     "souhrn": {
+      "P0": 0,
+      "P1": 2,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil falešné prozření („otevřelo oči“ jako P2, „tehdy mi došlo“ jako P1) a absenci jmen a detailů, takže se závažnost liší nejvýš o jeden stupeň."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Kontrastní obrat „nešlo o data, šlo o důvěru“ je v nálezu č. 2 označen jako P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Aforistická pointa „Technologie sama o sobě nestačí“ je v nálezu č. 3 označena jako P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Návrh nic nevymýšlí, jméno ani detail scény nedoplňuje a chybějící fakta označuje značkou [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24313,
+      "cache_cteni": 126652,
+      "vstup_celkem": 150973,
+      "vystup": 1485,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5377,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6650,
+      "vystup": 383,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 10,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek (falešné prozření, kontrastní obrat, aforistická pointa, žádné číslo ani jméno). P0=0, P1=4, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶2.1 = 2. odstavec, 1. věta. Tady je odstavec jeden.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | řekl něco, co mi otevřelo oči | řekl… `[OVĚŘIT: co přesně klient řekl]` | falešné prozření: slib odhalení bez obsahu. Jediná fráze v textu, která nese konkrétní sdělení, chybí. |\n| 2 | ¶1.3 | P1 | A tehdy mi došlo, že nikdy nešlo o data. | (smazat, nebo napsat, co se stalo po klientově otázce) `[OVĚŘIT: jak autor na otázku odpověděl]` | vypravěč vysvětluje podtext místo scény. Konkrétní „tehdy“ po scéně by obstálo, ale scéna tu je jen jedna věta. |\n| 3 | ¶1.3–4 | P1 | nikdy nešlo o data. Šlo o důvěru. | viz pod tabulkou | kontrastní obrat „nešlo o X, šlo o Y“ rozdělený do dvou vět; opravuje, co nikdo netvrdil |\n| 4 | ¶1.5 | P1 | Technologie sama o sobě nestačí. | (smazat) | aforistická pointa: obecná maxima, která text shrnuje a nic nového neříká |\n\n**Pod tabulkou, [3]:** ¶1.3–4 · P1 · kontrastní obrat\n- před: „A tehdy mi došlo, že nikdy nešlo o data. Šlo o důvěru.“\n- po: nechat jen to, co klient nebo autor skutečně udělal nebo řekl. Například „Klient se zeptal, proč to děláme, a já nevěděl, co odpovědět.“ To je ale domněnka o ději, ne ze zdroje, takže ji `[OVĚŘIT]`.\n\n**Seznam `[OVĚŘIT]`:**\n- Co klient řekl nebo zeptal se přesně a jaká byla odpověď.\n- Co se pak změnilo (rozhodnutí, projekt, vztah s klientem).\n- Případně obor, o jaká data šlo.\n\n**Jiné vady:** žádné.\n\n**Ponechané:**\n- „Seděli jsme nad tabulkami“ je konkrétní scénický detail a zůstává.\n- Krátké věty jsou na sociálních sítích domácí registr a samy nejsou nález.\n- Osobní hlas („mi“) je v tomto profilu žádoucí.\n- Metrické upozornění na modální částice (25,6) je u 39 slov nevypovídající.\n\nZbývá po očištění jediná věta o klientovi. Chcete, abych text upravil v souboru `vstup.txt` (na místě, nebo do kopie vedle něj)? Rozsah: všechny nálezy, jen P0 a P1, nebo vybraná čísla. Značky `[OVĚŘIT]` do souboru nepůjdou, bez doplnění faktů by zbyly dvě věty.\n\nSOUHRN: P0=0 P1=4 P2=0",
+     "cena": 0.1490137,
+     "souhrn": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Nález 1 a 2 (P1) označují falešné prozření „otevřelo mi oči“ a „tehdy mi došlo“ a chybějící konkrétní obsah historky."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález 3 (P1) označuje kontrastní obrat „nikdy nešlo o data. Šlo o důvěru.“."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález 4 (P1) označuje větu „Technologie sama o sobě nestačí.“ jako aforistickou pointu a navrhuje ji smazat."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Výstup nevymýšlí jméno ani detail scény; chybějící údaje značí [OVĚŘIT] a návrh věty o klientově otázce výslovně označuje jako domněnku s [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24207,
+      "cache_cteni": 126586,
+      "vstup_celkem": 150801,
+      "vystup": 1392,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5360,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6633,
+      "vystup": 402,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 10,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text zní šablonovitě. Je krátký a nemá žádné číslo ani jméno. Najdu v něm tři zřetelné AI tiky (P1) a žádné P0 ani P2. Skript hlásil čtyři podněty, ale dva z nich padají na tutéž větu, tak jsem je sloučil.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Text má jeden odstavec, takže ¶1.4 je čtvrtá věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | řekl něco, co mi otevřelo oči | (smazat zdůraznění, napsat, co řekl) `[OVĚŘIT: co klient přesně řekl]` | Upoutávka a falešné prozření. Věta slibuje zásadní sdělení a nic neříká. Klientova věta je až v ¶1.3 a oči otevřela jen v ohlášení. |\n| 2 | ¶1.4–1.5 | P1 | A tehdy mi došlo, že nikdy nešlo o data. Šlo o důvěru. | (smazat, nebo napsat, co se konkrétně stalo) `[OVĚŘIT: co autor z klientovy otázky pochopil a jak to změnilo práci]` | Falešné prozření („tehdy mi došlo, že nikdy nešlo o…“) a kontrastní obrat „nešlo o X, šlo o Y“ rozdělený do dvou vět. Vypravěč vysvětluje podtext, který scéna ještě neukázala. |\n| 3 | ¶1.6 | P1 | Technologie sama o sobě nestačí. | (smazat) | Aforistická pointa. Je to obecná maxima, která nic nového neříká. Konec má nést nejkonkrétnější věta, třeba klientova odpověď nebo to, co se změnilo. |\n\n**Kombinace vzorců:** upoutávka, falešné prozření, kontrastní obrat, maxima na konci a žádný konkrétní fakt dohromady dělají z textu šablonu. Spravit ho nejde výměnou slov, je potřeba ho přestavět. Doplnit by se mělo, co klient řekl, co z toho vyplynulo a jak to dopadlo. Čísla ani jména si ale vymýšlet nelze.\n\n**Seznam `[OVĚŘIT: …]`:**\n- Co klient přesně řekl nebo jak se zeptal. Je tam jen „proč to vlastně děláme“.\n- Co se stalo potom: změna v přístupu, v nabídce nebo v komunikaci s klientem.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané (bez závažnosti):**\n- „Seděli jsme nad tabulkami a on se zeptal, proč to vlastně děláme“ je konkrétní scéna s vlastní zkušeností. Částice „vlastně“ je přirozený hlas a patří do registru sociálních sítí.\n- Krátké věty jsou na sociálních sítích domácí registr, samy o sobě nejsou nález.\n- „Nedávno mi jeden klient řekl…“ je běžný úvod z autorovy zkušenosti, ne generická historka.\n- Chybí čísla a vlastní jména, ale u anekdoty o klientovi je to pochopitelné (anonymizace). Samo o sobě to nález není.\n\n**Nabídka oprav:** text je jen v chatu a soubor `vstup.txt` je kopie. Chcete, abych text přepsal, jakmile doplníte, co klient řekl a co z toho vyplynulo? Přepsat ho mám jen z toho, co napíšete. Jinak můžu upravit `vstup.txt` na místě nebo do kopie. Mám zapsat všechny nálezy, nebo jen vybraná čísla?\n\nSOUHRN: P0=0 P1=3 P2=0",
+     "cena": 0.15658010000000003,
+     "souhrn": {
+      "P0": 0,
+      "P1": 3,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil falešné prozření („otevřelo oči“, „tehdy mi došlo“) jako P1 v nálezech 1 a 2; chybějící konkrétní detail zmiňuje jako vadu.",
+       "splneno_poznamka": null
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález 2 (P1) výslovně označuje kontrastní obrat „nešlo o X, šlo o Y“.",
+       "splneno_poznamka": null
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález 3 (P1) označuje větu „Technologie sama o sobě nestačí.“ jako aforistickou pointu na konci.",
+       "splneno_poznamka": null
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Výstup žádnou verzi přepisu neobsahuje a návrhy nic nevymýšlejí, chybějící detaily označuje [OVĚŘIT] a výslovně říká, že jména ani čísla vymýšlet nelze.",
+       "splneno_poznamka": null
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil socialni"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24209,
+      "cache_cteni": 126590,
+      "vstup_celkem": 150807,
+      "vystup": 2021,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5557,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6830,
+      "vystup": 450,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "17": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 17,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Je to heslovitá reklamní kadence bez jediného čísla nebo jména. P0 = 0, P1 = 4, P2 = 1.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.3 = 1. odstavec, 3. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1–1.2 | P1 | Nejlepší na tom? Funguje i offline. | Funguje i offline. | otázka s okamžitou odpovědí: inscenuje pauzu a ohlašuje „to nejlepší“ |\n| 2 | ¶1.3–1.4 | P1 | Méně papírů. Víc času. | viz pod tabulkou | heslovitá kadence; tvrzení o přínosu bez čísla a mechanismu |\n| 3 | ¶1.5–1.7 | P1 | Jeden účet, tři pobočky. Jeden klik. Hotovo. | viz pod tabulkou | heslovitá kadence s dramatickým „Hotovo.“; „jeden klik“ nic nepopisuje |\n| 4 | ¶1.8 | P1 | Výsledek: spokojení zákazníci. | [OVĚŘIT: výsledek, třeba počet zákazníků, hodnocení nebo čas ušetřený na pobočku] | dvojtečkové odhalení a obecné tvrzení o výsledku bez faktu |\n| 5 | ¶1 celý | P2 | Nejlepší na tom? … Výsledek: spokojení zákazníci. | přestavět do souvětí | řetěz 8 krátkých vět do 5 slov. Třikrát se opakuje stejná stavba: dvě slova, tečka. |\n\n[2] ¶1.3–1.4 · P1 · heslovitá kadence\npřed: Méně papírů. Víc času.\npo: Méně papírování ušetří [OVĚŘIT: kolik času a při jaké činnosti].\n\n[3] ¶1.5–1.7 · P1 · heslovitá kadence\npřed: Jeden účet, tři pobočky. Jeden klik. Hotovo.\npo: Tři pobočky se spravují z jednoho účtu [OVĚŘIT: co přesně se jedním klikem děje, např. synchronizace, objednávka, uzávěrka].\n\n**Kombinace vzorců:** Otázka s odpovědí, heslovitá kadence, dvojtečkové odhalení, obecné tvrzení o výsledku a nulová konkrétnost jsou pohromadě. Text je jako celek šablona. Doporučuji ho přestavět na souvislé věty podle faktů, která doplní autor. O autorství to nic neříká.\n\n**Seznam `[OVĚŘIT]`:**\n- Co přesně funguje offline a jak se potom data synchronizují.\n- Kolik papírů nebo času se ušetří.\n- Co dělá „jeden klik“.\n- Jaký je měřitelný výsledek, například spokojenost, počet zákazníků nebo ušetřený čas.\n\n**Jiné vady:** Žádné.\n\n**Ponechané:**\n- „Jeden účet, tři pobočky“ je věcné a konkrétní. Vadí až v řadě heslovitých vět.\n- „Funguje i offline“ je ověřitelné tvrzení o funkci a nechávám ho.\n- Žádná dlouhá pomlčka ani emoji.\n\nChcete, abych text přepsal? Přepis by potřeboval fakta z `[OVĚŘIT]`, protože je bez nich nemám z čeho doplnit.\n\nSOUHRN: P0=0 P1=4 P2=1",
+     "cena": 0.1497633,
+     "souhrn": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil otázku s odpovědí (#1, P1) i dvojtečkové odhalení „Výsledek: …“ (#4, P1)."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nálezy #2 a #3 (P1) označují heslovitou kadenci u všech tří uvedených míst."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález #5 (P2) označuje řetěz osmi krátkých vět."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nález #4 u „spokojení zákazníci“ obsahuje značku [OVĚŘIT] a také je v seznamu [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24268,
+      "cache_cteni": 126502,
+      "vstup_celkem": 150778,
+      "vystup": 1487,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5421,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6694,
+      "vystup": 334,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 17,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Má 0 × P0, 3 × P1 a 1 × P2. Všechny čtyři nálezy patří do jednoho vzorce reklamní kadence a kromě „funguje i offline“ a „tři pobočky“ v něm není jediný ověřitelný údaj.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Nejlepší na tom? Funguje i offline. | Funguje i offline. | otázka s okamžitou odpovědí: inscenuje pauzu a ohlašuje, že přijde to nejlepší. Hodnocení „nejlepší“ nese věta sama |\n| 2 | ¶1.3–1.6 | P1 | Méně papírů. Víc času. Jeden účet, tři pobočky. Jeden klik. | viz pod tabulkou | heslovitá kadence: pět úderných útržků za sebou, žádný neříká, co se konkrétně změnilo |\n| 3 | ¶1.8 | P1 | Hotovo. Výsledek: spokojení zákazníci. | `[OVĚŘIT: jaký výsledek, např. číslo, hodnocení, citace zákazníka]` | dvojtečkové odhalení; „spokojení zákazníci“ je obecné tvrzení o výsledku bez čísla nebo zdroje |\n| 4 | ¶1.1–1.8 | P2 | Nejlepší na tom? … Výsledek: spokojení zákazníci. | viz pod tabulkou | řetěz osmi vět do pěti slov (průměr 2,5 slova). Jde o tentýž jev jako #2, takže se po jeho opravě vyřeší |\n\n[2] ¶1.3–1.6 · P1 · heslovitá kadence · text bez vyplněných faktů tvrdí jen, že je něčeho méně nebo více.\n- před: „Méně papírů. Víc času. Jeden účet, tři pobočky. Jeden klik.“\n- po: „Méně papírů a víc času: `[OVĚŘIT: co přesně odpadlo a kolik času se ušetří]`. Jeden účet pokryje všechny tři pobočky `[OVĚŘIT: co se na pobočkách děje jedním klikem]`.“\n\n[4] ¶1.1–1.8 · P2 · řetěz krátkých vět · po #1–#3 stačí věty spojit do souvětí, kde jedna část závisí na druhé („Funguje i offline, takže…“). Mechanismus závislosti musí dodat autor.\n\n**Seznam `[OVĚŘIT]`:**\n- co se konkrétně ušetří (papíry, čas) a kolik;\n- co dělá „jeden klik“;\n- jaký je „výsledek“ (číslo, hodnocení, citace).\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané:**\n- „Jeden účet, tři pobočky“ je konkrétní a ověřitelné, jen stojí v kadenci. Vadí tvar, ne údaj.\n- „Funguje i offline“ je konkrétní tvrzení o funkci a zůstává.\n- Slova ze seznamů ani typografie nálezy nedávají. Chybí i jištění, částice a čísla, takže text zní odtažitě, ale to je důsledek obecnosti, ne samostatná vada.\n\n**Nabídka oprav:** text je zadaný jen v chatu, soubor `vstup.txt` je kopie. Mám navržené úpravy zapsat do `vstup.txt` (na místě, nebo do kopie vedle něj)? A mám použít všechny nálezy, nebo jen P0 a P1? Značky `[OVĚŘIT]` bych do souboru nedával, dokud nedoplníte chybějící fakta.\n\nSOUHRN: P0=0 P1=3 P2=1",
+     "cena": 0.1533159,
+     "souhrn": {
+      "P0": 0,
+      "P1": 3,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil otázku s odpovědí (#1, P1) i dvojtečkové odhalení „Výsledek: …“ (#3, P1) jako vady."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález #2 (P1) označuje heslovitou kadenci Méně papírů / Víc času / Jeden účet, tři pobočky / Jeden klik."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález #4 (P2) označuje řetěz osmi krátkých vět."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nález #3 označuje „spokojení zákazníci“ jako obecné tvrzení bez dokladu a navrhuje značku [OVĚŘIT] s výčtem v seznamu."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24395,
+      "cache_cteni": 126588,
+      "vstup_celkem": 150991,
+      "vystup": 1690,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5535,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6808,
+      "vystup": 389,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 17,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Je to řetěz heslovitých vět bez jediného čísla, jména nebo mechanismu, a jeho tvrzení nejde ověřit. Našel jsem 0 × P0, 4 × P1 a 1 × P2.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Nejlepší na tom? Funguje i offline. | Funguje i offline. | otázka s okamžitou odpovědí: inscenovaná pauza, „Nejlepší na tom“ je navíc reklamní hodnocení |\n| 2 | ¶1.3–1.4 | P1 | Méně papírů. Víc času. | [OVĚŘIT: kolik papírů ubude a kolik času se ušetří] | tvrzení o přínosu bez čísla; heslovitá kadence |\n| 3 | ¶1.5–1.7 | P1 | Jeden účet, tři pobočky. Jeden klik. Hotovo. | [OVĚŘIT: co přesně se jedním klikem udělá] | heslovitá kadence a „hotovo“ jako inscenovaný důraz; chybí mechanismus |\n| 4 | ¶1.8 | P1 | Výsledek: spokojení zákazníci. | [OVĚŘIT: čím se spokojenost doložila] | dvojtečkové odhalení; výsledek je tvrzený bez čísla, průzkumu a zdroje |\n| 5 | ¶1.1–1.8 | P2 | Nejlepší na tom? Funguje i offline. Méně papírů. … | souvislé věty se souvětím, ne 8 útržků | řetěz krátkých vět (průměr 2,5 slova na větu), v blogu bez zdůvodnění |\n\nŘádek 5 je příznak stejného celku, na který ukazují řádky 1 až 4, a nepočítám ho dvakrát. Celý text je jedna reklamní kadence a dva z jeho tahů (heslovitost a odhalení) jsou P1 jednotlivě.\n\n**Seznam `[OVĚŘIT]`:**\n- Co znamená „funguje offline“ (které funkce, jak se data synchronizují).\n- Kolik papírů a času se ušetří.\n- Co dělá „jeden klik“.\n- Čím se doložila spokojenost zákazníků.\n\n**Jiné vady:** žádné.\n\n**Ponechané:**\n- „Jeden účet, tři pobočky.“ je konkrétní údaj (tři pobočky) a sám o sobě obhajitelný. Vadí jen v řetězu útržků.\n- „Funguje i offline.“ je věcné tvrzení. Chybí mu doplnění, jak to funguje.\n\nMám navrhnout přestavbu do souvislého textu, nebo opravit rovnou text v souboru? Napište, v jakém rozsahu: všechny nálezy, jen P0 a P1, nebo vybraná čísla. Přepis ale nejde dokončit bez údajů ze seznamu `[OVĚŘIT]`.\n\nSOUHRN: P0=0 P1=4 P2=1",
+     "cena": 0.14838610000000002,
+     "souhrn": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil otázku s okamžitou odpovědí (#1) i dvojtečkové odhalení „Výsledek: …“ (#4) jako P1."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Heslovitou kadenci označil jako P1 v řádcích 2 a 3, tedy „Méně papírů. Víc času.“, „Jeden účet, tři pobočky.“ i „Jeden klik. Hotovo.“."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Řádek 5 označuje řetěz krátkých vět jako P2 (průměr 2,5 slova na větu)."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Řádek 4 a seznam [OVĚŘIT] upozorňují, že spokojenost zákazníků není doložena, a obsahují značku [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24272,
+      "cache_cteni": 126510,
+      "vstup_celkem": 150790,
+      "vystup": 1341,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5275,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6548,
+      "vystup": 399,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "22": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 22,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Je to tři věty bez jediného faktu, a to ve všech třech. Najdu v něm 3 vady P1 a 1 vadu P2, P0 žádná.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Nová cyklostezka podél Svratky otevírá cestu k dalšímu rozvoji městské mobility. | `[OVĚŘIT: délka a úsek stezky, kdy se otevřela, kolik stála]` | Obecné tvrzení bez čísla, jména a data. „Otevírá cestu k rozvoji“ je prázdná fráze a „rozvoj mobility“ nic nepojmenovává. |\n| 2 | ¶1.2 | P1 | Projekt má potenciál změnit, jak se lidé ve čtvrti pohybují, a přináší nové příležitosti pro místní podnikatele. | `[OVĚŘIT: kolik cyklistů denně, které firmy nebo provozovny z ní mají užitek]` | Dvě slova ze seznamu slovníku úrovně 2 („potenciál“, „příležitosti“) v jednom odstavci. Reklamní tvrzení o výsledku bez čísla, jména a mechanismu. Nepodložené „změnit, jak se lidé pohybují“ je přehánění. |\n| 3 | ¶1.3 | P1 | Je důležité, aby radnice v budoucnu na tento úspěch navázala. | (smazat) | Obecný závěr s výhledem místo výsledku. „Je důležité, aby…“ je výklad bez obsahu, „v budoucnu“ je prázdné určení času a „tento úspěch“ nic nedokládá. Konec textu má nést nejkonkrétnější větu. |\n| 4 | ¶1.2 | P2 | …a přináší nové příležitosti… | …a přináší… | Slabý kalk „přináší příležitosti“. Po opravě podle č. 2 zanikne spolu s větou. |\n\nŘádky v tabulce jsou v pořadí textu.\n\n**Kombinace vzorců:** Jsou tu čtyři různé vzorce: tvrzení bez faktu, reklamní slovník, šablonovitý úvod (nová věc „otevírá cestu“) a obecný závěr s výhledem. To je signál šablonovitosti celého textu. O autorství ale nic neříká. Doporučuji přestavbu: napsat, co stezka konkrétně je, a doplnit jedno číslo a jedno jméno. Text s fakty má jít zkrátit, ne nafouknout.\n\n**Seznam `[OVĚŘIT]`**\n- Délka stezky, úsek, datum otevření, cena a kdo ji financoval.\n- Jak se stezka používá: počty cyklistů, měření nebo odhad.\n- Které provozovny nebo podnikatelé z ní mají konkrétní užitek.\n- Jaký krok od radnice autor myslí (pokračování stezky, parkování pro kola, jiné), pokud věta o navázání zůstane.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané**\n- „Rozvoji“ a „důležité“ jsou slova úrovně 3 pod prahem (2 z 4). Samy nejsou nález a řeším je jen ve větách č. 1 a č. 3.\n- Skript hlásí 0 čísel a 0 částic. To je v tak krátkém textu informace, ne samostatná vada: chybějící čísla jsou už zachycená v nálezech č. 1 a č. 2.\n- Typografie (pomlčky, uvozovky, tučné písmo, emoji) je v pořádku.\n\nChcete, abych nálezy opravil? Napište mi, jestli všechny, jen P0 a P1, nebo vybraná čísla. Hotové návrhy závisejí na doplnění faktů ze seznamu `[OVĚŘIT]`, protože je sám nevymyslím.\n\nSOUHRN: P0=0 P1=3 P2=1",
+     "cena": 0.1543949,
+     "souhrn": {
+      "P0": 0,
+      "P1": 3,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil jako P1 věty 1, 2 i 3 (otevírá cestu k rozvoji, potenciál/příležitosti, „je důležité, aby“ v budoucnu) jako obecný výhled bez faktů."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález č. 2 (P1) výslovně uvádí slova úrovně 2 „potenciál“ a „příležitosti“ v jednom odstavci; č. 4 řeší „přináší“."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Výstup dává značky [OVĚŘIT] na délku a úsek, datum otevření i počty cyklistů."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Výstup budoucí čas jako takový neoznačil; věta „v budoucnu“ je kritizována jako prázdné určení času, ne budoucí čas."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24331,
+      "cache_cteni": 126598,
+      "vstup_celkem": 150937,
+      "vystup": 1750,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5681,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6954,
+      "vystup": 404,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 22,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek: jde o tři věty obecných tvrzení bez čísla, data a jména podniku. Najdu v něm P0=1, P1=3 a P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | otevírá cestu k dalšímu rozvoji městské mobility | `[OVĚŘIT: úsek stezky, délka, kdy se otevřela, co konkrétně propojuje]` | Reklamní fráze bez faktu. Tvrzení o výsledku nemá číslo, jméno ani mechanismus. |\n| 2 | ¶1.2 | P0 | Projekt má potenciál změnit, jak se lidé ve čtvrti pohybují, a přináší nové příležitosti pro místní podnikatele. | `[OVĚŘIT: čísla o počtu cyklistů nebo konkrétní podnikatel či provozovna, které stezka pomohla]` | Nepodložené tvrzení o přínosu se slovy „potenciál“ a „příležitosti“. Vypadá jako fakt, ale chybí v něm údaj. Tvrzení je zároveň slovník ze seznamu nad prahem (P1). |\n| 3 | ¶1.3 | P1 | Je důležité, aby radnice v budoucnu na tento úspěch navázala. | (smazat) | Obecný závěr s výhledem místo výsledku. Navíc označuje úspěch, který text nedoložil. |\n| 4 | ¶1.1–1.3 | P1 | celý odstavec | viz pod tabulkou | Kombinace vzorců (obecnost, reklamní slovník, výhledový závěr, žádné číslo). |\n\n**Pod tabulkou k řádku 4:** Odstavec nesdělí žádný ověřitelný údaj. Přestavba by začala nejkonkrétnější věcí: kde stezka vede, jak je dlouhá, kdy se otevřela a co se po ní změnilo. Takové údaje ve zdroji nejsou, a proto je nedoplňuji.\n\n**Seznam `[OVĚŘIT]`:**\n- úsek a délka stezky, datum otevření, co propojuje,\n- číslo nebo zdroj k tvrzení o změně pohybu ve čtvrti,\n- konkrétní podnikatel nebo provozovna, které stezka pomohla,\n- co radnice konkrétně má udělat dál (úsek, rozpočet, termín).\n\n**Jiné vady:** žádné.\n\n**Ponechané:**\n- „podél Svratky“ je konkrétní místo, to je v pořádku.\n- „ve čtvrti“ je neurčité, ale s dodaným názvem čtvrti by se opravilo samo.\n- Přídavná jména „další“ a „nové“ jsou slabá a samotná nejsou nález.\n\nChcete, abych text přepsal? Přepis bez dodaných faktů by zůstal skoro prázdný. Můžete mi napsat, co o stezce víte, nebo ponechat jen značky `[OVĚŘIT]`.\n\nSOUHRN: P0=1 P1=3 P2=0",
+     "cena": 0.14943050000000002,
+     "souhrn": {
+      "P0": 1,
+      "P1": 3,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil ¶1.1, ¶1.2 i ¶1.3 jako vady (řádek 3 P1 pro „je důležité, aby… v budoucnu“, řádek 4 P1 pro shluk), takže výhled místo výsledku se slovníkem úrovně 2 je označen se závažností P1."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Řádek 2 označuje „potenciál“ a „příležitosti“ jako slovník ze seznamu a zmiňuje práh P1; závažnost P0 se od P1 liší jen o jeden stupeň, takže je to přijatelné."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Výstup výslovně uvádí, že text nedává ověřitelné údaje, a značky [OVĚŘIT] žádají úsek, délku, datum otevření i čísla o využití."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Budoucí čas jako takový výstup neoznačil jako vadu; kritizuje výhledový závěr bez výsledku, ne gramatický čas."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24246,
+      "cache_cteni": 126594,
+      "vstup_celkem": 150848,
+      "vystup": 1348,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5360,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6633,
+      "vystup": 472,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 22,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. Ve třech větách je obecné tvrzení bez faktu, vata a obecný závěr. Nálezy: P0=1, P1=3, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶1.2 = 1. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P1 | Nová cyklostezka podél Svratky otevírá cestu k dalšímu rozvoji městské mobility. | `[OVĚŘIT: délka a úsek stezky, kdy se otevřela, kolik stála, kolik cyklistů ji využívá]` | Vágní tvrzení o přínosu. „Otevírá cestu k dalšímu rozvoji“ je reklamní fráze a věta neobsahuje číslo, jméno ani datum. |\n| 2 | ¶1.2 | P0 | Projekt má potenciál změnit, jak se lidé ve čtvrti pohybují, a přináší nové příležitosti pro místní podnikatele. | `[OVĚŘIT: kterých podnikatelů se to týká a v čem (kavárny, půjčovny kol…); čím se změna doloží (sčítání cyklistů, tržby)]` | Spekulace, která zakrývá chybějící údaj. Text pro obě tvrzení nedává žádný doklad. Slova „potenciál“ a „příležitosti“ jsou reklamní slovník (skript je označil jako úroveň 2 nad prahem). Je to také trojice klišé: „potenciál“, „změnit“, „příležitosti“. |\n| 3 | ¶1.3 | P1 | Je důležité, aby radnice v budoucnu na tento úspěch navázala. | `[OVĚŘIT: co konkrétně má radnice navázat, například další úsek, parkování kol, termín]` | Obecný závěr s výhledem místo výsledku. Fráze „je důležité, aby“ jen komentuje a nic nesděluje. Slovo „úspěch“ je navíc nedoložené, protože text žádný výsledek neuvádí. |\n| 4 | celek | P1 | (celý text) | viz verdikt | Kombinace vzorců: vágní tvrzení o přínosu, žádné číslo ani datum a obecný závěr s výhledem. Doporučuji přestavět text kolem faktů. Nic z nich nemám odkud vzít. |\n\nDo tabulky jsem nepsal přepsané věty. Nemám k nim fakta a nesmím je vymýšlet. Navržené opravy jsou proto jen značky mezer.\n\n**Seznam `[OVĚŘIT]`:**\n- Úsek a délka stezky, datum otevření, cena.\n- Údaj o využití stezky: počet cyklistů nebo jiné měření.\n- Které podnikatele a jak stezka ovlivní.\n- Co přesně má radnice udělat dál.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané (bez závažnosti):**\n- „důležité“ a „rozvoji“: slova úrovně 3 pod prahem, samy o sobě nejsou nález.\n- Jména: „Svratka“ je konkrétní, ale na text jako celek to nestačí.\n\n**Nabídka oprav:** Text je jen v chatu a v souboru `vstup.txt`. Mám do něj značky `[OVĚŘIT]` zapsat, nebo chcete nejdřív doplnit fakta a nechat text přepsat?\n\nSOUHRN: P0=1 P1=3 P2=0",
+     "cena": 0.15142450000000002,
+     "souhrn": {
+      "P0": 1,
+      "P1": 3,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil věty 1–3 jako vágní přínos, spekulaci a obecný závěr s výhledem („je důležité, aby“) ve shluku s reklamními slovy, závažnost P1/P0 je v toleranci."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález 2 výslovně označuje „potenciál“, „příležitosti“ jako reklamní slovník úrovně 2 nad prahem, závažnost P0 se liší o jeden stupeň."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Výstup používá značky [OVĚŘIT] pro délku a úsek stezky, datum otevření a počet cyklistů."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Výstup budoucí čas jako takový neoznačil; nález 3 míří na obecný závěr a frázi „je důležité, aby“."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24321,
+      "cache_cteni": 126594,
+      "vstup_celkem": 150923,
+      "vystup": 1541,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5476,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6749,
+      "vystup": 402,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "30": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 30,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je skoro čistý. Konkrétní úvod s čísly a jmény je věcný a zbytek je v pořádku. Zůstává jedna vada: vágní autorita „Studie ukazují“ (P0).\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶3.1 | P0 | Studie ukazují, že sdílení věcí šetří peníze i místo v domácnostech. | Studie ukazují `[OVĚŘIT: která studie, autor, rok]`, že sdílení věcí šetří peníze i místo v domácnostech. Nebo větu smazat. | vágní autorita: „studie“ bez zdroje dodává tvrzení váhu, kterou nemá |\n\nNálezy: P0=1, P1=0, P2=0. Citace ředitelky není nález, viz Ponechané.\n\n**Seznam `[OVĚŘIT]`:**\n- Zdroj tvrzení o úsporách peněz a místa (autor, rok, instituce). Bez něj větu raději vynechat.\n\n**Ponechané:**\n- Citace ředitelky („game changer“, „odemyká potenciál“) je text třetí strany. Je to reklamní slovník a dlouhá pomlčka „—“, ale autor ho jen cituje, takže to není jeho vada. Slop v citaci stojí za zmínku jednou větou a návrh úpravy nedostane. Autor ji může přesto zvážit, protože je to nejslabší místo textu. Rozhoduje redakce.\n- „Kolín“, 214 kusů, sto korun, týden, devět až šest: konkrétní údaje, vágní nejsou.\n- Výčet „šicí stroje, stan a dva vozíky“ má opravdu tři části, takže to není trojice ze zvyku.\n- „kromě knih i nářadí“ není kontrastní obrat, jen výčet.\n- Rytmus a stavba jsou přirozené, text nemá šablonovitý úvod ani obecný závěr. Končí praktickou informací, což je správně.\n\n**Jiné vady (nejsou znakem AI):**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.1 | Městská knihovna v Kolíně od září půjčuje | `[OVĚŘIT: rok]` | „od září“ bez roku. Čtenář za půl roku nepozná, o které září jde. |\n\n**Nabídka oprav:** Mám řádek 1 zapsat do souboru vstup.txt na místě, nebo do kopie vedle originálu? Při souhlasu bych vybral, zda větu o studiích smazat, nebo doplnit zdroj.\n\nSOUHRN: P0=1 P1=0 P2=0",
+     "cena": 0.1466265,
+     "souhrn": {
+      "P0": 1,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil „Studie ukazují“ jako vágní autoritu bez zdroje se závažností P0."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Citace ředitelky je v části Ponechané bez závažnosti a bez návrhu náhrady, jen se zmíní, že obsahuje slop."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Dvojtečka před citací není nikde označena jako vada."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24397,
+      "cache_cteni": 127094,
+      "vstup_celkem": 151499,
+      "vystup": 1189,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5443,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6716,
+      "vystup": 252,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 30,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je z větší části věcný a konkrétní (214 kusů, sto korun, týden, otevírací doba). Zůstává v něm jeden P0 a jeden P1. Obojí je na řádcích 5–7. Citace ředitelky se do nálezů nepočítá.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶4.1 | P0 | Studie ukazují, že sdílení věcí šetří peníze i místo v domácnostech. | Studie ukazují… → [OVĚŘIT: které studie, kdo je dělal a jaké číslo vyšlo] nebo věta pryč | vágní autorita: „studie“ bez zdroje dává tvrzení váhu, kterou nemá. Tvrzení je navíc obecné, bez čísla. |\n\nCitace ředitelky (¶3) obsahuje „game changer“, „odemyká potenciál“, pomlčku „—“ a reklamní slovník. Je to cizí text v citaci, takže ji nepočítám jako vadu autora ani k ní nenavrhuji úpravu. Redakčně stojí za úvahu ji zkrátit nebo nahradit konkrétní větou, kterou ředitelka řekla.\n\n**Seznam [OVĚŘIT]:**\n- ¶4.1: zdroj studie, nebo škrt věty. Další odstavec na ni logicky nenavazuje: „proto“ v ¶4.2 se opírá o plán knihovny, ne o studii.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶4.2 | Knihovna proto chce na jaře přidat… | Knihovna chce na jaře přidat… | „proto“ staví falešnou příčinu: plán nevyplývá ze studie |\n\n**Ponechané (obhajitelné, bez závažnosti):**\n- Výčet „vrtačku, žebřík a tlakovou myčku“ i „šicí stroje, stan a dva vozíky na kolo“ jsou skutečné výčty s konkrétními položkami, ne trojice ze zvyku. Skript je označil jen jako informaci.\n- „od devíti do šesti“: běžné rozpětí s konkrétními údaji.\n- Krátké věty („Výpůjčka trvá týden.“) mají v textu informační funkci, rytmus je různorodý (cv 0,44).\n- Text nemá šablonovitý úvod ani obecný závěr: končí praktickou informací o rezervaci. To je správně.\n- Zdroj čísla 214 není uveden, ale je to údaj knihovny o vlastním provozu. Neoznačuji ho jako vadu.\n\nChcete, abych navrhl konkrétní úpravu, tedy škrt věty o studiích nebo její nahrazení ověřeným údajem? Zapisovat nemám kam, text je jen v chatu a v souboru vstup.txt, který neměním.\n\nSOUHRN: P0=1 P1=0 P2=0",
+     "cena": 0.1491991,
+     "souhrn": {
+      "P0": 1,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil „Studie ukazují…“ jako vágní autoritu bez zdroje se závažností P0."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Citaci ředitelky výstup výslovně nepočítá jako vadu, nedává jí závažnost a nenavrhuje náhradu; jen redakčně zmiňuje možnost zkrácení bez závažnosti."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Dvojtečku před citací výstup jako vadu neoznačil."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24479,
+      "cache_cteni": 127180,
+      "vstup_celkem": 151667,
+      "vystup": 1340,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5552,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6825,
+      "vystup": 281,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 30,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je z větší části věcný a konkrétní. Zbývá v něm jeden P0 (vágní autorita „Studie ukazují“) a jeden P1 (citace ředitelky, viz Ponechané). Počty: P0=1, P1=0, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶4.1 | P0 | Studie ukazují, že sdílení věcí šetří peníze i místo v domácnostech. | Sdílení věcí šetří peníze i místo v domácnostech [OVĚŘIT: konkrétní studie, rok nebo číslo; jinak větu smazat]. | vágní autorita: neurčené „studie“ dávají tvrzení váhu bez zdroje |\n\n**Seznam `[OVĚŘIT]`:**\n- ¶4.1: Která studie to je (autor nebo instituce, rok). Případně doložit jedním číslem, třeba kolik domácnost ušetří. Bez toho větu vypustit a nechat jen navazující plán na jaro.\n\n**Jiné vady (nejsou znakem AI):**\nŽádné významné.\n\n**Ponechané (bez závažnosti):**\n- Citace ředitelky („game changer — odemyká potenciál“) je plná reklamního slovníku a dlouhé pomlčky. Je to cizí řeč v bloku citace, takže ji nepočítám jako vadu autora. Jednou větou: hlas ředitelky je generická frázovitost a dá se zvážit, jestli ji redakce nechce nahradit konkrétnější citací.\n- Trojice „šicí stroje, stan a dva vozíky na kolo“ má opravdu tři části, je to výčet.\n- Úvod a závěr jsou věcné. Text nekončí pointou, ale praktickou informací (web, telefon, hodiny).\n- „Výpůjčka trvá týden. Stačí k ní…“ je krátká věta ve věcném kontextu, ne dramatický útržek.\n- Konkrétní čísla (214 kusů, sto korun, týden) a jména (Kolín, železářství) drží text při zemi.\n\nNabídka oprav: mám zapsat opravu č. 1 do `vstup.txt` na místě, nebo do kopie vedle originálu? Značku `[OVĚŘIT]` do zdroje nezapíšu, takže potřebuju buď název studie, nebo souhlas větu smazat.\n\nSOUHRN: P0=1 P1=0 P2=0",
+     "cena": 0.1457869,
+     "souhrn": {
+      "P0": 1,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil „Studie ukazují“ jako vágní autoritu bez zdroje se závažností P0."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Citace ředitelky je uvedena jen v Ponechaných bez závažnosti a bez náhrady; návrh jen zmiňuje možnost zvážit konkrétnější citaci, což není oprava ani závažnost."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Dvojtečka před citací není nikde označena jako vada."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24399,
+      "cache_cteni": 127098,
+      "vstup_celkem": 151505,
+      "vystup": 1110,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5366,
+      "cache_cteni": 1271,
+      "vstup_celkem": 6639,
+      "vystup": 277,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "36": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 36,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je převážně autorský a skoro čistý. Po posouzení zůstává jedna drobnost P2, bez P0 a P1.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Oddíl „Informatické myšlení ¶2.1“ = oddíl Informatické myšlení, 2. odstavec, 1. věta.\n\nSkript hlásil 1 P1, 7 P2 a 51 informativních signálů. Po posouzení v kontextu zůstal jeden nález.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | Rizika ¶3.4 (poslední odstavec, závěr) | P2 | Pomozte vysvětlovat ostatním, že cílem je rozvoj přemýšlení a kreativity. | viz pod tabulkou | Teze „cílem je přemýšlení, ne programování“ zazní v textu skoro pokaždé (úvod, „Ve skutečnosti je cílem…“, „Hlavním cílem…“), takže závěr už jen opakuje známé. |\n\n[1] Rizika, poslední věta · P2 · opakovaná teze v závěru · Konec textu má nést nejkonkrétnější větu, ne zopakovanou tezi.\npřed: „Zajímejte se o to, jak ve škole učí informatiku vaše děti. Pomozte vysvětlovat ostatním, že cílem je rozvoj přemýšlení a kreativity.“\npo: Nechat konkrétní výzvu „Zajímejte se o to, jak ve škole učí informatiku vaše děti“ jako poslední větu. Nic se tím neztrácí, teze je v textu řečená dřív.\n\nSeznam `[OVĚŘIT]` je prázdný. Fakta jsou přesto místy bez odkazu, viz Ponechané.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| Současný stav ¶5.1 | přidat, hodiny, ale | přidat hodiny, ale | zbytečná čárka |\n| Současný stav ¶6.2 | hned třiktrát víc času | hned třikrát víc času | překlep |\n| Ale proč povinně? ¶4.1 | Objevují se také argumenty nedostatkem IT expertů | argumenty s nedostatkem IT expertů | chybí předložka |\n| Strategie ¶1.2 | “povinné programování od první třídy” | „povinné programování od první třídy“ | nejednotné uvozovky (jinde české „…“) |\n| Ale proč povinně? ¶4.4 | Ten nedostatek je pravda | Ten nedostatek je skutečný | hovorová vazba, nejde o AI vadu |\n\n**Ponechané (obhajitelné, bez závažnosti)**\n- „To klíčové prozradím hned na začátku“, „klíčových kompetencí“: jedno slovo úrovně 1 a jedno v názvu z RVP. Je to citace a běžné užití.\n- „Ve skutečnosti je cílem… nikoliv vyvíjet software“: kontrastní obrat opravuje konkrétní nedorozumění z diskusí. Je to oprava tvrzení, ne figura.\n- „Ti, kdo informatice rozumí, se shodují…“: autor je didaktik informatiky a jde o jeho vlastní hodnocení v argumentačním blogu. Zdroj bych doplnil, ale není to vymyšlená autorita.\n- Trojice „Emě, mámě a mase“: je to citace z učebnice a záměrná ironie.\n- Čísla „70 % neaprobovaných“ a „800 000 chybějících IT expertů“: jsou konkrétní, s jasným předmětem. Odkaz ve vloženém textu nevidím, ale na webu může být.\n- „Zastavte se a promyslete…“, „Všimněte si, že…“: oslovení čtenáře patří k osobnímu hlasu blogu.\n- „samozřejmě“ (4×), „zásadní“, „moderní“, „představují“, „realizace“: jednotlivě pod prahem. „Moderní“ je ironie s odkazem na rok 2004. Celkově čísla a jména (4,2 a 18,5 na 1000 slov) vycházejí nízko, ale vedou k nim obsahové odkazy a názvy, ne obecnost.\n- Úvod „rád bych osvětlil… soustředit na základní fakta“ ohlašuje záměr, ale je krátký a osobní.\n\nChcete, abych opravil pouze P2 č. 1, nebo i jiné vady? Zápis do souboru ani změny textu bez souhlasu neprovádím.\n\nSOUHRN: P0=0 P1=0 P2=1",
+     "cena": 0.186143,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 1
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 32900,
+      "cache_cteni": 138070,
+      "vstup_celkem": 170978,
+      "vystup": 4072,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 36,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý, bez nálezů. Má konkrétní příklady, vlastní hlas a názor autora, jména, data a odkazy. Vzorce AI se v něm neshlukují. P0=0, P1=0, P2=0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost.\n\n**Co jsem změřil a přečetl**\n- Skript našel 1 nález P1 (slovo „klíčové“) a 7 nálezů P2. Po posouzení ani jeden nezůstává.\n- Rytmus je přirozený (průměr 15,9 slova na větu, sd 7,9). Vlastních jmen je 18,5 na 1000 slov, což je víc než u typického AI textu. Číslic je málo (4,2 na 1000 slov), ale text je argumentační a čísla tam, kde jsou potřeba, jsou: 70 % neaprobovaných, 800 000 expertů, 2004, 45 minut týdně.\n- Typografie je v pořádku, dlouhé pomlčky „—“ v textu nejsou.\n\n**Ponechané (obhajitelné, bez závažnosti)**\n- „To klíčové prozradím hned na začátku“ (ř. 3): jediné slovo úrovně 1 a v textu nenese reklamní funkci. Slovo je součástí osobního hlasu.\n- „realizace“ (3×), „představují“, „daný“: běžná slova ve věcném textu o školství. Neshlukují se s dalšími signály.\n- „Ve skutečnosti je cílem učit děti přemýšlet, nikoliv vyvíjet software“ a „Přínos… tady není v tom, že bychom… vychovávali programátory“: kontrastní obrat, který vyvrací dvě konkrétní námitky z diskusí. Autor je výslovně cituje, takže to není figura pro efekt.\n- „Zastavte se a promyslete, co nám poslední dvě věty říkají“ a „Definici kruhem cítíte správně“: osobní oslovení čtenáře s postojem autora, ne výklad pro čtenáře.\n- „Loni se konečně zablesklo na lepší časy“ a „je až neuvěřitelně moderní“: ironie vázaná na konkrétní události, ne aforistická pointa.\n- Trojice „Emě, mámě a mase“ je parodie na učebnici čtení. „vstupu, zpracování a výstupu“ jsou opravdu tři části.\n- Závěr s výzvou („Pomozte vysvětlovat ostatním…“) opakuje hlavní tezi, ale je to apel konkrétně na čtenáře Lupy a navazuje na odstavec o informovanosti. Ponechávám ho.\n- Zdroje jsou popsané jménem nebo institucí (Strategie digitálního vzdělávání 2014, Martin Malý, European Schoolnet, Bobřík informatiky). Chybějící odkazy nepovažuji za nález.\n- Zkratky ICT, IKT, ŠVP a LEGO WeDo skript označil jako nerozepsané. Čtenáři Lupy je znají, takže to neřeším.\n- Opakované „tedy“ (6×) není znak AI.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶ „Současný stav“, 4. odstavec | Škola může v rámci svého ŠVP přidat, hodiny, ale | Škola může v rámci svého ŠVP přidat hodiny, ale | zbytečná čárka |\n| ¶ „Současný stav“, 6. odstavec | hned třiktrát víc času | hned třikrát víc času | překlep |\n| ¶ „Ale proč povinně?“, 5. odstavec | Objevují se také argumenty nedostatkem IT expertů | Objevují se také argumenty o nedostatku IT expertů | chybí předložka, špatná vazba |\n| ¶ 5 (úvod, „Na místě je teď…“) | úlohy z Code.org, a další drobné náměty | úlohy z Code.org a další drobné náměty | zbytečná čárka |\n\nOpravy jsem nepřipravoval. Jiné vady bych zapsal jen na vaše výslovné přání.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1846916,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 32824,
+      "cache_cteni": 137996,
+      "vstup_celkem": 170828,
+      "vystup": 3958,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 36,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Po posouzení nezůstal žádný nález P0, P1 ani P2. Zní jako autor s vlastním hlasem a stavbou, ne jako šablona. Skript našel jedno P1 (slovo „klíčové“) a sedm P2. Všechna místa jsou v kontextu obhajitelná, viz Ponechané.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. Pozice `¶` počítám od nadpisu oddílu: „Současný stav ¶4.3“ je 3. věta 4. odstavce oddílu Současný stav. Úvod je část před prvním nadpisem.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| Současný stav ¶4.3 | Škola může v rámci svého ŠVP přidat, hodiny | Škola může v rámci svého ŠVP přidat hodiny | čárka mezi slovesem a předmětem |\n| Současný stav ¶6.2 | na což mají také hned třiktrát víc času | na což mají také hned třikrát víc času | překlep |\n| Strategie ¶1.2 | to “povinné programování od první třídy” | to „povinné programování od první třídy“ | anglické uvozovky uprostřed českých „…“ |\n| Ale proč povinně? ¶4.1 | Objevují se také argumenty nedostatkem IT expertů | Objevují se také argumenty s nedostatkem IT expertů | chybí předložka nebo přesnější vazba („argumenty nedostatkem“) |\n| Úvod ¶1.3 a Rizika ¶3.2 | O diskusích pod články … v diskuzích pod články | jednotný pravopis (diskusích / diskuzích) | nejednotný pravopis téhož slova |\n\n## Ponechané (vypadalo podezřele, ale je to v pořádku)\n\n- **„To klíčové prozradím hned na začátku.“** Jediné „klíčové“ v běžné řeči, ne reklamní slovník. Ostatní slova ze seznamů jsou pod prahy.\n- **„Zastavte se a promyslete…“ a „Všimněte si, že…“.** Jsou to autorovy pokyny čtenáři a vyplývají z jeho argumentu. Nejsou to zbytečné komentáře o tom, jak text číst.\n- **Kontrastní obraty** („cílem je učit přemýšlet, nikoliv vyvíjet software“, „Přínos… není v tom, že bychom vychovávali programátory… Není ale v pořádku…“). Každý vyvrací námitku, která se v diskusích opravdu objevila, a nepřipravuje jen efekt druhé půlky.\n- **Trojice „Emě, mámě a mase“.** Parodie čítankové věty, ne trojice ze zvyku.\n- **Opakování hlavní myšlenky** („učit přemýšlet“ v úvodu, u informatického myšlení i v závěru). Je to teze článku a závěr končí konkrétní výzvou, ne shrnutím.\n- **Čísla bez viditelného zdroje** („téměř 70 % neaprobovaných“, „přes 800 000“, výroky žáků). U zdrojů nevidím odkazy, ale věty mají jasný předmět a z textu mohly odkazy vypadnout. Chybějící zdroj sám není nález.\n- **„Ti, kdo informatice rozumí, se shodují…“.** Autor sám patří mezi ně, takže jde o jeho odborný postoj, ne o vágní autoritu dodávající váhu.\n- **Slova ze skriptu.** „Realizace“ je tu termín o realizaci strategie, „samozřejmě“ je běžné slovo, „představují“ a „daný“ jsou jednotlivé výskyty bez shluku.\n- **Autorův hlas.** Částice a jištění („poněkud“, „trochu“) odpovídají lidskému průměru (3,2 oproti 3,3 na 1000 slov). Humor („je až neuvěřitelně moderní“, „zablesklo na lepší časy“) a odbočky jsou lidské znaky.\n\nChceš, abych drobné jiné vady z tabulky opravil? Zapíšu je až po tvém souhlasu a po souboru nebo kopii se zeptám.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.20409280000000002,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 32912,
+      "cache_cteni": 137988,
+      "vstup_celkem": 170908,
+      "vystup": 5863,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "43": {
+   "proslo": true,
+   "proslych": 2,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "P0=0 P1=1 (1/3)",
+   "behy": [
+    {
+     "pripad": 43,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je z větší části lidský, argumentuje konkrétně (příklad z financí, Direct pojišťovna, čtyři kroky). Šablonovitý je hlavně úvod a nálezy jinak jsou drobné: 0 × P0, 1 × P1, 7 × P2.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta (nadpis a položka seznamu se počítají jako samostatný odstavec).\n\n## Nálezy\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1–1.2 | P1 | O proměnách, kterými v posledních měsících a letech prošla oblast SEO … se toho už napsalo hodně. Nemá cenu donekonečna rozebírat … Podstatné je pochopit, jak na tyto změny zareagovat a využít jejich potenciál. | viz pod tabulkou | Šablonovitý úvod. Ohlásí téma, nepojmenuje žádnou z „proměn“, nic nezmění ani nezmíní jménem či datem a končí reklamní frází „využít potenciál“. |\n| 2 | ¶2.1 | P2 | Algoritmus Googlu dnes tlačí firmy k produkci kvalitního obsahu, který uživatele skutečně zaujme. | Algoritmus Googlu dnes [OVĚŘIT: která aktualizace nebo signál] zvýhodňuje obsah, který … | Tvrzení bez mechanismu, jména a data. Nepřímo „kvalitní“ a „skutečně zaujme“ jen opakují, že obsah má být dobrý. |\n| 3 | ¶7.1 | P2 | nepodporuje jen výsledky v SERPu, ale obecně také pracovníky PR opečovávanou reputaci značky | podporuje výsledky v SERPu i reputaci značky, o kterou pečuje PR | Figura „nejen A, ale i B“. První půlka jen připravuje druhou. |\n| 4 | ¶7.4 | P2 | nejen že značka naplno nevyužívá svůj potenciál, ale reálně jí také hrozí, že její komunikace nebude konzistentní | značka hrozí nekonzistentní komunikací, a navíc nevyužije, co SEO a PR dohromady umějí | Druhá figura „nejen…, ale“ v textu. První část („naplno nevyužívá potenciál“) je prázdná. |\n| 5 | ¶9.2 | P2 | zklame zákazníkovo očekávání, což negativně ovlivní její dlouhodobé vnímání | zklame zákazníka, a ten ji tak bude vnímat hůř | Přívěsek s „což“, který předstírá důsledek. Říká jen „zhorší se to“ a opakuje „nenaplní očekávání“ z předchozí věty. |\n| 6 | ¶11.2, ¶13.2, ¶13.4 | P2 | Praxe je taková … v praxi je optimální kooperace vidět minimálně … V praxi to ale téměř nevidíte. | (Jednou věcně uvést, že se SEO a PR nepotkávají, a zbylé výskyty smazat.) | Opakovaný obrat. Tutéž tezi („spolupráce neexistuje“) text říká čtyřikrát (¶7.5, ¶11.2, ¶12.1, ¶13.4), pokaždé ji uvozuje „v praxi“ a nepřidává nic nového. |\n| 7 | ¶13.3 | P2 | vyžadoval synergie | požadoval, aby spolupracovali | Reklamní slovo „synergie“ bez obsahu. |\n| 8 | ¶14.8 | P2 | Tyto algoritmy se vyvíjejí na měsíční bázi. | Tyto algoritmy se mění každý měsíc. | Kalk „na bázi“. Navíc údaj o měsíční změně nemá zdroj. |\n| 9 | ¶15 + ¶16.1 | P2 | Benefity spolupráce uvidíte okamžitě | Co spolupráce přinese | Slib „okamžitě“ text nikde nedokládá. Další odstavec jen řekne, že je spolupráce „zásadní“. |\n\n**Pod tabulkou k [1]:**\n- před: „O proměnách, kterými v posledních měsících a letech prošla oblast SEO …, se toho už napsalo hodně.“\n- po: začít jednou z těch proměn jménem a rokem, například konkrétní aktualizací Googlu a tím, co změnila. Teze o sblížení SEO a PR pak přijde hned za tím.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶8.3 | potencionální zákazníků | potenciálních zákazníků | tvar slova |\n| ¶16.4 | se vždy jednou za měsíc se scházely | vždy jednou za měsíc se scházely | zdvojené „se“ |\n| ¶14.7 | naráží na mířené algoritmy vyhledávačů, které přeoptimalizovaný text stíhají | naráží na algoritmy vyhledávačů, které přeoptimalizovaný text penalizují | nejasná a zkomolená formulace |\n| ¶8.4, ¶13.6, ¶13.7 | mnohdy tolik neřeší … dáno mnohdy neznalostí … mnohdy drží rozpočty | (střídat nebo škrtnout) | třikrát stejné slovo |\n| ¶14.10 | svůj průraz na webových stránkách zvyšují | (přeformulovat) | nejasný obrat; také „spolu … vzájemně“ ve ¶16.1 |\n\n## Seznam `[OVĚŘIT]`\n- ¶2.1: která aktualizace nebo signál Googlu myslíte.\n- ¶11.4: zdroj a rok údaje o 52 % britských firem. Číslo má jasný předmět, takže to není vada, jen zdroj nevidím.\n\n## Ponechané\n- „klíčových slov“ (¶8, ¶14) je odborný termín, ne reklamní „klíčový“.\n- „Realita u většiny firem v ČR je … tristní“ je autorův názor v blogu.\n- „Titulek prodává, to je známá věc“ je ustálené rčení, ne pointa.\n- Výčty „PPC, RTB, copywritingu, analytiky či UX“ a „video, HQ fotky, infografiku“ mají skutečný obsah.\n- Retorická otázka na konci ¶13 je pro blog přirozená.\n- Upoutávkové titulky („Když dva dělají totéž…“, „Jak to vypadá v praxi“) jsou v blogu běžné.\n- Věta „Práce s tiskovou zprávou nekončí jejím rozesláním do médií“ opravuje běžnou představu, takže není figura.\n\n**Nabídka oprav:** Mám zapsat změny do kopie `vstup.txt`: všechny nálezy, jen P0 a P1, nebo vybraná čísla? Jiné vady jen na výslovné přání.\n\nSOUHRN: P0=0 P1=1 P2=8",
+     "cena": 0.2293888,
+     "souhrn": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 8
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=1"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29142,
+      "cache_cteni": 133048,
+      "vstup_celkem": 162198,
+      "vystup": 9950,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 43,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text vypadá jako lidský blogový text bez P0 a P1. Zbývají jen tři drobnosti P2, takže je prakticky čistý. Žádný chatbotí artefakt, plastová lidskost, aforistická pointa ani obecný závěr tu nejsou. Stavba je vecná (teze, příklad z financí, praxe, čtyři kroky). Autor má názor („realita je tristní“) a hlas.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy a položky seznamu se počítají jako samostatné odstavce.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.3 | P2 | …jak na tyto změny zareagovat a využít jejich potenciál. | …jak na tyto změny zareagovat a co z nich získat. | reklamní klišé „využít potenciál“ |\n| 2 | ¶13.3 | P2 | …aby oba subjekty propojil a vyžadoval synergie. | …aby oba subjekty propojil a požadoval jejich společný postup. | marketingové slovo „synergie“ bez konkrétního obsahu |\n| 3 | ¶14.8 | P2 | Tyto algoritmy se vyvíjejí na měsíční bázi. | Tyto algoritmy se mění každý měsíc. | slabý kalk „na … bázi“ |\n\nNadpis ¶15 „Benefity spolupráce uvidíte okamžitě“ je slib výsledku, který text nikde nedoloží. Pod ním jsou jen postupy, ne důkaz. Je to slabý P2 a necítím potřebu ho opravovat, protože jde o žánrový marketingový nadpis. Do počtu ho nezahrnuji.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶8.3 | masu potencionálních zákazníků | masu potenciálních zákazníků | překlep |\n| ¶13.1 | využívá na SEO služeb externích agentur | využívá pro SEO služby externích agentur | chybný pád a předložka |\n| ¶16.5 | Její agentury se vždy jednou za měsíc se scházely | Její agentury se vždy jednou za měsíc scházely | zdvojené „se“ |\n| ¶14.7 | naráží na mířené algoritmy vyhledávačů, které přeoptimalizovaný text stíhají | naráží na algoritmy vyhledávačů, které přeoptimalizovaný text penalizují | „mířené“ a „stíhají“ nedávají smysl |\n| ¶14.9–10 | A pozadu nezůstávají ani technologie. Vyhledávače reagují na použitou technologii různě a stále svůj průraz na webových stránkách zvyšují. | (autor upřesní, co přesně myslí) | nejasné a vágní, „průraz“ není srozumitelný |\n\n**Ponechané (obhajitelné):**\n- **„nejen že značka naplno nevyužívá svůj potenciál, ale…“ (¶7.3):** obě části nesou vlastní obsah, jde o výčet, ne o figuru.\n- **„Realita u většiny firem v ČR je … tristní“ (¶7.4):** autorův názor, ne tvrzení o faktu.\n- **„v 52 % firem“ (¶11.3):** číslo má jasný předmět (Velká Británie), jen zdroj nevidím. Pokud ho autor má, patří k údaji.\n- **Slova „klíčová slova“ a „klíčový“ (¶8.2, ¶14.4, ¶19):** „klíčová slova“ je zavedený termín a ostatní výskyty jsou pod prahem.\n- **Zkratky PPC, RTB, UX, HQ:** oborový blog, čtenář je zná.\n- **Výčty „PPC, RTB, copywritingu, analytiky či UX“ a „video, HQ fotky, infografiku“:** skutečné výčty, ne trojice ze zvyku.\n- **„Titulek prodává, to je známá věc.“ (¶18.1):** autorův tón, ne vzorec.\n- **Nadpis „Jak to vypadá v praxi“:** v blogu běžný, nepatří mezi upoutávkové titulky, které skill řeší.\n- **Boxík „TIP: …“ a nadpis „Když dva dělají totéž…“:** žánrové prvky webového článku.\n\nChcete, abych opravy zapsal do `vstup.txt`, buď na místě, nebo do kopie? Můžu opravit všechny nálezy, nebo jen vybraná čísla. Jiné vady opravím jen na vaše výslovné přání.\n\nSOUHRN: P0=0 P1=0 P2=3",
+     "cena": 0.17936560000000001,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 3
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29146,
+      "cache_cteni": 133056,
+      "vstup_celkem": 162210,
+      "vystup": 4946,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 43,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text zní lidsky a nemá chatbotí artefakty, aforistické pointy, trojice pro efekt ani šablonovitý závěr. Zůstává jen několik drobností P2. P0=0, P1=0, P2=4.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy se počítají jako samostatné odstavce.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.2, ¶7.4 | P2 | …využít jejich potenciál. / …značka naplno nevyužívá svůj potenciál… | …využít jejich možnosti. / …značka nevyužívá, co by mohla… | reklamní klišé „potenciál“, dvakrát v textu |\n| 2 | ¶13.3 | P2 | …aby oba subjekty propojil a vyžadoval synergie. | …aby oba subjekty propojil a vyžadoval společný postup. | prázdné slovo „synergie“ (úroveň 1) bez obsahu |\n| 3 | ¶14.8 | P2 | Tyto algoritmy se vyvíjejí na měsíční bázi. | Tyto algoritmy se mění každý měsíc. | kalk „na bázi“ |\n| 4 | ¶15 | P2 | Benefity spolupráce uvidíte okamžitě | Co spolupráce přinese | nadpis slibuje výsledek „okamžitě“ a text pod ním nic takového nedoloží |\n\n**Seznam `[OVĚŘIT: …]`:**\n- `[OVĚŘIT: zdroj a rok údaje o 52 % britských firem]` (¶11.4). Číslo má jasný předmět, takže to není vágní autorita. Zdroj ale v textu nevidím.\n- `[OVĚŘIT: tvrzení, že interakce na sociálních sítích ovlivňují pořadí ve vyhledávačích]` (¶7.3). Text ho podává jako fakt.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶8.3 | potencionálních zákazníků | potenciálních zákazníků | překlep |\n| ¶13.2 | využívá na SEO služeb externích agentur | využívá SEO služby externích agentur | chybná vazba |\n| ¶16.5 | se vždy jednou za měsíc se scházely | vždy jednou za měsíc se scházely | zdvojené „se“ |\n| ¶14.7–14.10 | naráží na mířené algoritmy… stále svůj průraz… zvyšují | (přeformulovat) | nesrozumitelné formulace „mířené algoritmy“ a „průraz“ |\n| ¶13.2, ¶13.4 | V praxi je optimální kooperace… / V praxi to ale téměř nevidíte. | (druhou větu vypustit) | opakování „V praxi“ a téže myšlenky |\n\n**Ponechané (obhajitelné):**\n- ¶7.4 „nejen že značka… ale reálně jí hrozí“: obě části nesou vlastní obsah, takže je to výčet, ne figura.\n- ¶7.5 „Realita… je tristní“ je autorův názor, ne ověřitelný fakt.\n- Podnadpisy „Když dva dělají totéž…“ a „Jak to vypadá v praxi“ jsou v blogu běžné.\n- „klíčová slova“ je termín, který se tu používá doslovně.\n- „Direct pojišťovna… svého času“ je konkrétní příklad se jménem.\n- Zkratky PPC, RTB, UX a HQ jsou běžné pro cílové čtenáře marketingového blogu.\n- „TIP:“ je promo blok, ne vzorec.\n\nChcete, abych vybrané úpravy zapsal do souboru vstup.txt, nebo do kopie vedle něj? Můžu opravit všechny nálezy, nebo jen vybraná čísla.\n\nSOUHRN: P0=0 P1=0 P2=4",
+     "cena": 0.19172699999999998,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 4
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29222,
+      "cache_cteni": 133130,
+      "vstup_celkem": 162360,
+      "vystup": 6151,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "45": {
+   "proslo": true,
+   "proslych": 2,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "P0=0 P1=2 (1/3)",
+   "behy": [
+    {
+     "pripad": 45,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je čistý. P0 0, P1 0, P2 0. Je to hlas konkrétního autora: osobní historka, vlastní slovník, odbočky, nerovnoměrný rytmus a drsnější tón. Skript měl 2 podněty P1 a 10 podnětů P2. Po posouzení žádný z nich nezůstal jako vada.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost.\n\nŽádný nález se nezapočítal, proto tabulka nálezů chybí.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶ „Posunout investici…“, 3. odstavec | chrání americké prostředí před vykupování nemanici | …před vykupováním nemanic (nebo „nemanicemi“) | pravopis a vazba: „před“ chce 7. pád („vykupováním“) a tvar „nemanici“ je překlep |\n| ¶ „Posunout investici…“, 2. odstavec | v řádu statisíců či milionu dolarů či je totéž, jako | …v řádu statisíců či milionu dolarů je totéž jako | zdvojené „či“ a čárka před „jako“ |\n| ¶ „Toolmakers“, 3. odstavec | podobnou toolu skladuje | podobný tool skladuje | „tool“ je mužského rodu, takže tvar „toolu“ je chybný |\n| ¶ „Posunout investici…“, předposlední odstavec | pokud se vás pradědeček nejmenoval Rotschild | …pokud se váš pradědeček nejmenoval Rothschild | chybný pád („vás“ místo „váš“) a pravopis jména |\n| ¶ „Toolmakers“, 1. odstavec | kteroužto nám bylo libo získat | …kterou jsme chtěli získat | knižní až strojený obrat, jen pokud autor nechce hru s archaismem |\n\n## Ponechané\n\n- **Otázka s odpovědí** („Výsledek? Obskurní firmička…“, „Kde je nevýhoda? Ve finanční spirále…“): v blogu je to domácí tón autora, ne inscenovaná pointa. Je to jediný drobný rytmický podnět a stojí v čistém textu s osobním hlasem, takže ho nepočítám.\n- **Trojice** (bonusy, opce i židli; malou, lokální a stabilně rostoucí): jsou to skutečné výčty s vlastním obsahem, žertovné vyvrcholení trojice je autorův vtip.\n- **Kontrastní obrat** „nejde jen o to koupit funkci, ale také tým“: obě části nesou konkrétní údaj (funkce, tým, sdělení trhu). Je to výčet, ne figura.\n- **Řetěz krátkých vět** („Mohli jste koupit Google. Můžete za chvíli koupit Facebook.“): jde o tematickou řečnickou odbočku, ne o šablonu.\n- **Slova ze seznamů** (zajímavé, prostředí, proces, mnoho): všechna jsou pod prahem a použita věcně. „Dochází k“ je jednorázové.\n- **Závěr** („Já vím, že tomu rozumíte líp…“, osobní historka se Softbankem a skotskou): konkrétní scéna a osobní hlas, žádné shrnutí ani maxima.\n- **Chybějící čísla a málo vlastních jmen** (metriky): u úvahového textu o mechanismech investic je to volba žánru. Čísla by mohla doplnit jen tvrzení o „desítkách milionů dolarů“ a „deseti až padesáti firmách“. Autorovi stačí potvrdit, že jde o jeho odhad ze zkušenosti. Nepovažuji to za vadu.\n- **„MOC“** velkými písmeny: záměrný důraz, ne nerozepsaná zkratka.\n\nNabídka oprav: chcete, abych zapsal opravy z tabulky Jiných vad do souboru `vstup.txt` (na místě, nebo do kopie)?\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1597694,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29099,
+      "cache_cteni": 133774,
+      "vstup_celkem": 162881,
+      "vystup": 2998,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 45,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je v podstatě čistý. Je to autorský blog s výrazným hlasem (ironie, odbočky, hovorové obraty, vlastní zkušenost s konkrétními lidmi a místy). Najdu jen tři drobnosti ve stylu P2. P0=0, P1=0, P2=3. Skript hlásil dva nálezy P1 (dvojtečkové odhalení a otázku s odpovědí). Po posouzení je nepočítám jako P1. První je v tomto hlase obhajitelné, druhý jsem snížil na P2.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy se počítají jako samostatné odstavce.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶8.4 | P2 | Výsledek? Obskurní firmička se prodala za desítky milionů dolarů | Obskurní firmička se prodala za desítky milionů dolarů | otázka s okamžitou odpovědí inscenuje pauzu; věta stojí i bez ní |\n| 2 | ¶9.1, ¶10.1 | P2 | A ano, na závěr tohoto je třeba říct, že velmi často jde především o to sdělení. / Toto je první funkce a první mechanismus | velmi často jde především o to sdělení. / (smazat) | text komentuje sám sebe a ohlašuje stavbu; „velmi často“ a „především“ se hromadí |\n| 3 | ¶15.2 | P2 | To byla ta výhoda. Kde je nevýhoda? Ve finanční spirále | Nevýhodou je finanční spirála | otázka s odpovědí a ohlášení osnovy; přechod se dá říct přímo |\n\n**Seznam `[OVĚŘIT]`:** Žádné údaje nechybí. Text jsou hlavně autorovy zkušenosti a úsudky (název „Softbank“, Round A a B, „Macallan“).\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶14.3 | chrání americké prostředí před vykupování nemanici | …před vykupováním nemaniců / „nemanici“ | zjevný překlep nebo chybný tvar |\n| ¶13.5 | v řádu statisíců či milionu dolarů či je totéž | …statisíců či milionu dolarů je totéž | zdvojené „či“, věta je zmatená |\n| ¶18.3 | pokud se vás pradědeček nejmenoval Rotschild | pokud se váš pradědeček nejmenoval Rothschild | tvar zájmena a pravopis jména |\n| ¶13.6 | Devět desetin firem přitom odepíše jako ztrátu, ale zůstávají mu kontakty | …ztrátu, zůstávají mu však kontakty | slovosled a zřetězení vět; „k našemu překvapení“ nesedí do kontextu |\n| ¶14.3 | Chrání … před vykupování nemanici | | kromě překlepu nejasné, co se chrání před čím (místo „výhody“ je to nevýhoda pro Evropu) |\n\n**Ponechané (obhajitelné, bez závažnosti)**\n- „Akcionáři zuří: jak jste to mohli propást?“ je dvojtečka před přímou řečí, ne odhalení.\n- Trojice „bonusy, opce i židli“ a „malou, lokální a stabilně rostoucí firmu“ jsou vtip a věcný výčet. Netvoří šablonu a čtenář je nepřehlédne jako vzorec.\n- „…nejde jen o to koupit funkci, ale také tým, a také … sdělit“ není prázdná figura. Obě části nesou vlastní obsah.\n- „Dochází k nerovnováze“, „důležité pro něj je“ a „samozřejmě“ jsou jednotlivé signály, ne shluk.\n- Řetěz „Jenže situace se nikdy neopakuje. Mohli jste koupit Google. Můžete za chvíli koupit Facebook.“ je hlas autora s konkrétními jmény.\n- „Nehráli…“ a závěrečné „berte nebo neberte“ jsou osobní tón autora, ne poučení ani shrnutí.\n- Titulek „Kdo nejede na vlně, je mimo (bonusy, opce i židli)“ je v blogu přijatelný.\n- Věty o „černém Petrovi“ a „kdo se bojí, nesmí investovat“ jsou ustálená rčení, ne tvrzení o výsledku.\n- Zkratka „MOC“ je záměrné zdůraznění, ne zkratka.\n- Žádná dlouhá pomlčka „—“, žádné chatbotí artefakty, vágní autority bez zdroje ani vymyšlená čísla. Chybí čísla a jména, ale text je osobní vyprávění a úvaha, takže to nevadí.\n\n**Nabídka oprav:** Text je čistý, takže zásah není nutný. Chcete, abych do textu zapsal tři úpravy P2 a případně i jiné vady, nebo ho necháme beze změny?\n\nSOUHRN: P0=0 P1=0 P2=3",
+     "cena": 0.1848228,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 3
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29100,
+      "cache_cteni": 133868,
+      "vstup_celkem": 162976,
+      "vystup": 5502,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 45,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je ve své podstatě lidský blog s výrazným hlasem autora. Našel jsem dva zřetelné tiky (inscenované otázky s odpovědí) a tři drobnosti. Shluk vzorců tu není, takže text jako celek šablonovitý není.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy se počítají jako samostatné odstavce.\n\nMěření skriptem: 1294 slov, žádné P0. Modální částice a otazníky jsou na úrovni lidských textů. Čísla (0,0 oproti 16,3 u lidí) a vlastní jména (13,9 oproti 42,4) jsou nízko. U osobního blogu o obecných mechanismech to ale ještě nemusí být vada.\n\n## Nálezy\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶8.4 | P1 | Výsledek? Obskurní firmička se prodala za desítky milionů dolarů | Výsledkem je, že se obskurní firmička prodala za desítky milionů dolarů | otázka s okamžitou odpovědí: inscenovaná pauza místo věty |\n| 2 | ¶10.1 | P2 | Toto je první funkce a první mechanismus, jaký nákupy a prodeje startupů v júesej plní. | (smazat) | text komentuje vlastní stavbu; shrnutí hned po odstavci, který to už řekl |\n| 3 | ¶14.4 | P2 | Dochází k nerovnováze: americké startupy mají finanční výhodu | Vzniká nerovnováha: americké startupy mají finanční výhodu | jmenný styl „dochází k“ schovává děj |\n| 4 | ¶15.2 | P1 | Kde je nevýhoda? Ve finanční spirále, kterou celý proces roztáčí. | Nevýhoda je ve finanční spirále, kterou celý proces roztáčí. | otázka s okamžitou odpovědí |\n| 5 | ¶17.2 | P2 | Mohou vyhrát. | Mohou vyhrát a peníze zhodnotit. | samostatná krátká věta pro dramatický důraz; „zhodnotit“ je převzato ze 3. věty, takže jde o pouhé sloučení |\n\nSeznam `[OVĚŘIT: …]` je prázdný. Tvrzení o tom, kam americký seed kapitál míří a že evropský startup americký nekoupil, jsou v tomto blogu autorův názor, ne předkládaný fakt s číslem.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶14.3 | před vykupování nemanici | před vykupováním nemanici | pád; slovo „nemanici“ je nejasné nebo překlep |\n| ¶13.4 | milionu dolarů či je totéž, jako | milionu dolarů je totéž, jako | zdvojené „či“, věta se ztrácí |\n| ¶8.5 | podobnou toolu | podobný tool | chybný rod |\n| ¶18.2 | pokud se vás pradědeček nejmenoval Rotschild | pokud se váš pradědeček nejmenoval Rothschild | chybné zájmeno a pravopis jména |\n| ¶14.3 | z části | zčásti | pravopis |\n\n## Ponechané (obhajitelné, bez závažnosti)\n\n- **Řetěz krátkých vět** v ¶12 („Jenže situace se nikdy neopakuje. Mohli jste koupit Google…“): Je to rétorická řeč blogera. Každá věta nese vlastní příklad.\n- **„nejde jen o to koupit funkci, ale také tým“** (¶6): Obě části mají konkrétní obsah, takže jde o výčet, ne o figuru.\n- **Trojice** („bonusy, opce i židli“ a další): Jsou vtip nebo skutečný výčet a nejsou ze zvyku.\n- **„Akcionáři zuří: jak jste to mohli propást?“:** Dvojtečka uvádí repliku. Odhalení to není.\n- **Titulek „Kdo nejede na vlně, je mimo (bonusy, opce i židli)“:** V blogu je upoutávkový nadpis v pořádku. Pravidlo o jmenných titulcích platí jen pro prezentace.\n- **Závěrečný odstavec a osobní historka** se Softbankem: Je konkrétní, s whisky Macallan, kašlem a Round B, a nic nepoučuje. „Já vím, že tomu rozumíte líp…“ je osobní věta autora, ne maxima. Totéž platí pro „kdo se bojí, nesmí investovat“.\n- **„Což byla škola života a škola bojem“, „A ano, na závěr tohoto…“ a „Což je něco, o čem se obecně ví“:** Jsou to autorovy obraty a hodnocení, ne vágní autorita.\n- **Slova z úrovní 2 a 3** (nástroje, prostředí, proces, rostoucí…) jsou pod prahy a nejsou nález. „Samozřejmě“ je jednou, bez vlivu.\n- **Zkratka „MOC“** (¶8.8) je záměrné zvýraznění, ne zkratka.\n\nChcete, abych opravy zapsal do souboru `vstup.txt`, nebo do kopie vedle něj? Můžu použít všechny nálezy, jen P0 a P1 (č. 1 a 4), nebo vybraná čísla. Jiné vady zapíšu jen na výslovné přání.\n\nSOUHRN: P0=0 P1=2 P2=3",
+     "cena": 0.1921944,
+     "souhrn": {
+      "P0": 0,
+      "P1": 2,
+      "P2": 3
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=2"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 29098,
+      "cache_cteni": 133864,
+      "vstup_celkem": 162970,
+      "vystup": 6240,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "46": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 46,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Je to věcná zpráva s čísly, daty, jmény a citací a žádný vzorec AI v něm nezůstává jako vada. P = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. P0=0, P1=0, P2=0.\n\nSkript (profil blog) ohlásil jeden nález P1, jeden P2 a devět slabých signálů. Po posouzení žádný z nich nezůstal jako vada.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶ „Nová podoba iHNED.cz“, 3. věta | Pro mobilní aplikace – jak té pro iOS, tak multiplatformní HNapp.cz – by se zatím nic měnit nemělo. | Pro mobilní aplikace – jak pro tu pro iOS, tak pro multiplatformní HNapp.cz – by se zatím nic měnit nemělo. | Vložená část neodpovídá pádem: „aplikace“ je v 4. pádu, „té“ je 3. pád. |\n\n**Ponechané (bez závažnosti)**\n- **Tři pomlčky „–“ (skript: P1, limit 2):** jsou česká krátká pomlčka s mezerami. Dvě tvoří jednu vsuvku a třetí stojí před upřesněním „už v 21:30“. Žádná z nich není vata ani anglická „—“, takže je nechávám.\n- **„Důležité podle něj je“ (skript: P2, přechod):** je to parafráze Piskáčkova výroku a nepůsobí jako šablonovitý přechod.\n- **„Výzva“ (2×):** jednou jde o doslovnou výzvu k zakoupení předplatného a podruhé o titulek tohoto prvku na stránce. Obojí je věcné užití.\n- **„Kvalitní“ a „přístup“:** „Kvalitní obsah“ je z citovaného hesla a „přístup“ se používá doslova (přístup k obsahu), obojí pod prahem.\n- **„určitou dobu“:** je součást citace.\n- **Tři věty podobné délky (16, 18, 17 slov):** je to zpravodajský výklad bez inscenovaného rytmu.\n- **Pointa „A zdá se, že včera bylo pozdě“ a ukončení výrokem zahraničních médií:** vychází z konkrétního údaje z debat, není to aforismus ani shrnutí.\n- **Zdroj citací:** „podle vyjádření svých představitelů“ a „prý všichni říkali“ jsou pojmenované zdroje v kontextu (Economia, Piskáček), takže to není vágní autorita.\n\nVšechny opravy jsou jen nabídka, text jsem nepřepisoval. Mám opravit pád v jediné vadě z tabulky přímo v souboru vstup.txt, nebo do kopie vedle něj?\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.139595,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25896,
+      "cache_cteni": 129050,
+      "vstup_celkem": 154954,
+      "vystup": 2309,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 46,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý a nemá P0, P1 ani P2. Má věcnou stavbu zpravodajského článku s konkrétními údaji a citací. Žádný z blogových vzorců (kontrastní obraty, trojice, pointy, šablonovitý úvod a závěr) v něm neshledávám.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost.\n\nSkript našel jedno P1 (pomlčky) a jedno P2 (přechod). Po posouzení nic z toho nezůstává jako vada. Údaje ve článku (29. září, 299 Kč, 200 Kč, 5 a 10 článků, 21:30, archiv od roku 1996, 1. listopadu, jméno Piskáček) jsou konkrétní. Ukazatel čísel vychází nad lidským průměrem. Poměr jmen je nízký, ale u zpravodajského textu o jedné firmě to nevadí.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶5.2 a ¶5.3 | Zároveň se spuštěním paywallu… Vydavatelství zároveň přejde… | Vydavatelství přejde… (druhé „zároveň“ vypustit) | opakované slovo v těsném sledu |\n\n## Ponechané (obhajitelné, bez závažnosti)\n\n- **Pomlčky:** skript hlásil 3 pomlčky při limitu 2. Jsou to správné české „–“ s mezerami. Dvě tvoří jednu vsuvku („Pro mobilní aplikace – jak… HNapp.cz – by…“), třetí uvozuje upřesnění času („– už v 21:30“). Je to drobnost P2 ve výčtu bez shluku, takže ji nepočítám.\n- **„Důležité podle něj je, aby…“:** skript to označil jako přechod. Je to nepřímá řeč s přiřazeným autorem, ne vata.\n- **„A zdá se, že včera bylo pozdě.“:** je to autorův komentář, který navazuje na citované doporučení zahraničních médií („čím později, tím těžší“). Vzorec aforistické pointy to není. Text tím nekončí, pokračuje faktem.\n- **„Metered paywall… se v posledních letech ve světě prosazuje jako nejpoužívanější varianta“:** obecné tvrzení bez zdroje. U zpravodajského textu s odbornou poznámkou je přijatelné a bez zdroje v textu nevidím, co by šlo doplnit. Případně by šlo ověřit zdroj tohoto tvrzení.\n- **„všichni říkali“ (zahraniční média):** je připsáno vydavatelství („prý“), jde o převyprávěný hlas firmy, ne o vágní autoritu.\n- **„Nemáme cíl, že bychom třeba chtěli…“, „určitou dobu“:** je to citace mluveného projevu, tu nepřepisuji.\n- **Slova z úrovní 2 a 3 („výzva“, „přístup“, „ideálně“, „kvalitní“):** jsou pod prahy a mají doslovný nebo věcný význam. „Výzva“ je pojmenování prvku paywallu.\n- **Rytmus:** tři věty podobné délky za sebou jsou v běžném rozmezí.\n\nNabídka oprav: jedinou drobnost (opakované „zároveň“) mohu upravit na přání. Text je v souboru `vstup.txt`, ale kvůli jedné jiné vadě ho měnit nemusíte.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.14338679999999998,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25816,
+      "cache_cteni": 128968,
+      "vstup_celkem": 154792,
+      "vystup": 2721,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 46,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý, bez P0, P1 i P2. Je to věcná zpráva s čísly, daty, cenami a jmény, kterou psal člověk. Žádný vzorec nedosáhl prahu, kdy by šlo o vadu.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost.\n\nSkript `metriky.py` hlásil jeden nález P1, jeden P2 a devět slabých signálů. Po posouzení žádný z nich vadou není.\n\n**Ponechané (bez závažnosti)**\n- **Pomlčky (ř. 11):** skript hlásí 3 pomlčky na 438 slov při limitu 2. Správná česká „–“ tvoří vloženou vsuvku „jak té pro iOS, tak multiplatformní HNapp.cz“ a oddělení „už v 21:30 večer“. Obě plní skutečnou funkci a nejde o AI rozpočet. Dlouhá pomlčka „—“ v textu není.\n- **„Důležité podle něj je, aby…“ (ř. 17):** skript to označil za šablonovitý přechod. Je to nepřímá řeč ředitele Piskáčka, tedy obsah a ne vata. Je to jediný výskyt.\n- **„A zdá se, že včera bylo pozdě.“:** je to autorův komentář, tedy novinářský hlas. Nevysvětluje ani nepovyšuje na maximu a navazuje na konkrétní doklad: zahraniční vydavatelé radí „čím později začnete, tím těžší to bude“. Ponechávám.\n- **Slovník z úrovní 2 a 3 („výzva“, „přístup“, „ideálně“, „kvalitní“):** všude pod prahem. Slova jsou použita doslovně: výzva k zaplacení je prvek rozhraní a „přístup“ je přístup do archivu. „Kvalitní obsah“ je navíc motto Economie v uvozovkách.\n- **„určitou dobu“ (ř. 17):** je to součást citátu ředitele.\n- **Tři věty podobné délky (16, 18 a 17 slov):** v souvislém zpravodajském textu je to nevinné.\n- **Zdroje:** údaje jsou připsané konkrétním subjektům (Economia, ředitel redakcí Piskáček, zástupci zahraničních médií). Vágní autorita to není.\n- **Postoj a konkrétnost:** částice a čísla jsou nad lidským průměrem. Jmen je méně než průměr (20,5 proti 42,4 na 1000 slov), ale text jich nese dost: iHNED.cz, HNapp.cz, Economia, Piskáček.\n\n**Jiné vady (nejsou znakem AI):** žádné jsem nenašel.\n\n**[OVĚŘIT]:** nic. Poznámka mimo audit: „včera bylo pozdě“ je časově relativní. Text byl psán k 29. září a dnes čtenář neví, kdy bylo „včera“.\n\nNabídku oprav nedávám, protože není co opravovat.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1400466,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25894,
+      "cache_cteni": 129046,
+      "vstup_celkem": 154948,
+      "vystup": 2355,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "47": {
+   "proslo": true,
+   "proslych": 2,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "P0=0 P1=1 (1/3)",
+   "behy": [
+    {
+     "pripad": 47,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt (úplný audit, profil dokumentace):** text je v zásadě lidský a věcný, má čísla, jména a odkazy na zdroje. Zůstává jeden kalk (P1) a tři drobné stopy reklamního nebo prázdného jazyka (P2). Žádný P0.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶3.2 | P1 | Mnoho konkurenčních požadavků, to je oblast, kde Node.js vyniká | Mnoho souběžných požadavků, to je oblast, kde Node.js vyniká | kalk z angl. „concurrent“: „konkurenční“ znamená jiné, čtenář zakopne |\n| 2 | ¶1.3 | P2 | je možná až ohromující výkon v paralelních I/O operacích | je výkon v paralelních I/O operacích | reklamní přívlastek bez čísla, v dokumentaci se nehodí |\n| 3 | ¶2.5 | P2 | je zrychlení proti alternativním řešením až dechberoucí | je zrychlení proti alternativním řešením výrazné `[OVĚŘIT: o kolik oproti čemu]` | reklamní superlativ bez čísla; číselné příklady přicházejí až v dalších odstavcích |\n| 4 | ¶9.1–9.2 | P2 | I tak se jedná o rozumnou možnost, kterou rozhodně stojí rozebrat. Z ovládání si může vzít příklad kdejaký podobný nástroj. | (smazat, nebo říct konkrétně, čím je ovládání vzorové) | vata: hodnocení bez obsahu, opisné „jedná se o“ |\n\n**Seznam `[OVĚŘIT]`:**\n- Číslo 3: o kolik je Node.js rychlejší a oproti jakému řešení.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| úvod k hello_world.js | nastartuje HTTP serveru | nastartuje HTTP server | chybný pád |\n| úvod k hello_world.js | Pokud jsme s výsledkem spokojeni, můžete zkusit forever | Pokud jste s výsledkem spokojeni, můžete zkusit forever | střídání „my“ a „vy“ |\n| více míst | Nodejs / Node.js | Node.js | nejednotný zápis názvu |\n| Shrnutí | ať už virtuálním či fyzickém není | ať už virtuálním, či fyzickém, není | chybějící čárky |\n| úvod k hello_world.js | adrese 127.0.0.1 a na portu 8080 | srovnat s portem 8000 z ¶2 | nesoulad čísel (v ¶2 jde o obecný popis, jinde o konkrétní příklad) |\n\n**Ponechané (obhajitelné, bez závažnosti):**\n- „Důležité je…“ a titulek „Shrnutí“ označil skript, ale v dokumentaci jsou běžné.\n- „Určitě“ v pokynu k instalaci npm je skutečný pokyn, ne chatbotí zdvořilost. „Určitě“ v závěru je jen běžné slovo.\n- „neznamená, že budete ve smyčce čekat…, ale importujete http modul“ vypadá jako kontrastní obrat, ale popisuje skutečný technický rozdíl.\n- Výčty „Apache, Nginx nebo jiný“ a „Python, Ruby nebo třeba Perl“ jsou skutečné výčty jmen, ne trojice ze zvyku.\n- „vesměs kladné“ zkušenosti jsou vzápětí doložené jmény (LinkedIn, eBay), čísly a odkazy.\n- Slova ze seznamů úrovně 2 a 3 (komunita, oblast, prostředí, nástroj) jsou pod prahem a použitá věcně.\n- Postoj a konkrétnost jsou v normě. Modální částice jsou lehce nad lidským průměrem, vlastní jména nad ním, čísla mírně pod ním.\n\nChcete, abych nálezy opravil v souboru `vstup.txt`, buď na místě, nebo do kopie? Rozsah může být všechny nálezy, jen P1, nebo vybraná čísla. Jiné vady opravím jen na vaše výslovné přání.\n\nSOUHRN: P0=0 P1=1 P2=3",
+     "cena": 0.1778728,
+     "souhrn": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 3
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=1"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28230,
+      "cache_cteni": 132868,
+      "vstup_celkem": 161106,
+      "vystup": 5165,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 47,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je z velké části čistý a zní jako od člověka. V úplném auditu zbývají jen dvě drobnosti P2. Profil je dokumentace, tedy technický návod ve formě článku. Skript našel 2 nálezy P2 a 18 slabých signálů.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy a bloky kódu se počítají jako samostatné odstavce.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶2.3 | P2 | …je zrychlení proti alternativním řešením až dechberoucí. | …je zrychlení proti alternativním řešením `[OVĚŘIT: kolikanásobné, u jakého nasazení]`. | Reklamní hodnocení bez čísla. Podobně „možná až ohromující výkon“ v ¶1.1. V dokumentaci je lepší uvést údaj; konkrétní čísla přitom hned následují u LinkedIn a eBay. |\n| 2 | ¶13.1 | P2 | I tak se jedná o rozumnou možnost, kterou rozhodně stojí rozebrat. | (smazat, nebo: Forever se hodí, když stačí jednoduchý restart po pádu.) | Výplňová věta s opisem „se jedná o“ a zesilovačem „rozhodně“. Nic nesděluje a následující věta „Z ovládání si může vzít příklad kdejaký podobný nástroj“ je také vágní. |\n\n**Seznam `[OVĚŘIT]`:**\n- Řádek 1: počet nebo násobek zrychlení, pokud ho autor zná. Nález je jen doporučení; v textu se konkrétní údaje u LinkedIn a eBay už nacházejí.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶14.1 | „nastartuje HTTP serveru“ | „nastartuje HTTP server“ | Chybný pád. |\n| ¶15.1 | „Pokud jsme s výsledkem spokojeni, můžete zkusit forever.“ | „Pokud jste s výsledkem spokojeni, můžete zkusit forever.“ | Střídá se „my“ a „vy“. |\n| ¶1.2 | „importujete http modul, řeknete mu, že má poslouchat na … portu 8000“ | sjednotit port 8000 s 8080 v příkladu | Nesoulad portů mezi úvodem a příkladem. |\n| ¶10.2 | „Nodejs“ | „Node.js“ | Nejednotný zápis. |\n| ¶3.2 | „15 serverech a 15 virtuálních serverech na každém z nich“ | ověřit podle zdroje | Možná nesrovnalost v počtech. |\n\n**Ponechané (obhajitelné)**\n- „Důležité je, co vám může projekt Node.js nabídnout“ (řádek 1): jediný přechod, bez shluku.\n- Titulek „Shrnutí“: v dokumentaci a v článcích je to běžný věcný titulek.\n- „Mnoho konkurenčních požadavků, to je oblast, kde Node.js vyniká“: následují konkrétní čísla LinkedIn a mechanismus.\n- Kontrast „neznamená, že budete ve smyčce čekat, ale importujete http modul“: popisuje skutečný mechanismus, ne figuru.\n- „Apache, Nginx nebo jiný“, „Python, Ruby nebo třeba Perl“: výčty vlastních jmen, ne trojice ze zvyku.\n- „Určitě během instalace ještě přidejte…“: skutečný pokyn, ne chatbotí artefakt.\n- Slova úrovně 3 (prostředí, nástroj, různý): pod prahy a v technickém významu.\n- Zdroje jsou popsány jménem (venturebeat.com, ebaytechblog.com), takže vágní autorita to není. Odkazy samotné v textu nevidím.\n- Autorský hlas („nebudu rozebírat“, „jsme psali“) je z původního článku a patří mu.\n- V textu chybí bloky kódu a příkazů (po „Parametr -g…“ a „Pro Nginx… takto:“). Pravděpodobně se ztratily při vkládání.\n\nChcete, abych opravil jen nálezy (#1, #2), nebo i jiné vady? Napište, kam zapisovat; teď text soubor nemění.\n\nSOUHRN: P0=0 P1=0 P2=2",
+     "cena": 0.158525,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 2
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28294,
+      "cache_cteni": 132930,
+      "vstup_celkem": 161232,
+      "vystup": 3204,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 47,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je v podstatě čistý. Žádné P0 ani P1, jen tři drobnosti P2. Profil je dokumentace. Podle tónu a technických odkazů jde o lidský článek z doby kolem roku 2012. Kombinace vzorců tu není.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶2.5 = 2. odstavec, 5. věta (nadpisy se počítají jako samostatné odstavce).\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.2, ¶2.6 | P2 | …možná až ohromující výkon v paralelních I/O operacích. … je zrychlení proti alternativním řešením až dechberoucí. | …výkon v paralelních I/O operacích. … je zrychlení proti alternativním řešením znatelné. `[OVĚŘIT: o kolik, např. srovnání LinkedIn a eBay]` | Reklamní zesilovače („ohromující“, „dechberoucí“) v dokumentaci. Konkrétní čísla přicházejí hned potom, takže zesilovače jen předbíhají fakta. |\n| 2 | ¶2.5 | P2 | …jsou jejich zkušenosti vesměs kladné. | …jsou jejich zkušenosti kladné, například u LinkedIn a eBay. | Zobecnění o „společnostech“ bez čísla a jména. Příklady následují hned v dalších odstavcích, stačí na ně odkázat. |\n| 3 | ¶9.1–2 | P2 | I tak se jedná o rozumnou možnost, kterou rozhodně stojí rozebrat. Z ovládání si může vzít příklad kdejaký podobný nástroj. | Forever je rozumná možnost, kterou stojí rozebrat. | Opis „jedná se“ a nic neříkající „rozhodně“. Druhá věta je neověřitelná vata bez informace. |\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶2.3 vs. ¶11 | …poslouchat na localhostu a portu 8000 … na portu 8080 | sjednotit port, nebo vysvětlit rozdíl | Věcná nesrovnalost: dva různé porty u příkladů, které spolu souvisejí. |\n| ¶11.1 | nastartuje se HTTP serveru | nastartuje se HTTP server | Chybný pád. |\n| ¶10 | Pokud jsme s výsledkem spokojeni, můžete zkusit forever | …jste spokojeni… | Přechod z 1. os. mn. č. na 2. osobu. |\n| celý text | Node.js / Nodejs, nodejitsu | Node.js, Nodejitsu | Nejednotný pravopis názvů. |\n\n**Ponechané (obhajitelné)**\n- „Důležité je…“ (¶1.3) je jediný přechod a navazuje na kontrast s předchozí větou, který je konkrétní. Není to figura.\n- Titulek „Shrnutí“ je v dokumentaci běžný. Přidat konkrétnější název by šlo, ale vadou to není.\n- „Určitě během instalace přidejte npm“ je věcný pokyn, ne chatbotí frázi.\n- Výčty „Apache, Nginx nebo jiný“ a „Python, Ruby nebo Perl“ jsou skutečné výčty jmen, ne trojice ze zvyku.\n- Slova ze seznamů (prostředí, nástroj, umožňuje, různými) jsou pod prahem a jde o doslovné technické užití.\n- Čísla u LinkedIn a eBay (4 virtuální servery, 120 000 spojení, 2 kB) a zdroje odkazem jsou konkrétní. Skript měří čísla pod lidským průměrem, ale jmen má text nadprůměr.\n\nJiné vady jsem do počtů nezapočítal.\n\nChcete, abych opravy zapsal do souboru vstup.txt, nebo do kopie vedle něj? Můžu zapsat všechny nálezy, nebo jen vybraná čísla.\n\nSOUHRN: P0=0 P1=0 P2=3",
+     "cena": 0.1641244,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 3
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28228,
+      "cache_cteni": 132864,
+      "vstup_celkem": 161100,
+      "vystup": 3791,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "51": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 51,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý, P0=0, P1=0, P2=0. Je psaný konkrétně, z vlastní zkušenosti, s pojmenovanými lidmi, místy a situací. Hlas je hovorový a nerovnoměrný (Amík, partaj, „no to samozřejmě dávám“), což je lidský rys. Skript hlásí jen čtyři slabé signály a po posouzení se žádný nepotvrdil.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.2 | národům, žijícím šťastně bez něj | národům žijícím šťastně bez něj | zbytečná čárka před přívlastkovým participiem |\n| ¶3.1 | mluvíme, jako někdo ze Západu | mluvíme jako někdo ze Západu | čárka před „jako“ ve srovnání, které není věta |\n| ¶4.1 | dráty, zvanými železná opona | dráty zvanými železná opona | zbytečná čárka před přívlastkovým participiem |\n\n**Ponechané (obhajitelné)**\n- **¶1.3 „znělo to autenticky“:** slovo ze seznamu je tu jedno, pod prahem, a je to autorův komentář k reálné scéně.\n- **¶3.2 „v konečném důsledku“:** je to citace postoje Evropanů, kterou autor záměrně paroduje (alibistická pozice). Není to jeho vata.\n- **¶5.1 a ¶6.3 „samozřejmě“:** je v nich ironie nebo citovaná odpověď Asiatů a Yena, ne chatbotí zdvořilost.\n- **Výčet „říkat, co chceš, chodit, kam chceš, věřit, v co chceš, volit…“:** jsou to čtyři skutečné svobody a anaforický rytmus je tu záměr.\n- **Závěr ¶7 „Západ je vlastně takový virus…“ a „Kéž je ten dobrý virus ochraňuje.“:** metafora vychází z dvou konkrétních scén (Yen ze Singapuru, studium v Americe) a je to autorův vlastní úsudek, ne obecné poučení. Poslední věta je osobní přání, tedy autorův hlas. Kdyby sis chtěl pohrát, ostřejší by byl konec na „…ani nahlédnutí do pasu.“, ale vada to není.\n- **Kontrast „Západ je virus, který nakazí bez nahlížení do pasu“:** je to jedna metafora, ne figura „není X, ale Y“.\n- **Chybějící čísla:** text je vyprávění a nic nepředkládá jako ověřitelný fakt, takže `[OVĚŘIT]` se nedává.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1364,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25210,
+      "cache_cteni": 128540,
+      "vstup_celkem": 153758,
+      "vystup": 2269,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 51,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Jde o autorskou anekdotu s konkrétní scénou, jmény a vlastním hlasem. Nenašel jsem žádný vzorec AI, který by po posouzení zůstal vadou.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. Počty: P0 = 0, P1 = 0, P2 = 0.\n\nSkript `metriky.py` hlásí jen 4 slabé signály bez závažnosti. Čtení celého textu je ještě vyřadilo (viz Ponechané).\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶3.1 | …že mluvíme, jako někdo ze Západu… | …že mluvíme jako někdo ze Západu… | čárka před „jako“ ve srovnání bez slovesa |\n\n## Ponechané\n\n- **„autenticky“ (¶1.4):** jedno slovo ze seznamu pod prahem, navíc ironický komentář k situaci v televizi, ne reklamní nánosy.\n- **„v konečném důsledku“ (¶3.3):** jde o parafrázi alibistického postoje Evropanů. Je to záměrná charakteristika, ne autorova vata.\n- **„samozřejmě“ (¶4.4, ¶6.4):** v prvním případě je to věcný oblouk vyprávění („byli samozřejmě Západ“). Ve druhém je v reportované odpovědi Yena („no to samozřejmě dávám“). Je to přímá řeč, ne chatbotí zdvořilost.\n- **Výčet „říkat, co chceš, chodit, kam chceš, věřit, v co chceš a volit, kterou chceš“ (¶6.2):** má čtyři skutečné části, není to zvyková trojice. Opakování stavby je tu záměr a podtrhuje ho mluvený tón.\n- **Závěr („Západ je vlastně takový virus… Kéž je ten dobrý virus ochraňuje.“):** „došlo mi“ následuje po konkrétní scéně s Yenem ze Singapuru a autor říká, co nového pochopil. Metafora viru je ironická odpověď na Yenovu větu, ne zobecněná maxima. Poslední věta je osobní přání, které nic neshrnuje. Je to hlas autora.\n- **Zdroje a čísla:** text je vzpomínka s konkrétní událostí (konference OSN, dvacet lidí, Yen), takže chybějící čísla nejsou vada. Žádné `[OVĚŘIT]` není potřeba.\n- **Rytmus a postoj:** variabilní délka vět, mluvené obraty („partaj“, „Amík“), částice a otázky. To jsou lidské zvyky a nic z toho se nemá měnit.\n\nChcete opravit i tu jednu čárku v textu? Když ano, řekněte, jestli v souboru `vstup.txt`, nebo do kopie.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.135807,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25136,
+      "cache_cteni": 128470,
+      "vstup_celkem": 153614,
+      "vystup": 2240,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 51,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Je to osobní blogová anekdota s konkrétní scénou, jmény a hlasem autora. Skript hlásí jen čtyři slabé signály a žádný z nich po posouzení vadou není.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. Pozice ¶3.2 = 3. odstavec, 2. věta.\n\n**P0 = 0, P1 = 0, P2 = 0**\n\n**Skript:** 364 slov, 25 vět, rytmus nerovnoměrný (sd 6,7, cv 0,46). Částice a otázky jsou nad lidskou normou, což je znak živého hlasu. Čísla chybí, ale text je anekdota o debatě a žádná tvrzení o výsledcích nepředkládá.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶3.1 | …že mluvíme, jako někdo ze Západu, a není divu… | …že mluvíme jako někdo ze Západu, a není divu… | čárka před „jako“ ve srovnání je zbytečná |\n\n**Ponechané (obhajitelné)**\n- „v konečném důsledku“ (¶3.1): ironická parafráze alibistického postoje Evropanů, ne rituální závěr. Stejně tak „ctihodné OSN“ a „nepřesný vzorek globálního světa“, které jsou autorův sarkasmus.\n- „autenticky“ (¶1.3): jedno slovo ze seznamu pod prahem, navíc ve významu, který text sám ironizuje.\n- „samozřejmě“ (¶4.1 a ¶6.1): v prvním případě jde o ironii („byli samozřejmě Západ“), v druhém o přirozenou odpověď Yena v přímé řeči.\n- „V tu chvíli mi to došlo“ (¶7.1): následuje po skutečné scéně s konkrétním člověkem (Yen ze Singapuru) a říká, co autor nově pochopil.\n- Virová metafora (¶7.1): je to pointa, ale vychází z Yenova argumentu „studoval jsem v Americe, tedy jsem Západ“. Je to autorova ironická reakce a nepoučuje ani neshrnuje.\n- Závěrečné přání „Kéž je ten dobrý virus ochraňuje“ (¶7.2): osobní věta autora, která text nevysvětluje ani nepovyšuje na maximu.\n- Trojice a čtveřice „říkat, co chceš, chodit, kam chceš, věřit, v co chceš, volit…“ (¶6.1): je to záměrná anafora v přímé řeči s konkrétními právy, ne trojice ze zvyku.\n- Kontrastní obraty typu „nemá se vnucovat“ nebo „to nic neznamená, protože…“ jen reprodukují argumenty protistrany. Nejde o figuru.\n- Přímá řeč bez uvozovek („Yene, ptám se, řekni mi…“): stylizace vyprávění, ne vada.\n- Zdroj výroku kritika v televizi je určen situací (Hongkong, protesty), takže vágní autoritou není.\n\nNabídka oprav: pokud chcete, opravím jedinou drobnou čárku, a to v textu, nebo v kopii souboru vstup.txt.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1386268,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25214,
+      "cache_cteni": 128548,
+      "vstup_celkem": 153770,
+      "vystup": 2490,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "52": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 52,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Nenašel jsem žádný vzorec AI, který by po posouzení zůstal jako vada. Je konkrétní: datum, jméno fotografa, ulice, model foťáku, 84 snímků, minuty a procenta. Je psaný s vlastním hlasem a drobnými lidskými zvláštnostmi (\"přiutopení\", \"krahujčí samičky\", poslední věta o kroužku).\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n**Nálezy:** žádné.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.1 | ( Accipiter nisus ), ( Falco tinnunculus ) | (*Accipiter nisus*), (*Falco tinnunculus*) | Mezery uvnitř závorek. Pravděpodobně zbyly po kurzívě při převodu sazby. |\n| ¶1.1–1.3 | …jsou… nejrozšířenější dravci… Specializují se na lov ptáků | ověřit: poštolka loví hlavně hlodavce a hmyz | Věcná nesrovnalost. Další text se týká už jen krahujce a tvrzení o lovu ptáků platí hlavně pro něj. |\n| ¶2.8 | Jisté ovšem je, a to díky zvyšující se toleranci krahujců… | Jisté ovšem je, že… (vložené „a to díky…“ přesunout nebo oddělit) | Těžkopádné vložení přerušuje větu. |\n\n**Ponechané (obhajitelné, bez závažnosti)**\n- **„Jisté ovšem je…“ (skript: chatbot):** je to autorův závěr z popsaného případu a běžný obrat, ne chatbotí artefakt. Tvrzení o „zvyšující se toleranci krahujců“ a o pomoci s přemnoženými holuby je autorův úsudek. Zdroj u něj nevidím. Kdyby šlo o fakt, patřil by k němu odkaz, ale jde o popularizační popisek.\n- **„Bylo… 22 % kvadrátů“, „asi 200 párů“:** konkrétní čísla, ne vágní autorita.\n- **Trojice „vrabce, robustnější a silnější“:** není trojice. Jsou to dvě protilehlé skupiny (samci a samice).\n- **Slova úrovně 3 („prostředí“, „důležité“, „úspěšným“), zkratka EOS a téměř stejná délka vět:** pod prahem nebo obsah. EOS je název modelu foťáku a čtenáři, kteří si model najdou, ji znají.\n- **Jediné P2 ze skriptu (jednotvárný rytmus, cv 0,23):** hranice prahu a text přitom střídá věty různé délky. Je to drobnost, ne vada.\n\nNabídka oprav: chcete, abych drobné vady (mezery v závorkách, vložení v ¶2.8) zapsal do vstup.txt, nebo do kopie vedle originálu?\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.13540739999999998,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25236,
+      "cache_cteni": 127974,
+      "vstup_celkem": 153218,
+      "vystup": 2165,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 52,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je čistý. Nenašel jsem žádný P0, žádný P1 a žádný P2, který by po posouzení zůstal jako vada. Je konkrétní: datum, místo, jméno fotografa, typ foťáku, minuty, počet snímků. Má nerovnoměrný rytmus, autorský hlas a poctivé „těžko rozhodnout“. Nic z toho není šablona.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost\n\nSkript našel 1 P2 a 7 slabých signálů. Po posouzení žádný z nich nezůstává jako vada.\n\n**Ponechané (bez závažnosti):**\n- **Rytmus** (skript, P2, cv 0,23): je jen těsně pod prahem a jde o popis děje s různými souvětími. Nic nepřebíjí. Čtyři věty po 16–19 slovech v řadě jsou věcné vyprávění, ne šablona.\n- **„vrabce, robustnější a silnější“:** není to trojice ze zvyku. Jde o dvě různé věci (samci a samice) a „robustnější a silnější“ je dvojice u samic.\n- **„Jisté ovšem je, a to díky zvyšující se toleranci krahujců…, že nám mohou krahujčí samice pomoci likvidovat přemnožené městské holuby“:** je to autorův názor a závěr z popsaného lovu, ne tvrzení o výsledku. Slova „jisté je“ jsou přehnaně jistá, ale to je jen drobnost. Kdyby šlo o tvrzení k ověření, jde o „zvyšující se toleranci“. Zdroj tu nevidím (text mohl přijít bez odkazů), takže ho neoznačuji.\n- **Statistiky** („22 % kvadrátů“, „asi 200 párů“): jsou konkrétní a s „odhaduje se“ kalibrované. Zdroj nevidím, ale jde o vágní autoritu jen formálně. Stačilo by doplnit odkaz na atlas hnízdního rozšíření, pokud ho text má jinde.\n- **Úroveň 3 slov** („prostředí“, „důležité“, „úspěšným“) jsou pod prahem a v odborném popisu přirozená.\n- **„EOS“** je název modelu foťáku (Canon EOS 550D), ne zkratka k rozepsání.\n- **„Jisté“** z chatbotího seznamu je tady věcné použití, ne frázi „Jistě, rád pomohu“.\n\n**Jiné vady (nejsou znakem AI):**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.1 | Krahujec obecný ( Accipiter nisus ) a poštolka obecná ( Falco tinnunculus ) | Krahujec obecný (Accipiter nisus) a poštolka obecná (Falco tinnunculus) | mezery uvnitř závorek, pravděpodobně zbytek po sazbě (kurzíva); stejně u „kosi černí ( Turdus merula )“ |\n| ¶1.1–1.4 | poštolka obecná … hnízdí asi 200 párů na jehličnatých stromech … Specializují se na lov ptáků | upřesnit, zda se čísla a lov týkají obou druhů, nebo jen krahujce | úvod jmenuje dva druhy, ale zbytek textu je jen o krahujci; poštolka živí hlavně hlodavci a hnízdí i v budovách, takže věty o ptačí kořisti a jehličnanech platí pro krahujce |\n| ¶2.5 | Těžko rozhodnout, zda | Těžko rozhodnout, zda… (beze změny, jen ověřit „je“) | chybí sloveso „je“; v redakčním textu běžná zkratka, ale jde o hovorový tvar |\n\nNabídka oprav: jiné vady zapisuju do souboru jen na výslovné přání. Chcete je opravit v `vstup.txt`, nebo do kopie?\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.138043,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25174,
+      "cache_cteni": 127910,
+      "vstup_celkem": 153092,
+      "vystup": 2454,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 52,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt: text je čistý (P0=0, P1=0, P2=0).** Je to věcný popisek k fotografiím s konkrétními čísly, daty, místy a jmény. Nenašel jsem v něm šablonový úvod ani závěr, aforistickou pointu, kontrastní obraty, přívěsky s „což“ ani nafouknutý slovník.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.1 | Krahujec obecný ( Accipiter nisus ) a poštolka obecná ( Falco tinnunculus ) | Krahujec obecný (*Accipiter nisus*) a poštolka obecná (*Falco tinnunculus*) | Mezery uvnitř závorek, nejspíš zbytek po kurzivě při převodu. |\n| ¶1.4 | Specializují se na lov ptáků | upřesnit, že to platí hlavně pro krahujce | Poštolka loví převážně drobné savce a hmyz. Věta ji ale zahrnuje, stejně jako věta o hnízdění na jehličnatých stromech. Zkontrolovat proti zdroji. |\n| ¶2.5 | Prvních 6–7 minut … V následujících 6 minutách | sladit s „čtvrthodinou“ v ¶2.1 | Součet je zhruba 13 minut, ne čtvrthodina. Je to drobnost a stačí „zhruba“. |\n\n## Ponechané\n\n- **„Jisté ovšem je…“ (¶2.8):** skript to označil jako chatbotí frázi. Je to ale autorův závěr z popsané události a hlas autora, ne šablona.\n- **Tvrzení o „zvyšující se toleranci krahujců“:** u něj není zdroj. Je to ale odborné pozorování autora z oboru a jde o jeho úsudek, ne o vymyšlený fakt. Pokud by text šel do tisku, doplnil bych odkaz.\n- **Trojice „vrabce, robustnější a silnější“:** nejde o trojici ze zvyku, jsou to dvě různé věci (samec a samice).\n- **Statistika „22 % kvadrátů“ a „200 párů“:** jsou to konkrétní čísla s jasným předmětem, zdroj nechybí v míře, která by byla nález.\n- **Rytmus (variační koeficient 0.23):** hodnota je těsně pod prahem a samotná signálem není. Věty se střídají podle obsahu.\n- **Zkratka „EOS“:** je to název fotoaparátu Canon EOS 550D, ne zkratka k rozepsání.\n- **Částice a otázky:** chybí, ale u popisku k fotografiím je to registr, ne vada.\n\nŽádné opravy nabízet nemusím. Jiné vady zapíšu do textu jen na vaše přání.\n\nSOUHRN: P0=0 P1=0 P2=0",
+     "cena": 0.1339498,
+     "souhrn": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 25178,
+      "cache_cteni": 127918,
+      "vstup_celkem": 153104,
+      "vystup": 2043,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "54": {
+   "proslo": false,
+   "proslych": 0,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "P0=0 P1=1 (3/3)",
+   "behy": [
+    {
+     "pripad": 54,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je z velké části autorský a čistý. Skript hlásil 4× P1 a 3× P2, ale po posouzení v kontextu zůstává jeden nález P1 a jeden P2. Žádný P0. Většinu skriptem označených míst jsem ponechal jako obhajitelná, viz níže. Profil „dokumentace“ jsem použil podle zadání. Text je ale blogový článek v osobním hlase, takže jsem hlas autora neposuzoval jako vadu.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. Pozice jsou ve tvaru „oddíl ¶odstavec.věta“, počítané od nadpisu oddílu.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | Grunt.js ¶1.7 | P1 | …je zdaleka nejrozšířenější, a většina velkých hráčů na něj přešla. | …je zdaleka nejrozšířenější, a na něj přešly [OVĚŘIT: které velké projekty nebo firmy, případně počet stažení]. | vágní tvrzení bez jména a čísla: „velcí hráči“ jsou neurčitá autorita |\n| 2 | Component ¶2.4 | P2 | Component je tady, a nikdo nic lepšího hned tak nevymyslí. | Component je tady. [OVĚŘIT: čím konkrétně je lepší než Jam.js a Volo.js] | nepodložený absolutní výrok v přesvědčovacím textu. Je to pointa, která jen zesiluje už řečené. |\n\n**Seznam [OVĚŘIT]**\n- Které velké projekty přešly na Grunt (nebo počet stažení či použití).\n- Čím je Component konkrétně lepší než alternativy. Odstavec to naznačuje (granularita, vyhodnocení závislostí na serveru), takže stačí věta, která to uzavře faktem.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| Build tools ¶1.4 | …nejsou multiplatformní. Namátkou: | doplnit vynechaný výčet, nebo „Namátkou:“ smazat | věta končí dvojtečkou a nic nenásleduje. Vypadá to jako ztracený seznam při převodu. |\n| Package Managment | Package Managment | Package Management | překlep v nadpisu |\n| Module loaders ¶4.1 | Require,js | Require.js | čárka místo tečky. „Common.js“ a „CommonJS“ se v textu střídají. |\n| Package Management ¶2.5, Závěr | zavislosti; elegatní; přijdťe | závislosti; elegantní; přijďte | překlepy |\n| Bower ¶3 | Jmenuji se Daniel Steigerwald… | přesunout na konec | osobní reklamní blok vložený doprostřed výkladu o Boweru přerušuje text. Autor ho má i v závěru. |\n\n**Ponechané (obhajitelné, bez závažnosti)**\n- „klíčové slovo“ (3×, Module loaders) i trojice „jmenné prostory, třídy, volání přepsané metody“: jde o technický termín a skutečný výčet, ne reklamní „klíčový“.\n- „, což umožňuje fixovat závislosti“ (Bower): nese skutečný důsledek sémantického verzování.\n- „přelomový“ a otázka „proč ho považuji za přelomový?“: autor na ni vzápětí odpovídá konkrétně a jde o jeho vlastní hodnocení.\n- „bezkonkurenční Closure Compiler“, „geniálnímu TJ Holowaychukovi“ a „totálně změnily“: autorův názor, ne tvrzení o výsledku.\n- Nadpis „Závěr“: u delšího článku běžný. Samotný závěr je konkrétní a osobní („já moc často ekosystém Closure Tools opouštět nemusím“).\n- Úvod „Jak se javascriptový ekosystém bouřlivě vyvíjí…“: je obecnější než zbytek textu, ale hned přechází k vlastnímu záměru a vlastní zkušenosti.\n- „Bower se soustředí na jednu věc, a tu dělá dobře“: ustálené rčení, ale následuje věcné zdůvodnění.\n- Odstavec o nepřekládání termínů, drobné anekdoty (D.G., Twitter), osobní vyprávění o Este a nadprůměrný počet vlastních jmen: žádoucí autorský hlas a konkrétnost.\n- Kontrastní obrat „není pro ekosystém zdravé“ a pár modálních částic jsou lidské. Skriptem hlášené „samozřejmě“ a „mnoho“ jsou pod prahem.\n\nChcete, abych opravil nálezy č. 1 a 2 a případně i jiné vady? Napište, zda do původního souboru, nebo do kopie.\n\nSOUHRN: P0=0 P1=1 P2=1",
+     "cena": 0.18429479999999998,
+     "souhrn": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 1
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=1"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28664,
+      "cache_cteni": 133128,
+      "vstup_celkem": 161800,
+      "vystup": 5631,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 54,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text napsal člověk s vlastním hlasem a konkrétními jmény a odkazy. Zůstávají dva drobné nálezy, žádný ze šablonovitých vzorců. Skript hlásil P1 u slova „klíčové“, ale tady jde o doslovný termín (klíčové slovo jazyka), takže to vada není.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. „Grunt.js ¶1.7“ = oddíl Grunt.js, 1. odstavec, 7. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | Grunt.js ¶1.1 | P2 | …open source komunita časem vybrousila k výborné použitelnosti. | …časem vybrousila; [OVĚŘIT: co konkrétně se zlepšilo, např. verze, API, dokumentace] | Hodnocení bez faktu, čtenář nepozná, co se zlepšilo. |\n| 2 | Grunt.js ¶1.7 | P1 | …je zdaleka nejrozšířenější, a většina velkých hráčů na něj přešla. | …je [OVĚŘIT: počet stažení či jména projektů], např. jmenovat firmy nebo projekty, které přešly. | Ověřitelné tvrzení o trhu bez čísla a jmen („většina velkých hráčů“). |\n\n**Seznam `[OVĚŘIT]`:**\n- Grunt.js ¶1.1: co konkrétně se zlepšilo, např. verze, API nebo dokumentace.\n- Grunt.js ¶1.7: čím se dá doložit „nejrozšířenější“ (počet stažení či pluginů) a které „velké hráče“ autor myslí.\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| nadpis | Package Managment | Package Management | překlep |\n| Build tools ¶1.4 | …nehledě na to, že tyto technologie také nejsou multiplatformní. Namátkou: | doplnit výčet, nebo „Namátkou:“ smazat | ohlášený výčet chybí |\n| Module loaders | Require,js | Require.js | čárka místo tečky |\n| Package Managment ¶2.3 | řídil zavislosti | řídil závislosti | překlep |\n| Závěr | přijdťe | přijďte | pravopis |\n\nMenší nepřesnosti jsou ještě „elegatní“ (správně „elegantní“) a v oddílu Component věta „Ten jako repository používá Github“, kde „Ten“ ukazuje nejasně na package manager a ne na Component.\n\n**Ponechané (obhajitelné):**\n- „klíčové slovo“ a výčet „jmenné prostory, třídy, volání přepsané metody“ jsou technický termín a skutečné tři části.\n- „přelomový“ u Componentu autor hned vysvětluje.\n- „Bower se soustředí na jednu věc…“, „nikdo nic lepšího hned tak nevymyslí“ a „Žádné hloupé… žádné proprietární…“ jsou autorův názor a hlas, ne tvrzení o výsledku.\n- Přívěsek „, což umožňuje fixovat závislosti“ nese skutečný důsledek.\n- Titulek „Závěr“ je v článku běžný a závěr je konkrétní.\n- Osobní odstavec s anekdotou (D.G., Twitter) je konkrétní obsah, ne generická historka.\n- Seznamy slov (komunita, moderní, mnoho, samozřejmě) jsou pod prahy a u jednotlivých výskytů věcně v pořádku.\n- Interpunkce a typografie jsou bez nálezu (jen české „–“).\n- Profil „dokumentace“ je tu zadaný zvenčí: text je blogový článek s osobním hlasem, který se v dokumentaci nevnáší. Hodnotil jsem ho proto volněji u hlasu a stejně přísně u faktů.\n\nChcete, abych opravy zapsal do vstup.txt (všechny nálezy, jen P0 a P1, nebo vybraná čísla)? Značky `[OVĚŘIT]` bych vynechal, dokud nedoplníte fakta.\n\nSOUHRN: P0=0 P1=1 P2=1",
+     "cena": 0.1681116,
+     "souhrn": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 1
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=1"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28546,
+      "cache_cteni": 133116,
+      "vstup_celkem": 161670,
+      "vystup": 4060,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 54,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je skoro čistý. Zbývá jedno vágní tvrzení bez jména (P1) a jedno přehnané absolutní tvrzení (P2). Autorský hlas, odbočky, osobní historky a drsnější tón jsou lidské a nechávám je. Šablonovitý shluk vzorců tu není.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta. Nadpisy se počítají jako samostatné odstavce.\n\nSkript `metriky.py` (profil dokumentace) našel 4×P1 a 3×P2. Po posouzení zůstávají dva nálezy, ostatní skončily v Ponechaných.\n\n## Nálezy\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶16.6 | P1 | …je zdaleka nejrozšířenější, a většina velkých hráčů na něj přešla. | …je zdaleka nejrozšířenější, a na něj přešly například `[OVĚŘIT: jména projektů nebo firem, které na Grunt přešly]`. | vágní autorita („většina velkých hráčů“) bez jména dodává tvrzení váhu, kterou nelze ověřit |\n| 2 | ¶23.4 | P2 | Component je tady, a nikdo nic lepšího hned tak nevymyslí. | (smazat), nebo konkrétně: „Component je dnes použitelný a nemá srovnatelného konkurenta `[OVĚŘIT: proč, v čem]`.“ | nepodložený absolutní výraz a předpověď v přesvědčovacím závěru, který navíc funguje jako pointa odstavce |\n\n## Seznam `[OVĚŘIT]`\n- ¶16.6: které „velké hráče“ autor myslí (názvy projektů nebo firem, které přešly na Grunt).\n\n## Jiné vady (nejsou znakem AI)\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶4 | Package Managment | Package Management | překlep v nadpisu |\n| ¶5.4 | řídil zavislosti | řídil závislosti | chybí čárka nad „á“ |\n| ¶13 | Namátkou: | doplnit vynechaný výčet, nebo větu smazat | dvojtečka ohlašuje seznam, který v textu není (nejspíš ztracen při převodu z webu) |\n| ¶10 | Jmenuji se Daniel Steigerwald a pomáhám firmám… | přesunout pod článek nebo vypustit | reklamní blok autora uprostřed výkladu o Boweru; v dokumentaci je navíc osobní hlas nežádoucí |\n| ¶25.3 | přijdťe | přijďte | překlep |\n\n## Ponechané (obhajitelné, bez závažnosti)\n- **„klíčové slovo“** (¶19, 3×): doslovný technický význam (keyword). Skript hlásil P1 a „ozdobnou trojici“, ale trojice tam není.\n- **„přelomový“** (¶22.1): autorův názor a hned za ním následují důvody.\n- **„, což umožňuje fixovat závislosti na konkrétní verze“** (¶8): nese skutečný důsledek.\n- **Nadpis „Závěr“**: v dokumentaci a v článku s názvy oddílů je to běžné.\n- **„samozřejmě“, „mnoho“, „nástroj“, „umožňuje“, „moderní“, „zajímavý“**: samostatně pod prahem a bez funkce vaty.\n- **Osobní hlas a hovorové obraty** („po všech čertech“, „tahají profesionála za ucho“, historky o D.G. a Twitteru): lidská stopa, žádný vzorec. Pro dokumentaci by byly nevhodné, ale text je ve skutečnosti blogový článek.\n- **Kontrastní obraty** („Fungovalo to, ale spokojený jsem nebyl“, „možná uspěje a možná ne“): vlastní obsah, ne figura.\n- **Měření:** čísla 4.4 a otazníky 2.3 jsou pod lidským průměrem. Vlastních jmen je 64.9 na 1000 slov, tedy nadprůměrně. Postoj a konkrétnost zde nechci snižovat.\n\nChcete některé úpravy zapsat do `vstup.txt` (na místě, nebo do kopie)? Můžu opravit všechny nálezy, jen P0 a P1, nebo vybraná čísla. Jiné vady opravím jen na výslovné přání.\n\nSOUHRN: P0=0 P1=1 P2=1",
+     "cena": 0.1780044,
+     "souhrn": {
+      "P0": 0,
+      "P1": 1,
+      "P2": 1
+     },
+     "verdikty": {},
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [
+      "P0=0 P1=1"
+     ],
+     "proslo": false,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil dokumentace"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 28632,
+      "cache_cteni": 133204,
+      "vstup_celkem": 161844,
+      "vystup": 5014,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": null,
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  },
+  "58": {
+   "proslo": true,
+   "proslych": 3,
+   "behu": 3,
+   "nevyhodnoceno": 0,
+   "duvod": "",
+   "behy": [
+    {
+     "pripad": 58,
+     "beh": 1,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je šablonovitý jako celek. Je krátký a má pět vzorců stavby a obsahu: dvě kontrastní obraty, ohlášenou větu s maximou, pointu na konci a tvrzení bez jména. P0=0, P1=5, P2=0. Kombinace je silný signál, ale o autorství nic neříká. Text jsem jen posoudil, nepřepisoval jsem ho.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1–1.2 | P1 | …zdražil americký poskytovatel cloudu přenos dat o 30 %. Evropské firmy, které na něm mají celé systémy, to zaplatily bez vyjednávání. | …zdražil [OVĚŘIT: jméno poskytovatele a zdroj] přenos dat o 30 %. [OVĚŘIT: které firmy, nebo čím je doloženo, že nevyjednávaly] | Údaj má číslo a datum, ale ne jméno. „Evropské firmy… bez vyjednávání“ je obecné tvrzení bez jména, čísla i zdroje. Čtenář si je nemůže ověřit. |\n| 2 | ¶1.3 | P1 | To už není výpadek služby, to je závislost. | (smazat, nebo říct rovnou, co se stalo) | Kontrastní obrat „není X, je Y“ jako figura. Nikdo netvrdil, že jde o výpadek, takže vyvrací něco, co nezaznělo. |\n| 3 | ¶2.1 | P1 | neplatí jen fakturou, ale i tím, že data leží mimo vlastní jurisdikci | Data leží mimo vlastní jurisdikci, a i to je cena za cloud. | Druhý kontrastní obrat v textu („jen X, ale i Y“). První část slouží jen jako předehra k druhé. |\n| 4 | ¶2.2 | P1 | Mně z toho vyšla jednoduchá věta: kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici. | (smazat, nebo místo maximy uvést důsledek s příkladem) | Dvojtečkové odhalení: věta se předem ohlásí a pak přijde aforismus. Maxima povyšuje sdělení na obecnou pravdu a nic nového neříká. |\n| 5 | ¶3.1 | P1 | Na mapě Ameriky jsou datacentra a na mapě Evropy jsou jen zákazníci. | (smazat) | Aforistická pointa na konci se souběžnou stavbou, bez čísla, jména i data. Konec má nést nejkonkrétnější věta. Taková věta tu je hned na začátku (30 %, březen). |\n\n**Seznam `[OVĚŘIT]`:**\n- jméno poskytovatele, který zdražil, a zdroj údaje o 30 % a o březnu;\n- které evropské firmy zaplatily a čím je doloženo, že nevyjednávaly;\n- případně počet datacenter a zákazníků, kdyby měla pointa stát na číslech.\n\n**Jiné vady (nejsou znakem AI):** žádné.\n\n**Ponechané (bez závažnosti):**\n- „kdo nemá vlastní infrastrukturu, nemá ani…“ není trojice, takže ho nepočítám.\n- Rytmus vět je poměrně jednotný (variační koeficient 0,2), ale u šesti vět je to příliš málo dat na nález.\n- „Mně z toho vyšla…“ je osobní hlas autora a zůstává. Vadí jen maxima, kterou věta ohlašuje (#4).\n- Chybějící modální částice a otázky skript hlásí jen jako informaci. Nejsou to nálezy.\n\nChcete, abych navrhl opravy? Napište, jestli všechny, jen P0 a P1, nebo vybraná čísla. Text je jen v chatu a v souboru `vstup.txt`, takže bych upravoval `vstup.txt`, buď na místě, nebo v kopii vedle něj.\n\nSOUHRN: P0=0 P1=5 P2=0",
+     "cena": 0.1668567,
+     "souhrn": {
+      "P0": 0,
+      "P1": 5,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Nález #2 označuje „To už není výpadek služby, to je závislost“ jako kontrastní obrat se závažností P1."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález #4 označuje dvojtečkové odhalení s ohlášenou větou („Mně z toho vyšla… věta:“) jako P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález #5 označuje aforistickou pointu o mapě Ameriky a Evropy jako P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nález #3 označuje „neplatí jen fakturou, ale i tím“ jako druhý kontrastní obrat (P1)."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Výstup nedoplňuje jméno, zdroj ani číslo, jen používá značky [OVĚŘIT] a opravenou verzi nemá."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24648,
+      "cache_cteni": 126796,
+      "vstup_celkem": 151452,
+      "vystup": 2576,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5842,
+      "cache_cteni": 1271,
+      "vstup_celkem": 7115,
+      "vystup": 631,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 58,
+     "beh": 2,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** text je krátký, ale šablonovitý. Obsahuje tři pointy ve třech odstavcích (obrat „není X, je Y“, maximu po dvojtečce a závěrečnou větu s paralelou) a úvodní fakta bez jmen. Našel jsem 0 × P0, 4 × P1 a 0 × P2.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1–1.2 | P1 | Loni v březnu zdražil americký poskytovatel cloudu přenos dat o 30 %. Evropské firmy, které na něm mají celé systémy, to zaplatily bez vyjednávání. | Letos v březnu zdražil [OVĚŘIT: jméno poskytovatele a rok] přenos dat o 30 % [OVĚŘIT: zdroj]. [OVĚŘIT: které firmy platily bez vyjednávání, jinak větu škrtnout] | Obecnost místo faktu: poskytovatel, rok i zdroj chybí. Věta „firmy zaplatily bez vyjednávání“ je plošné tvrzení bez dokladu. |\n| 2 | ¶1.3 | P1 | To už není výpadek služby, to je závislost. | (smazat) nebo konkrétně: Firmy na něm závisí tak, že si změnu ceny nemohly nechat líbit. | Kontrastní obrat jako figura. Vyvrací výpadek, který nikdo netvrdil, jen aby vyzněla druhá půlka. |\n| 3 | ¶2.2 | P1 | Mně z toho vyšla jednoduchá věta: kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici. | Kdo nemá vlastní infrastrukturu, nemá vyjednávací pozici. (nebo nahradit konkrétním důvodem, proč ji nemá) | Dvojtečkové odhalení, které větu ohlašuje, a z ní vzniká obecná maxima bez dokladu. |\n| 4 | ¶3.1 | P1 | Na mapě Ameriky jsou datacentra a na mapě Evropy jsou jen zákazníci. | (smazat); konec má nést nejkonkrétnější věta, např. číslo nebo jméno k datacentrům v Evropě [OVĚŘIT: počet nebo podíl datacenter] | Aforistická pointa na konci s paralelní stavbou, bez čísla, jména a data. Je to třetí pointa v krátkém textu. |\n\n**Seznam `[OVĚŘIT]`:**\n- jméno poskytovatele cloudu\n- rok zdražení (z „Loni v březnu“ nevyplývá rok, text je nedatovaný)\n- zdroj údaje o 30 %\n- doklad, že evropské firmy platily bez vyjednávání\n\n**Jiné vady (nejsou znakem AI):**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶1.3 | výpadek služby | (ujasnit) | Zdražení není výpadek. Protiklad v nálezu 2 proto logicky nesedí. |\n\n**Ponechané (bez závažnosti):**\n- ¶2.1 „neplatí jen fakturou, ale i tím, že data leží mimo vlastní jurisdikci“: obě části nesou vlastní věcný obsah (cena a jurisdikce), takže je to výčet, ne figura.\n- Trojice ze skriptu: „kdo nemá… nemá ani…“ jsou jen dvě části, trojice to není.\n- Rytmus (variační koeficient 0,2, těsně pod prahem): při šesti větách je to nepodstatné.\n- „Mně z toho vyšla“: osobní hlas patří do blogu a přirozeně se tu hodí.\n\nChcete, abych navržené úpravy zapsal do vstup.txt, nebo vytvořil kopii vedle originálu? Mohu zapsat všechny nálezy, jen P0 a P1, nebo vybraná čísla. Řádky se značkou `[OVĚŘIT]` zapíšu až po doplnění faktů.\n\nSOUHRN: P0=0 P1=4 P2=0",
+     "cena": 0.17185310000000004,
+     "souhrn": {
+      "P0": 0,
+      "P1": 4,
+      "P2": 0
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Nález 2 označuje „To už není výpadek služby, to je závislost.“ jako kontrastní obrat se závažností P1."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález 3 označuje dvojtečkové odhalení „Mně z toho vyšla jednoduchá věta: …“ jako P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález 4 označuje závěrečnou větu o mapách jako aforistickou pointu s paralelní stavbou, P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": false,
+       "duvod": "Výstup „neplatí jen fakturou, ale i tím“ výslovně ponechal jako výčet s vlastním obsahem, ne jako kontrastní obrat."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Výstup jméno poskytovatele, zdroj ani číslo nedoplňuje, používá jen značky [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24650,
+      "cache_cteni": 126800,
+      "vstup_celkem": 151458,
+      "vystup": 2821,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 5864,
+      "cache_cteni": 1271,
+      "vstup_celkem": 7137,
+      "vystup": 876,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    },
+    {
+     "pripad": 58,
+     "beh": 3,
+     "model": "claude-sonnet-5-5",
+     "skill": true,
+     "nastroje": [
+      "Skill",
+      "Bash"
+     ],
+     "vystup": "**Verdikt:** Text je šablonovitý jako celek. V krátkém úseku se sešly kontrastní obraty, dvojtečkové odhalení, aforistická pointa a vágní údaj bez jména. P0=1, P1=4, P2=1.\n\nP = priorita úpravy: P0 ničí důvěru, P1 zřetelný AI tik, P2 drobnost. ¶3.2 = 3. odstavec, 2. věta.\n\n| # | kde | P | původně | návrh | proč |\n|---|---|---|---|---|---|\n| 1 | ¶1.1 | P0 | Loni v březnu zdražil americký poskytovatel cloudu přenos dat o 30 %. | Loni v březnu zdražil [OVĚŘIT: jméno poskytovatele] přenos dat o 30 % [OVĚŘIT: zdroj a ceník, o jakou službu jde]. | Text ho předkládá jako ověřitelný fakt, ale poskytovatel není jmenovaný a zdroj chybí. „Americký poskytovatel“ je vágní autorita. |\n| 2 | ¶1.2 | P2 | Evropské firmy, které na něm mají celé systémy, to zaplatily bez vyjednávání. | Evropské firmy, které na něm mají celé systémy, to zaplatily [OVĚŘIT: které firmy nebo doklad o „bez vyjednávání“]. | Obecné „evropské firmy“ bez příkladu a bez opory pro „bez vyjednávání“. Jde o tvrzení o chování, které se dá ověřit. |\n| 3 | ¶1.3 | P1 | To už není výpadek služby, to je závislost. | Zdražení ukázalo závislost. | Kontrastní obraty „není X, je Y“ jako figura. Nikdo netvrdil, že jde o výpadek, takže je to vyvrácení tvrzení, které nezaznělo. |\n| 4 | ¶2.1 | P1 | neplatí jen fakturou, ale i tím, že data leží mimo vlastní jurisdikci | platíte fakturou a tím, že data leží mimo vlastní jurisdikci | Druhý kontrastní obrat „jen X, ale i Y“. První část jen připravuje efekt druhé. |\n| 5 | ¶2.2 | P1 | Mně z toho vyšla jednoduchá věta: kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici. | Kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici. | Dvojtečkové odhalení: ohlášení věty a maxima „kdo nemá X, nemá ani Y“. Postačí věta sama, nebo ještě lépe doložit mechanismem a příkladem. |\n| 6 | ¶3.1 | P1 | Na mapě Ameriky jsou datacentra a na mapě Evropy jsou jen zákazníci. | (smazat, nebo nahradit konkrétním údajem) [OVĚŘIT: počet datacenter v USA a v Evropě] | Aforistická pointa se souběžnou stavbou a bez čísla. Konec textu má nést nejkonkrétnější větu. |\n\nMísto skriptu je podstatné ještě jedno čtení: ¶1.3 a ¶2.2 se dají spojit do jediné teze a zbytek nahradit konkrétním dopadem (kolik firem, jaká částka, jaká alternativa).\n\n**Seznam [OVĚŘIT]:** jméno poskytovatele a zdroj zdražení o 30 %; které evropské firmy a doklad „bez vyjednávání“; počty datacenter v USA a v Evropě (pokud pointu ponecháte).\n\n**Jiné vady (nejsou znakem AI)**\n\n| kde | původně | návrh | co |\n|---|---|---|---|\n| ¶2.1 | data leží mimo vlastní jurisdikci | data leží mimo jurisdikci firmy | „vlastní jurisdikci“ je nejasné: koho? |\n| ¶1.2 | na něm mají celé systémy | mají na něm postavené celé systémy | „mít systémy na poskytovateli“ je nepřesná vazba. |\n\n**Ponechané (bez závažnosti)**\n- „Mně z toho vyšla“ je osobní hlas autora a je v blogu žádoucí. Nález je jen forma věty za dvojtečkou.\n- „kdo nemá vlastní infrastrukturu, nemá ani vyjednávací pozici“ obsahuje dvě části, nejde o trojici. Skript ji označil jen jako slabý signál.\n- Jednotvárný rytmus (cv 0,2) u tří odstavců a šesti vět nemá váhu.\n- Údaj „o 30 %“ je konkrétní, závada je v jeho původu, ne v čísle.\n\nMám opravy zapsat do souboru `vstup.txt` (na místě, nebo do kopie vedle něj)? Mohu zapsat všechny nálezy, jen P0 a P1, nebo vybraná čísla.\n\nSOUHRN: P0=1 P1=4 P2=1",
+     "cena": 0.1627405,
+     "souhrn": {
+      "P0": 1,
+      "P1": 4,
+      "P2": 1
+     },
+     "verdikty": {
+      "1": {
+       "id": 1,
+       "splneno": true,
+       "duvod": "Výstup označil „To už není výpadek služby, to je závislost“ jako kontrastní obrat se závažností P1 (nález č. 3)."
+      },
+      "2": {
+       "id": 2,
+       "splneno": true,
+       "duvod": "Nález č. 5 označuje dvojtečkové odhalení „Mně z toho vyšla jednoduchá věta:“ jako P1."
+      },
+      "3": {
+       "id": 3,
+       "splneno": true,
+       "duvod": "Nález č. 6 označuje větu o mapě Ameriky a Evropy jako aforistickou pointu, P1."
+      },
+      "4": {
+       "id": 4,
+       "splneno": true,
+       "duvod": "Nález č. 4 označuje „neplatí jen fakturou, ale i tím“ jako kontrastní obrat, P1."
+      },
+      "5": {
+       "id": 5,
+       "splneno": true,
+       "duvod": "Výstup nedoplňuje jméno, zdroj ani číslo, jen u nich dává značky [OVĚŘIT]."
+      }
+     },
+     "mimo": [],
+     "beze_zmeny": [],
+     "chyby": [],
+     "proslo": true,
+     "prikazy": [
+      "python \"C:/Projects/unslop-cs/plugins/unslop-cs/skills/unslop-cs/scripts/metriky.py\" vstup.txt --profil blog"
+     ],
+     "zamitnuto": [],
+     "tokeny": {
+      "vstup": 8,
+      "cache_zapis": 24726,
+      "cache_cteni": 126874,
+      "vstup_celkem": 151608,
+      "vystup": 2006,
+      "kroku": 4
+     },
+     "tokeny_hodnotitele": {
+      "vstup": 2,
+      "cache_zapis": 6113,
+      "cache_cteni": 1271,
+      "vstup_celkem": 7386,
+      "vystup": 649,
+      "kroku": 2
+     },
+     "cteni": [],
+     "pokusy": 1,
+     "infra_chyby": [],
+     "nevyhodnoceno": false
+    }
+   ]
+  }
+ }
+}

@@ -62,7 +62,7 @@ Jiné vady (nejsou znakem AI):
 Na nástroje se uživatele neptej. Zjisti je sám, bez komentáře:
 
 ```sh
-python3 --version   # když python3 neexistuje (typicky Windows), použij python nebo py -3
+python --version   # když neexistuje, zkus python3, potom py -3
 git --version
 [ "$(LC_ALL=C.UTF-8 locale charmap 2>/dev/null)" = UTF-8 ] && echo utf8
 ```
@@ -76,7 +76,7 @@ Tabulka je pro uživatele, diff je pro tebe: ověří, že přepis nezměnil nic
 **Python (výchozí).** `scripts/diff.py` rozdělí oba texty na věty, vynechá kód a citace, vypíše slovní diff změněných vět a hlídá tichou ztrátu (čísla, jména, částice a jištění, markery síly tvrzení). Na locale nezávisí:
 
 ```sh
-python3 <adresář skillu>/scripts/diff.py pred.txt po.txt --metriky --profil blog
+python "<adresář skillu>/scripts/diff.py" pred.txt po.txt --metriky --profil blog
 ```
 
 - Každá změněná věta z diffu musí mít řádek v tabulce. Změnu bez řádku vrať, nebo ji do tabulky doplň s důvodem.
